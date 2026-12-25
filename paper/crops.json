@@ -1,0 +1,222 @@
+[
+  {
+    "id": "Fig01",
+    "pdf_page": 2,
+    "rect_pt": [
+      50.0,
+      80.0,
+      300.0,
+      268.0
+    ],
+    "clean_bottom_pt": 208.5
+  },
+  {
+    "id": "Fig02",
+    "pdf_page": 3,
+    "rect_pt": [
+      314.0,
+      80.0,
+      563.0,
+      240.0
+    ],
+    "clean_bottom_pt": 171.6
+  },
+  {
+    "id": "Fig03",
+    "pdf_page": 3,
+    "rect_pt": [
+      315.0,
+      249.0,
+      438.0,
+      391.0
+    ],
+    "clean_bottom_pt": 343.7
+  },
+  {
+    "id": "Fig04",
+    "pdf_page": 3,
+    "rect_pt": [
+      439.0,
+      260.0,
+      562.0,
+      381.0
+    ],
+    "clean_bottom_pt": 344.2
+  },
+  {
+    "id": "Fig05",
+    "pdf_page": 4,
+    "rect_pt": [
+      50.0,
+      80.0,
+      562.0,
+      344.0
+    ],
+    "clean_bottom_pt": 307.5
+  },
+  {
+    "id": "Fig06",
+    "pdf_page": 6,
+    "rect_pt": [
+      314.0,
+      80.0,
+      563.0,
+      282.0
+    ],
+    "clean_bottom_pt": 190.7
+  },
+  {
+    "id": "Fig07",
+    "pdf_page": 7,
+    "rect_pt": [
+      314.0,
+      80.0,
+      563.0,
+      229.0
+    ],
+    "clean_bottom_pt": 167.7
+  },
+  {
+    "id": "Fig08",
+    "pdf_page": 8,
+    "rect_pt": [
+      314.0,
+      80.0,
+      563.0,
+      233.0
+    ],
+    "clean_bottom_pt": 174.5
+  },
+  {
+    "id": "Fig09",
+    "pdf_page": 8,
+    "rect_pt": [
+      314.0,
+      237.0,
+      563.0,
+      354.0
+    ],
+    "clean_bottom_pt": 328
+  },
+  {
+    "id": "Fig10",
+    "pdf_page": 9,
+    "rect_pt": [
+      314.0,
+      149.0,
+      563.0,
+      286.0
+    ],
+    "clean_bottom_pt": 261
+  },
+  {
+    "id": "Fig11",
+    "pdf_page": 10,
+    "rect_pt": [
+      50.0,
+      80.0,
+      562.0,
+      225.0
+    ],
+    "clean_bottom_pt": 199.7
+  },
+  {
+    "id": "Fig12",
+    "pdf_page": 10,
+    "rect_pt": [
+      314.0,
+      233.0,
+      563.0,
+      340.0
+    ],
+    "clean_bottom_pt": 314.7
+  },
+  {
+    "id": "Fig13",
+    "pdf_page": 10,
+    "rect_pt": [
+      314.0,
+      348.0,
+      563.0,
+      430.0
+    ],
+    "clean_bottom_pt": 414.7
+  },
+  {
+    "id": "Fig14",
+    "pdf_page": 11,
+    "rect_pt": [
+      50.0,
+      80.0,
+      300.0,
+      189.0
+    ],
+    "clean_bottom_pt": 163.5
+  },
+  {
+    "id": "Fig15",
+    "pdf_page": 11,
+    "rect_pt": [
+      314.0,
+      80.0,
+      563.0,
+      180.0
+    ],
+    "clean_bottom_pt": 164.5
+  },
+  {
+    "id": "Fig16",
+    "pdf_page": 11,
+    "rect_pt": [
+      320.0,
+      183.0,
+      556.0,
+      284.0
+    ],
+    "clean_bottom_pt": 269.3
+  },
+  {
+    "id": "Fig17",
+    "pdf_page": 12,
+    "rect_pt": [
+      70.0,
+      177.0,
+      278.0,
+      276.0
+    ],
+    "clean_bottom_pt": 260.5
+  },
+  {
+    "id": "Table01",
+    "pdf_page": 9,
+    "rect_pt": [
+      315.0,
+      80.0,
+      563.0,
+      148.0
+    ],
+    "clean_bottom_pt": 134.7
+  },
+  {
+    "id": "Table02",
+    "pdf_page": 10,
+    "rect_pt": [
+      50.0,
+      233.0,
+      300.0,
+      354.0
+    ],
+    "clean_bottom_pt": 328.1
+  },
+  {
+    "id": "Table03",
+    "pdf_page": 12,
+    "rect_pt": [
+      50.0,
+      80.0,
+      299.0,
+      162.0
+    ],
+    "clean_bottom_pt": 136.2
+  }
+]
