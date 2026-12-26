@@ -1,0 +1,453 @@
+{
+  "D07_script_defaults": {
+    "Cosmo/main_con.py": {
+      "--batch_size": {
+        "type": "int",
+        "default": 32
+      },
+      "--learning_rate": {
+        "type": "float",
+        "default": 0.01
+      },
+      "--epochs": {
+        "type": "int",
+        "default": 300
+      },
+      "--num_workers": {
+        "type": "int",
+        "default": 16
+      },
+      "--lr_decay_epochs": {
+        "type": "str",
+        "default": "100,200,300"
+      },
+      "--lr_decay_rate": {
+        "type": "float",
+        "default": 0.9
+      }
+    },
+    "Cosmo/main_linear_iterative.py": {
+      "--batch_size": {
+        "type": "int",
+        "default": 16
+      },
+      "--learning_rate": {
+        "type": "float",
+        "default": 0.001
+      },
+      "--epochs": {
+        "type": "int",
+        "default": 500
+      },
+      "--trial": {
+        "type": "int",
+        "default": "3"
+      },
+      "--num_workers": {
+        "type": "int",
+        "default": 16
+      },
+      "--lr_decay_epochs": {
+        "type": "str",
+        "default": "350,400,450"
+      },
+      "--lr_decay_rate": {
+        "type": "float",
+        "default": 0.9
+      },
+      "--iterative_epochs": {
+        "type": "int",
+        "default": 5
+      }
+    },
+    "CMC/main_con.py": {
+      "--batch_size": {
+        "type": "int",
+        "default": 27
+      },
+      "--learning_rate": {
+        "type": "float",
+        "default": 0.01
+      },
+      "--epochs": {
+        "type": "int",
+        "default": 300
+      },
+      "--trial": {
+        "type": "str",
+        "default": "0"
+      },
+      "--num_workers": {
+        "type": "int",
+        "default": 16
+      },
+      "--lr_decay_epochs": {
+        "type": "str",
+        "default": "100,200,300"
+      },
+      "--lr_decay_rate": {
+        "type": "float",
+        "default": 0.9
+      }
+    },
+    "CMC/main_linear.py": {
+      "--batch_size": {
+        "type": "int",
+        "default": 27
+      },
+      "--learning_rate": {
+        "type": "float",
+        "default": 0.001
+      },
+      "--epochs": {
+        "type": "int",
+        "default": 500
+      },
+      "--trial": {
+        "type": "int",
+        "default": "3"
+      },
+      "--num_workers": {
+        "type": "int",
+        "default": 16
+      },
+      "--lr_decay_epochs": {
+        "type": "str",
+        "default": "350,400,450"
+      },
+      "--lr_decay_rate": {
+        "type": "float",
+        "default": 0.9
+      },
+      "--iterative_epochs": {
+        "type": "int",
+        "default": 20
+      }
+    },
+    "supervised-baselines/attnsense_main_ce.py": {
+      "--batch_size": {
+        "type": "int",
+        "default": 16
+      },
+      "--learning_rate": {
+        "type": "float",
+        "default": 0.001
+      },
+      "--epochs": {
+        "type": "int",
+        "default": 300
+      },
+      "--trial": {
+        "type": "str",
+        "default": "3"
+      },
+      "--num_workers": {
+        "type": "int",
+        "default": 16
+      },
+      "--lr_decay_epochs": {
+        "type": "str",
+        "default": "350,400,450"
+      },
+      "--lr_decay_rate": {
+        "type": "float",
+        "default": 0.1
+      }
+    },
+    "supervised-baselines/deepsense_main_ce.py": {
+      "--batch_size": {
+        "type": "int",
+        "default": 16
+      },
+      "--learning_rate": {
+        "type": "float",
+        "default": 0.001
+      },
+      "--epochs": {
+        "type": "int",
+        "default": 300
+      },
+      "--trial": {
+        "type": "str",
+        "default": "3"
+      },
+      "--num_workers": {
+        "type": "int",
+        "default": 16
+      },
+      "--lr_decay_epochs": {
+        "type": "str",
+        "default": "350,400,450"
+      },
+      "--lr_decay_rate": {
+        "type": "float",
+        "default": 0.1
+      }
+    },
+    "supervised-baselines/single_main_ce.py": {
+      "--batch_size": {
+        "type": "int",
+        "default": 16
+      },
+      "--learning_rate": {
+        "type": "float",
+        "default": 0.001
+      },
+      "--epochs": {
+        "type": "int",
+        "default": 300
+      },
+      "--trial": {
+        "type": "int",
+        "default": "3"
+      },
+      "--num_workers": {
+        "type": "int",
+        "default": 16
+      },
+      "--lr_decay_epochs": {
+        "type": "str",
+        "default": "350,400,450"
+      },
+      "--lr_decay_rate": {
+        "type": "float",
+        "default": 0.1
+      }
+    }
+  },
+  "D07_step_budget_5pct_27samples": {
+    "Cosmo_sup_bsz16_500ep": 1000,
+    "CMC_sup_default_bsz27_500ep": 500,
+    "CMC_sup_readme_bsz16_500ep": 1000,
+    "Supervised_baselines_bsz16_300ep": 600
+  },
+  "L02_zip_vs_code_rates": {
+    "zip_train_folders": [
+      "label-27-5-percent",
+      "train"
+    ],
+    "code_supported_rates": {
+      "5": {
+        "folder": "label-27-5-percent",
+        "count": 27,
+        "unique_count": 27,
+        "exists_in_zip": true,
+        "all_ids_present_in_5pct_train_pool": true,
+        "missing_ids": []
+      },
+      "10": {
+        "folder": "label-54-10-percent",
+        "count": 54,
+        "unique_count": 54,
+        "exists_in_zip": false,
+        "all_ids_present_in_5pct_train_pool": true,
+        "missing_ids": []
+      },
+      "15": {
+        "folder": "label-81-15-percent",
+        "count": 81,
+        "unique_count": 81,
+        "exists_in_zip": false,
+        "all_ids_present_in_5pct_train_pool": true,
+        "missing_ids": []
+      },
+      "20": {
+        "folder": "label-108-20-percent",
+        "count": 108,
+        "unique_count": 108,
+        "exists_in_zip": false,
+        "all_ids_present_in_5pct_train_pool": true,
+        "missing_ids": []
+      },
+      "30": {
+        "folder": "label-162-30-percent",
+        "count": 162,
+        "unique_count": 162,
+        "exists_in_zip": false,
+        "all_ids_present_in_5pct_train_pool": true,
+        "missing_ids": []
+      },
+      "40": {
+        "folder": "label-216-40-percent",
+        "count": 216,
+        "unique_count": 216,
+        "exists_in_zip": false,
+        "all_ids_present_in_5pct_train_pool": true,
+        "missing_ids": []
+      }
+    }
+  },
+  "L03_snapshot_scope": {
+    "total_py_files": 20,
+    "py_files": [
+      "CMC/cmc_design.py",
+      "CMC/cmc_model.py",
+      "CMC/data_pre.py",
+      "CMC/main_con.py",
+      "CMC/main_linear.py",
+      "CMC/util.py",
+      "Cosmo/cosmo_design.py",
+      "Cosmo/cosmo_model_guide.py",
+      "Cosmo/data_pre.py",
+      "Cosmo/main_con.py",
+      "Cosmo/main_linear_iterative.py",
+      "Cosmo/util.py",
+      "supervised-baselines/attnsense_main_ce.py",
+      "supervised-baselines/attnsense_model.py",
+      "supervised-baselines/data_pre.py",
+      "supervised-baselines/deepsense_main_ce.py",
+      "supervised-baselines/deepsense_model.py",
+      "supervised-baselines/single_main_ce.py",
+      "supervised-baselines/single_model.py",
+      "supervised-baselines/util.py"
+    ],
+    "readme_cpc_lines": [
+      [
+        88,
+        " * Note: For the CPC baseline on the USC dataset, please refer to <a href=\"https://github.com/harkash/contrastive-predictive-coding-for-har\">this repo</a>. "
+      ]
+    ],
+    "has_usc_or_tx2_or_cpc_py": []
+  },
+  "L06_readme_cmc_names": {
+    "readme_tree_lines_37_45": [
+      [
+        37,
+        ""
+      ],
+      [
+        38,
+        " |-- CMC                    // codes of the baseline Contrastive Multi-view Learning (CMC)"
+      ],
+      [
+        39,
+        "    |-- main_con.py/\t// main file of contrastive multi-view learning"
+      ],
+      [
+        40,
+        "    |-- main_linear_iterative.py/\t// main file of supervised learning"
+      ],
+      [
+        41,
+        "    |-- data_pre.py/\t\t// prepare for the data"
+      ],
+      [
+        42,
+        "    |-- cosmo_design.py/ \t//  feature augmentation and contrastive loss"
+      ],
+      [
+        43,
+        "    |-- cosmo_model_guide.py/\t// models of unimodal feature encoders and the attention based classifier"
+      ],
+      [
+        44,
+        "    |-- util.py/\t// utility functions"
+      ],
+      [
+        45,
+        ""
+      ]
+    ],
+    "readme_quickstart_lines_72_78": [
+      [
+        72,
+        "* Run the following code for the baseline Contrastive Multi-view Learning (CMC)"
+      ],
+      [
+        73,
+        "    ```bash"
+      ],
+      [
+        74,
+        "    cd ./sample-code-UTD/CMC/"
+      ],
+      [
+        75,
+        "    python3 main_con.py --batch_size 32 --label_rate 5 --learning_rate 0.01"
+      ],
+      [
+        76,
+        "    python3 main_linear.py --batch_size 16 --label_rate 5 --learning_rate 0.001"
+      ],
+      [
+        77,
+        "    ```"
+      ],
+      [
+        78,
+        "    "
+      ]
+    ],
+    "actual_cmc_py_files": [
+      "cmc_design.py",
+      "cmc_model.py",
+      "data_pre.py",
+      "main_con.py",
+      "main_linear.py",
+      "util.py"
+    ]
+  },
+  "L07_license_text": {
+    "readme_line_98": "The code of this project are made available for non-commercial, academic research only. If you would like to use the code of this project, please cite the following paper:",
+    "license_first_3_lines": [
+      "MIT License",
+      "",
+      "Copyright (c) 2022 Xiaomin OUYANG "
+    ]
+  },
+  "L08_dataloader_and_shuffle": {
+    "loaders": {
+      "Cosmo/main_con.py": {
+        "default_num_workers": 16,
+        "val_loader_shuffle_true": false
+      },
+      "Cosmo/main_linear_iterative.py": {
+        "default_num_workers": 16,
+        "val_loader_shuffle_true": true
+      },
+      "CMC/main_con.py": {
+        "default_num_workers": 16,
+        "val_loader_shuffle_true": false
+      },
+      "CMC/main_linear.py": {
+        "default_num_workers": 16,
+        "val_loader_shuffle_true": true
+      },
+      "supervised-baselines/attnsense_main_ce.py": {
+        "default_num_workers": 16,
+        "val_loader_shuffle_true": true
+      },
+      "supervised-baselines/deepsense_main_ce.py": {
+        "default_num_workers": 16,
+        "val_loader_shuffle_true": true
+      },
+      "supervised-baselines/single_main_ce.py": {
+        "default_num_workers": 16,
+        "val_loader_shuffle_true": true
+      }
+    },
+    "dataset_getitem_returns_id": false,
+    "shuffle_invariance_acc_equal": true,
+    "shuffle_invariance_macro_f1_equal": true
+  },
+  "L09_supervised_lr_schedule": {
+    "unique_lrs_epochs_1_to_300": [
+      0.001
+    ],
+    "lr_at_epoch_350": 0.001,
+    "lr_at_epoch_351": 0.0001
+  },
+  "L10_num_class_3": {
+    "loaded_ids": [
+      "a1_s6_t3",
+      "a2_s5_t4",
+      "a3_s3_t4"
+    ],
+    "y_values": [
+      0,
+      1,
+      2
+    ],
+    "only_first_k_classes": true
+  }
+}
