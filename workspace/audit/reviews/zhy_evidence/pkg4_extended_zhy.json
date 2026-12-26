@@ -1,0 +1,1567 @@
+{
+  "meta": {
+    "reviewer": "zhy",
+    "date": "2026-12-26",
+    "python": "3.9.7 (default, Sep 16 2021, 16:59:28) [MSC v.1916 64 bit (AMD64)]",
+    "torch": "1.8.1+cpu",
+    "numpy": "1.20.3"
+  },
+  "D07": {
+    "actual_sample_counts_5pct": {
+      "labeled_train": 27,
+      "unlabeled_train": 513,
+      "test": 215
+    },
+    "script_defaults": {
+      "Cosmo/main_con.py": {
+        "--batch_size": {
+          "line": 36,
+          "type": "int",
+          "default": 32
+        },
+        "--learning_rate": {
+          "line": 44,
+          "type": "float",
+          "default": 0.01
+        },
+        "--epochs": {
+          "line": 40,
+          "type": "int",
+          "default": 300
+        },
+        "--lr_decay_epochs": {
+          "line": 46,
+          "type": "str",
+          "default": "100,200,300"
+        },
+        "--lr_decay_rate": {
+          "line": 48,
+          "type": "float",
+          "default": 0.9
+        },
+        "--weight_decay": {
+          "line": 50,
+          "type": "float",
+          "default": 0.0001
+        },
+        "--momentum": {
+          "line": 52,
+          "type": "float",
+          "default": 0.9
+        },
+        "--num_workers": {
+          "line": 38,
+          "type": "int",
+          "default": 16
+        },
+        "--label_rate": {
+          "line": 65,
+          "type": "int",
+          "default": 5
+        },
+        "--num_class": {
+          "line": 59,
+          "type": "int",
+          "default": 27
+        },
+        "--num_positive": {
+          "line": 71,
+          "type": "int",
+          "default": 9
+        },
+        "--temp": {
+          "line": 75,
+          "type": "float",
+          "default": 0.07
+        },
+        "--method": {
+          "line": 69,
+          "type": "str",
+          "default": "Cosmo",
+          "choices": [
+            "Cosmo"
+          ]
+        },
+        "--dataset": {
+          "line": 57,
+          "type": "str",
+          "default": "UTD-MHAD",
+          "choices": [
+            "USC-HAR",
+            "UTD-MHAD",
+            "ours"
+          ]
+        }
+      },
+      "Cosmo/main_linear_iterative.py": {
+        "--batch_size": {
+          "line": 34,
+          "type": "int",
+          "default": 16
+        },
+        "--learning_rate": {
+          "line": 44,
+          "type": "float",
+          "default": 0.001
+        },
+        "--epochs": {
+          "line": 38,
+          "type": "int",
+          "default": 500
+        },
+        "--lr_decay_epochs": {
+          "line": 46,
+          "type": "str",
+          "default": "350,400,450"
+        },
+        "--lr_decay_rate": {
+          "line": 48,
+          "type": "float",
+          "default": 0.9
+        },
+        "--weight_decay": {
+          "line": 50,
+          "type": "float",
+          "default": 0.0001
+        },
+        "--momentum": {
+          "line": 52,
+          "type": "float",
+          "default": 0.9
+        },
+        "--trial": {
+          "line": 78,
+          "type": "int",
+          "default": "3"
+        },
+        "--num_workers": {
+          "line": 36,
+          "type": "int",
+          "default": 16
+        },
+        "--iterative_epochs": {
+          "line": 40,
+          "type": "int",
+          "default": 5
+        },
+        "--label_rate": {
+          "line": 67,
+          "type": "int",
+          "default": 5
+        },
+        "--num_class": {
+          "line": 61,
+          "type": "int",
+          "default": 27
+        },
+        "--guide_flag": {
+          "line": 80,
+          "type": "int",
+          "default": "1"
+        },
+        "--method": {
+          "line": 59,
+          "type": "str",
+          "default": "iterative",
+          "choices": [
+            "iterative",
+            "finetune"
+          ]
+        },
+        "--dataset": {
+          "line": 57,
+          "type": "str",
+          "default": "UTD-MHAD",
+          "choices": [
+            "USC-HAR",
+            "UTD-MHAD",
+            "ours"
+          ]
+        },
+        "--ckpt": {
+          "line": 76,
+          "type": "str",
+          "default": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_"
+        }
+      },
+      "CMC/main_con.py": {
+        "--batch_size": {
+          "line": 36,
+          "type": "int",
+          "default": 27
+        },
+        "--learning_rate": {
+          "line": 44,
+          "type": "float",
+          "default": 0.01
+        },
+        "--epochs": {
+          "line": 40,
+          "type": "int",
+          "default": 300
+        },
+        "--lr_decay_epochs": {
+          "line": 46,
+          "type": "str",
+          "default": "100,200,300"
+        },
+        "--lr_decay_rate": {
+          "line": 48,
+          "type": "float",
+          "default": 0.9
+        },
+        "--weight_decay": {
+          "line": 50,
+          "type": "float",
+          "default": 0.0001
+        },
+        "--momentum": {
+          "line": 52,
+          "type": "float",
+          "default": 0.9
+        },
+        "--trial": {
+          "line": 85,
+          "type": "str",
+          "default": "0"
+        },
+        "--num_workers": {
+          "line": 38,
+          "type": "int",
+          "default": 16
+        },
+        "--label_rate": {
+          "line": 65,
+          "type": "int",
+          "default": 5
+        },
+        "--num_class": {
+          "line": 59,
+          "type": "int",
+          "default": 27
+        },
+        "--num_positive": {
+          "line": 71,
+          "type": "int",
+          "default": 2
+        },
+        "--temp": {
+          "line": 75,
+          "type": "float",
+          "default": 0.07
+        },
+        "--method": {
+          "line": 69,
+          "type": "str",
+          "default": "CMC",
+          "choices": [
+            "ConFusion",
+            "CMC"
+          ]
+        },
+        "--dataset": {
+          "line": 57,
+          "type": "str",
+          "default": "UTD-MHAD",
+          "choices": [
+            "USC-HAR",
+            "UTD-MHAD"
+          ]
+        }
+      },
+      "CMC/main_linear.py": {
+        "--batch_size": {
+          "line": 34,
+          "type": "int",
+          "default": 27
+        },
+        "--learning_rate": {
+          "line": 44,
+          "type": "float",
+          "default": 0.001
+        },
+        "--epochs": {
+          "line": 38,
+          "type": "int",
+          "default": 500
+        },
+        "--lr_decay_epochs": {
+          "line": 46,
+          "type": "str",
+          "default": "350,400,450"
+        },
+        "--lr_decay_rate": {
+          "line": 48,
+          "type": "float",
+          "default": 0.9
+        },
+        "--weight_decay": {
+          "line": 50,
+          "type": "float",
+          "default": 0.0001
+        },
+        "--momentum": {
+          "line": 52,
+          "type": "float",
+          "default": 0.9
+        },
+        "--trial": {
+          "line": 77,
+          "type": "int",
+          "default": "3"
+        },
+        "--num_workers": {
+          "line": 36,
+          "type": "int",
+          "default": 16
+        },
+        "--iterative_epochs": {
+          "line": 40,
+          "type": "int",
+          "default": 20
+        },
+        "--label_rate": {
+          "line": 65,
+          "type": "int",
+          "default": 5
+        },
+        "--num_class": {
+          "line": 59,
+          "type": "int",
+          "default": 27
+        },
+        "--dataset": {
+          "line": 57,
+          "type": "str",
+          "default": "UTD-MHAD",
+          "choices": [
+            "USC-HAR",
+            "UTD-MHAD"
+          ]
+        },
+        "--ckpt": {
+          "line": 75,
+          "type": "str",
+          "default": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_"
+        }
+      },
+      "supervised-baselines/attnsense_main_ce.py": {
+        "--batch_size": {
+          "line": 38,
+          "type": "int",
+          "default": 16
+        },
+        "--learning_rate": {
+          "line": 46,
+          "type": "float",
+          "default": 0.001
+        },
+        "--epochs": {
+          "line": 42,
+          "type": "int",
+          "default": 300
+        },
+        "--lr_decay_epochs": {
+          "line": 52,
+          "type": "str",
+          "default": "350,400,450"
+        },
+        "--lr_decay_rate": {
+          "line": 54,
+          "type": "float",
+          "default": 0.1
+        },
+        "--weight_decay": {
+          "line": 50,
+          "type": "float",
+          "default": 0.0001
+        },
+        "--momentum": {
+          "line": 48,
+          "type": "float",
+          "default": 0.9
+        },
+        "--trial": {
+          "line": 77,
+          "type": "str",
+          "default": "3"
+        },
+        "--num_workers": {
+          "line": 40,
+          "type": "int",
+          "default": 16
+        },
+        "--label_rate": {
+          "line": 67,
+          "type": "int",
+          "default": 5
+        },
+        "--num_class": {
+          "line": 61,
+          "type": "int",
+          "default": 27
+        },
+        "--dataset": {
+          "line": 59,
+          "type": "str",
+          "default": "UTD-MHAD",
+          "choices": [
+            "USC-HAR",
+            "UTD-MHAD"
+          ]
+        }
+      },
+      "supervised-baselines/deepsense_main_ce.py": {
+        "--batch_size": {
+          "line": 37,
+          "type": "int",
+          "default": 16
+        },
+        "--learning_rate": {
+          "line": 45,
+          "type": "float",
+          "default": 0.001
+        },
+        "--epochs": {
+          "line": 41,
+          "type": "int",
+          "default": 300
+        },
+        "--lr_decay_epochs": {
+          "line": 51,
+          "type": "str",
+          "default": "350,400,450"
+        },
+        "--lr_decay_rate": {
+          "line": 53,
+          "type": "float",
+          "default": 0.1
+        },
+        "--weight_decay": {
+          "line": 49,
+          "type": "float",
+          "default": 0.0001
+        },
+        "--momentum": {
+          "line": 47,
+          "type": "float",
+          "default": 0.9
+        },
+        "--trial": {
+          "line": 76,
+          "type": "str",
+          "default": "3"
+        },
+        "--num_workers": {
+          "line": 39,
+          "type": "int",
+          "default": 16
+        },
+        "--label_rate": {
+          "line": 66,
+          "type": "int",
+          "default": 5
+        },
+        "--num_class": {
+          "line": 60,
+          "type": "int",
+          "default": 27
+        },
+        "--dataset": {
+          "line": 58,
+          "type": "str",
+          "default": "UTD-MHAD",
+          "choices": [
+            "USC-HAR",
+            "UTD-MHAD",
+            "ours"
+          ]
+        }
+      },
+      "supervised-baselines/single_main_ce.py": {
+        "--batch_size": {
+          "line": 37,
+          "type": "int",
+          "default": 16
+        },
+        "--learning_rate": {
+          "line": 45,
+          "type": "float",
+          "default": 0.001
+        },
+        "--epochs": {
+          "line": 41,
+          "type": "int",
+          "default": 300
+        },
+        "--lr_decay_epochs": {
+          "line": 51,
+          "type": "str",
+          "default": "350,400,450"
+        },
+        "--lr_decay_rate": {
+          "line": 53,
+          "type": "float",
+          "default": 0.1
+        },
+        "--weight_decay": {
+          "line": 49,
+          "type": "float",
+          "default": 0.0001
+        },
+        "--momentum": {
+          "line": 47,
+          "type": "float",
+          "default": 0.9
+        },
+        "--trial": {
+          "line": 79,
+          "type": "int",
+          "default": "3"
+        },
+        "--num_workers": {
+          "line": 39,
+          "type": "int",
+          "default": 16
+        },
+        "--label_rate": {
+          "line": 69,
+          "type": "int",
+          "default": 5
+        },
+        "--num_class": {
+          "line": 63,
+          "type": "int",
+          "default": 27
+        },
+        "--dataset": {
+          "line": 59,
+          "type": "str",
+          "default": "UTD-MHAD",
+          "choices": [
+            "USC-HAR",
+            "UTD-MHAD",
+            "ours"
+          ]
+        }
+      }
+    },
+    "ckpt_hardcodes": {
+      "Cosmo/main_linear_iterative.py": {
+        "line": 146,
+        "code": "ckpt_path = opt.ckpt + str(opt.label_rate) + '_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth'"
+      },
+      "CMC/main_linear.py": {
+        "line": 142,
+        "code": "ckpt_path = opt.ckpt + str(opt.label_rate) + '_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth'"
+      }
+    },
+    "step_budgets_5pct": {
+      "stage1_paper_bsz64_300ep": {
+        "n_samples": 513,
+        "batch_size": 64,
+        "epochs": 300,
+        "steps_per_epoch": 9,
+        "last_batch_size": 1,
+        "total_steps": 2700,
+        "lr_epoch_1": 0.01,
+        "lr_epoch_last": 0.008100000000000001,
+        "effective_lr_step_sum": 24.39
+      },
+      "stage1_cosmo_default_and_readme_bsz32_300ep": {
+        "n_samples": 513,
+        "batch_size": 32,
+        "epochs": 300,
+        "steps_per_epoch": 17,
+        "last_batch_size": 1,
+        "total_steps": 5100,
+        "lr_epoch_1": 0.01,
+        "lr_epoch_last": 0.008100000000000001,
+        "effective_lr_step_sum": 46.07
+      },
+      "stage1_cmc_default_bsz27_300ep": {
+        "n_samples": 513,
+        "batch_size": 27,
+        "epochs": 300,
+        "steps_per_epoch": 19,
+        "last_batch_size": 27,
+        "total_steps": 5700,
+        "lr_epoch_1": 0.01,
+        "lr_epoch_last": 0.008100000000000001,
+        "effective_lr_step_sum": 51.49
+      },
+      "stage1_cmc_readme_bsz32_300ep": {
+        "n_samples": 513,
+        "batch_size": 32,
+        "epochs": 300,
+        "steps_per_epoch": 17,
+        "last_batch_size": 1,
+        "total_steps": 5100,
+        "lr_epoch_1": 0.01,
+        "lr_epoch_last": 0.008100000000000001,
+        "effective_lr_step_sum": 46.07
+      },
+      "stage2_cosmo_default_and_readme_bsz16_500ep": {
+        "n_samples": 27,
+        "batch_size": 16,
+        "epochs": 500,
+        "steps_per_epoch": 2,
+        "last_batch_size": 11,
+        "total_steps": 1000,
+        "lr_epoch_1": 0.001,
+        "lr_epoch_last": 0.0007290000000000002,
+        "effective_lr_step_sum": 0.9439
+      },
+      "stage2_cmc_default_bsz27_500ep": {
+        "n_samples": 27,
+        "batch_size": 27,
+        "epochs": 500,
+        "steps_per_epoch": 1,
+        "last_batch_size": 27,
+        "total_steps": 500,
+        "lr_epoch_1": 0.001,
+        "lr_epoch_last": 0.0007290000000000002,
+        "effective_lr_step_sum": 0.47195
+      },
+      "stage2_cmc_readme_bsz16_500ep": {
+        "n_samples": 27,
+        "batch_size": 16,
+        "epochs": 500,
+        "steps_per_epoch": 2,
+        "last_batch_size": 11,
+        "total_steps": 1000,
+        "lr_epoch_1": 0.001,
+        "lr_epoch_last": 0.0007290000000000002,
+        "effective_lr_step_sum": 0.9439
+      },
+      "supervised_baselines_default_and_readme_bsz16_300ep": {
+        "n_samples": 27,
+        "batch_size": 16,
+        "epochs": 300,
+        "steps_per_epoch": 2,
+        "last_batch_size": 11,
+        "total_steps": 600,
+        "lr_epoch_1": 0.001,
+        "lr_epoch_last": 0.001,
+        "effective_lr_step_sum": 0.6
+      }
+    },
+    "multi_rate_step_budgets": {
+      "5": {
+        "n_labeled": 27,
+        "Cosmo_or_CMC_readme_bsz16_500ep": 1000,
+        "CMC_default_bsz27_500ep": 500,
+        "Supervised_bsz16_300ep": 600,
+        "bsz16_last_batch_size": 11
+      },
+      "10": {
+        "n_labeled": 54,
+        "Cosmo_or_CMC_readme_bsz16_500ep": 2000,
+        "CMC_default_bsz27_500ep": 1000,
+        "Supervised_bsz16_300ep": 1200,
+        "bsz16_last_batch_size": 6
+      },
+      "15": {
+        "n_labeled": 81,
+        "Cosmo_or_CMC_readme_bsz16_500ep": 3000,
+        "CMC_default_bsz27_500ep": 1500,
+        "Supervised_bsz16_300ep": 1800,
+        "bsz16_last_batch_size": 1
+      },
+      "20": {
+        "n_labeled": 108,
+        "Cosmo_or_CMC_readme_bsz16_500ep": 3500,
+        "CMC_default_bsz27_500ep": 2000,
+        "Supervised_bsz16_300ep": 2100,
+        "bsz16_last_batch_size": 12
+      },
+      "30": {
+        "n_labeled": 162,
+        "Cosmo_or_CMC_readme_bsz16_500ep": 5500,
+        "CMC_default_bsz27_500ep": 3000,
+        "Supervised_bsz16_300ep": 3300,
+        "bsz16_last_batch_size": 2
+      },
+      "40": {
+        "n_labeled": 216,
+        "Cosmo_or_CMC_readme_bsz16_500ep": 7000,
+        "CMC_default_bsz27_500ep": 4000,
+        "Supervised_bsz16_300ep": 4200,
+        "bsz16_last_batch_size": 8
+      }
+    }
+  },
+  "L02": {
+    "zip_total_entries": 1753,
+    "zip_real_entries": 1744,
+    "zip_macosx_entries": 9,
+    "zip_ds_store_files": [
+      "UTD-data/.DS_Store",
+      "UTD-data/split-6-2/.DS_Store",
+      "UTD-data/split-6-2/test/.DS_Store",
+      "UTD-data/split-6-2/train/.DS_Store",
+      "UTD-data/split-6-2/test/skeleton/.DS_Store",
+      "UTD-data/split-6-2/test/inertial/.DS_Store",
+      "UTD-data/split-6-2/train/label-27-5-percent/.DS_Store",
+      "UTD-data/split-6-2/train/label-27-5-percent/label/.DS_Store",
+      "UTD-data/split-6-2/train/label-27-5-percent/unlabel/.DS_Store"
+    ],
+    "zip_train_dirs_excluding_macosx": [
+      "label-27-5-percent"
+    ],
+    "zip_npy_count": 1722,
+    "extracted_npy_count": 1722,
+    "zip_equals_extracted_npy_set": true,
+    "pool_counts": {
+      "label_5pct_imu": 27,
+      "label_5pct_skel": 27,
+      "unlabel_5pct_imu": 619,
+      "unlabel_5pct_skel": 619,
+      "label_unlabel_disjoint": true,
+      "train_pool_total": 646,
+      "test_pool_total": 215,
+      "train_test_disjoint": true,
+      "total_valid_utd_samples": 861
+    },
+    "all_three_data_pre_identical_rate_tables": true,
+    "rate_checks": {
+      "5": {
+        "train_folder": "label-27-5-percent",
+        "exists_in_zip_and_extracted": true,
+        "count": 27,
+        "unique_count": 27,
+        "expected_per_class": 1,
+        "all_27_classes_exact_count": true,
+        "subjects_used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_with_test_pool": [],
+        "all_in_5pct_train_pool_imu": true,
+        "all_in_5pct_train_pool_skel": true,
+        "runtime_flag1_error": null,
+        "runtime_flag3_error": null
+      },
+      "10": {
+        "train_folder": "label-54-10-percent",
+        "exists_in_zip_and_extracted": false,
+        "count": 54,
+        "unique_count": 54,
+        "expected_per_class": 2,
+        "all_27_classes_exact_count": true,
+        "subjects_used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_with_test_pool": [],
+        "all_in_5pct_train_pool_imu": true,
+        "all_in_5pct_train_pool_skel": true,
+        "runtime_flag1_error": "FileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/label/inertial/a1_s6_t3_inertial.npy'",
+        "runtime_flag3_error": "FileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/unlabel/inertial/a1_s1_t1_inertial.npy'"
+      },
+      "15": {
+        "train_folder": "label-81-15-percent",
+        "exists_in_zip_and_extracted": false,
+        "count": 81,
+        "unique_count": 81,
+        "expected_per_class": 3,
+        "all_27_classes_exact_count": true,
+        "subjects_used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_with_test_pool": [],
+        "all_in_5pct_train_pool_imu": true,
+        "all_in_5pct_train_pool_skel": true,
+        "runtime_flag1_error": "FileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-81-15-percent/label/inertial/a1_s6_t4_inertial.npy'",
+        "runtime_flag3_error": "FileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-81-15-percent/unlabel/inertial/a1_s1_t1_inertial.npy'"
+      },
+      "20": {
+        "train_folder": "label-108-20-percent",
+        "exists_in_zip_and_extracted": false,
+        "count": 108,
+        "unique_count": 108,
+        "expected_per_class": 4,
+        "all_27_classes_exact_count": true,
+        "subjects_used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_with_test_pool": [],
+        "all_in_5pct_train_pool_imu": true,
+        "all_in_5pct_train_pool_skel": true,
+        "runtime_flag1_error": "FileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-108-20-percent/label/inertial/a1_s2_t3_inertial.npy'",
+        "runtime_flag3_error": "FileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-108-20-percent/unlabel/inertial/a1_s1_t3_inertial.npy'"
+      },
+      "30": {
+        "train_folder": "label-162-30-percent",
+        "exists_in_zip_and_extracted": false,
+        "count": 162,
+        "unique_count": 162,
+        "expected_per_class": 6,
+        "all_27_classes_exact_count": true,
+        "subjects_used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_with_test_pool": [],
+        "all_in_5pct_train_pool_imu": true,
+        "all_in_5pct_train_pool_skel": true,
+        "runtime_flag1_error": "FileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-162-30-percent/label/inertial/a1_s2_t4_inertial.npy'",
+        "runtime_flag3_error": "FileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-162-30-percent/unlabel/inertial/a1_s1_t2_inertial.npy'"
+      },
+      "40": {
+        "train_folder": "label-216-40-percent",
+        "exists_in_zip_and_extracted": false,
+        "count": 216,
+        "unique_count": 216,
+        "expected_per_class": 8,
+        "all_27_classes_exact_count": true,
+        "subjects_used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_with_test_pool": [],
+        "all_in_5pct_train_pool_imu": true,
+        "all_in_5pct_train_pool_skel": true,
+        "runtime_flag1_error": "FileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-216-40-percent/label/inertial/a1_s2_t1_inertial.npy'",
+        "runtime_flag3_error": "FileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-216-40-percent/unlabel/inertial/a1_s1_t1_inertial.npy'"
+      }
+    },
+    "unsupported_rate_25_error": "UnboundLocalError: local variable 'label_file_name' referenced before assignment"
+  },
+  "L03": {
+    "cosmo_top_level_entries": [
+      "LICENSE",
+      "UTD-data.zip",
+      "sample-code-UTD"
+    ],
+    "total_py_files": 20,
+    "py_files": [
+      "CMC/cmc_design.py",
+      "CMC/cmc_model.py",
+      "CMC/data_pre.py",
+      "CMC/main_con.py",
+      "CMC/main_linear.py",
+      "CMC/util.py",
+      "Cosmo/cosmo_design.py",
+      "Cosmo/cosmo_model_guide.py",
+      "Cosmo/data_pre.py",
+      "Cosmo/main_con.py",
+      "Cosmo/main_linear_iterative.py",
+      "Cosmo/util.py",
+      "supervised-baselines/attnsense_main_ce.py",
+      "supervised-baselines/attnsense_model.py",
+      "supervised-baselines/data_pre.py",
+      "supervised-baselines/deepsense_main_ce.py",
+      "supervised-baselines/deepsense_model.py",
+      "supervised-baselines/single_main_ce.py",
+      "supervised-baselines/single_model.py",
+      "supervised-baselines/util.py"
+    ],
+    "has_cosmo_readme_in_working_tree": false,
+    "has_cosmo_materials_in_working_tree": false,
+    "locked_readme_git_blob_sha1": "3dfc4e6d2121589f13dcb1541544197f54507377",
+    "readme_scope_lines": [
+      [
+        28,
+        "|--sample-code-UTD // sample code of each approach on the UTD dataset"
+      ],
+      [
+        88,
+        " * Note: For the CPC baseline on the USC dataset, please refer to <a href=\"https://github.com/harkash/contrastive-predictive-coding-for-har\">this repo</a>. "
+      ]
+    ],
+    "keyword_hits_in_20_py_files": {
+      "hopkins": [],
+      "silhouette_or_kmeans": [],
+      "usc_mention": [
+        "CMC/main_con.py:58: choices=['USC-HAR', 'UTD-MHAD'], help='dataset')",
+        "CMC/main_linear.py:58: choices=['USC-HAR', 'UTD-MHAD'], help='dataset')",
+        "Cosmo/main_con.py:58: choices=['USC-HAR', 'UTD-MHAD', 'ours'], help='dataset')",
+        "Cosmo/main_linear_iterative.py:58: choices=['USC-HAR', 'UTD-MHAD', 'ours'], help='dataset')",
+        "supervised-baselines/attnsense_main_ce.py:60: choices=['USC-HAR', 'UTD-MHAD'], help='dataset')",
+        "supervised-baselines/deepsense_main_ce.py:59: choices=['USC-HAR', 'UTD-MHAD', 'ours'], help='dataset')",
+        "supervised-baselines/single_main_ce.py:60: choices=['USC-HAR', 'UTD-MHAD', 'ours'], help='dataset')"
+      ],
+      "ours_mention": [
+        "Cosmo/main_con.py:58: choices=['USC-HAR', 'UTD-MHAD', 'ours'], help='dataset')",
+        "Cosmo/main_linear_iterative.py:58: choices=['USC-HAR', 'UTD-MHAD', 'ours'], help='dataset')",
+        "supervised-baselines/deepsense_main_ce.py:59: choices=['USC-HAR', 'UTD-MHAD', 'ours'], help='dataset')",
+        "supervised-baselines/single_main_ce.py:60: choices=['USC-HAR', 'UTD-MHAD', 'ours'], help='dataset')"
+      ],
+      "cpc_mention": [],
+      "jetson_or_tx2": [],
+      "radar_or_depth": [
+        "CMC/data_pre.py:174: # except a8_s1_t4_depth, a23_s6_t4_depth, a27_s8_t4_depth",
+        "CMC/data_pre.py:189: # except a8_s1_t4_depth, a23_s6_t4_depth, a27_s8_t4_depth",
+        "Cosmo/data_pre.py:175: # except a8_s1_t4_depth, a23_s6_t4_depth, a27_s8_t4_depth",
+        "Cosmo/data_pre.py:190: # except a8_s1_t4_depth, a23_s6_t4_depth, a27_s8_t4_depth",
+        "supervised-baselines/data_pre.py:174: # except a8_s1_t4_depth, a23_s6_t4_depth, a27_s8_t4_depth",
+        "supervised-baselines/data_pre.py:189: # except a8_s1_t4_depth, a23_s6_t4_depth, a27_s8_t4_depth"
+      ],
+      "guide_hardcode_03_07": [
+        "Cosmo/cosmo_model_guide.py:156: init_score = np.array([0.3, 0.7])"
+      ]
+    }
+  },
+  "L06": {
+    "cmc_tree_block": [
+      [
+        38,
+        " |-- CMC                    // codes of the baseline Contrastive Multi-view Learning (CMC)"
+      ],
+      [
+        39,
+        "    |-- main_con.py/\t// main file of contrastive multi-view learning"
+      ],
+      [
+        40,
+        "    |-- main_linear_iterative.py/\t// main file of supervised learning"
+      ],
+      [
+        41,
+        "    |-- data_pre.py/\t\t// prepare for the data"
+      ],
+      [
+        42,
+        "    |-- cosmo_design.py/ \t//  feature augmentation and contrastive loss"
+      ],
+      [
+        43,
+        "    |-- cosmo_model_guide.py/\t// models of unimodal feature encoders and the attention based classifier"
+      ],
+      [
+        44,
+        "    |-- util.py/\t// utility functions"
+      ]
+    ],
+    "cmc_tree_listed_files": [
+      "main_con.py",
+      "main_linear_iterative.py",
+      "data_pre.py",
+      "cosmo_design.py",
+      "cosmo_model_guide.py",
+      "util.py"
+    ],
+    "cmc_actual_files": [
+      "cmc_design.py",
+      "cmc_model.py",
+      "data_pre.py",
+      "main_con.py",
+      "main_linear.py",
+      "util.py"
+    ],
+    "tree_only_nonexistent": [
+      "cosmo_design.py",
+      "cosmo_model_guide.py",
+      "main_linear_iterative.py"
+    ],
+    "actual_only_missing_in_tree": [
+      "cmc_design.py",
+      "cmc_model.py",
+      "main_linear.py"
+    ],
+    "cmc_quickstart_block": [
+      [
+        72,
+        "* Run the following code for the baseline Contrastive Multi-view Learning (CMC)"
+      ],
+      [
+        73,
+        "    ```bash"
+      ],
+      [
+        74,
+        "    cd ./sample-code-UTD/CMC/"
+      ],
+      [
+        75,
+        "    python3 main_con.py --batch_size 32 --label_rate 5 --learning_rate 0.01"
+      ],
+      [
+        76,
+        "    python3 main_linear.py --batch_size 16 --label_rate 5 --learning_rate 0.001"
+      ],
+      [
+        77,
+        "    ```"
+      ]
+    ],
+    "cosmo_actual_files": [
+      "cosmo_design.py",
+      "cosmo_model_guide.py",
+      "data_pre.py",
+      "main_con.py",
+      "main_linear_iterative.py",
+      "util.py"
+    ],
+    "supervised_actual_files": [
+      "attnsense_main_ce.py",
+      "attnsense_model.py",
+      "data_pre.py",
+      "deepsense_main_ce.py",
+      "deepsense_model.py",
+      "single_main_ce.py",
+      "single_model.py",
+      "util.py"
+    ]
+  },
+  "L07": {
+    "readme_citation_lines_97_100": [
+      [
+        97,
+        "# Citation"
+      ],
+      [
+        98,
+        "The code of this project are made available for non-commercial, academic research only. If you would like to use the code of this project, please cite the following paper:"
+      ],
+      [
+        99,
+        "```"
+      ],
+      [
+        100,
+        "@inproceedings{ouyang2022cosmo,"
+      ]
+    ],
+    "license_full_text_lines": [
+      [
+        1,
+        "MIT License"
+      ],
+      [
+        2,
+        ""
+      ],
+      [
+        3,
+        "Copyright (c) 2022 Xiaomin OUYANG "
+      ],
+      [
+        4,
+        ""
+      ],
+      [
+        5,
+        "Permission is hereby granted, free of charge, to any person obtaining a copy"
+      ],
+      [
+        6,
+        "of this software and associated documentation files (the \"Software\"), to deal"
+      ],
+      [
+        7,
+        "in the Software without restriction, including without limitation the rights"
+      ],
+      [
+        8,
+        "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+      ],
+      [
+        9,
+        "copies of the Software, and to permit persons to whom the Software is"
+      ],
+      [
+        10,
+        "furnished to do so, subject to the following conditions:"
+      ],
+      [
+        11,
+        ""
+      ],
+      [
+        12,
+        "The above copyright notice and this permission notice shall be included in all"
+      ],
+      [
+        13,
+        "copies or substantial portions of the Software."
+      ],
+      [
+        14,
+        ""
+      ],
+      [
+        15,
+        "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR"
+      ],
+      [
+        16,
+        "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,"
+      ],
+      [
+        17,
+        "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE"
+      ],
+      [
+        18,
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      [
+        19,
+        "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,"
+      ],
+      [
+        20,
+        "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE"
+      ],
+      [
+        21,
+        "SOFTWARE."
+      ]
+    ],
+    "license_grants_sell_and_sublicense": true,
+    "readme_restricts_non_commercial_academic": true
+  },
+  "L08": {
+    "cpu_count": 16,
+    "loader_info": {
+      "Cosmo/main_con.py": {
+        "num_workers_line": 38,
+        "val_loader": []
+      },
+      "Cosmo/main_linear_iterative.py": {
+        "num_workers_line": 36,
+        "val_loader": [
+          {
+            "line": 132,
+            "has_shuffle_true": true,
+            "snippet": "val_loader = torch.utils.data.DataLoader(         test_dataset, batch_size=opt.batch_size,         num_workers=opt.num_workers, pin_memory=True, shuffle=True)"
+          },
+          {
+            "line": 306,
+            "has_shuffle_true": false,
+            "snippet": "train_loader, val_loader = set_loader(opt)          # build model and criterion         model, classifier, criterion = set_model(opt)"
+          }
+        ]
+      },
+      "CMC/main_con.py": {
+        "num_workers_line": 38,
+        "val_loader": []
+      },
+      "CMC/main_linear.py": {
+        "num_workers_line": 36,
+        "val_loader": [
+          {
+            "line": 129,
+            "has_shuffle_true": true,
+            "snippet": "val_loader = torch.utils.data.DataLoader(         test_dataset, batch_size=opt.batch_size,         num_workers=opt.num_workers, pin_memory=True, shuffle=True)"
+          },
+          {
+            "line": 298,
+            "has_shuffle_true": false,
+            "snippet": "train_loader, val_loader = set_loader(opt)          # build model and criterion         model, classifier, criterion = set_model(opt)"
+          }
+        ]
+      },
+      "supervised-baselines/attnsense_main_ce.py": {
+        "num_workers_line": 40,
+        "val_loader": [
+          {
+            "line": 141,
+            "has_shuffle_true": true,
+            "snippet": "val_loader = torch.utils.data.DataLoader(         test_dataset, batch_size=opt.batch_size,         num_workers=opt.num_workers, pin_memory=True, shuffle=True)"
+          },
+          {
+            "line": 293,
+            "has_shuffle_true": false,
+            "snippet": "train_loader, val_loader = set_loader(opt)          # build model and criterion         model, criterion = set_model(opt)"
+          }
+        ]
+      },
+      "supervised-baselines/deepsense_main_ce.py": {
+        "num_workers_line": 39,
+        "val_loader": [
+          {
+            "line": 140,
+            "has_shuffle_true": true,
+            "snippet": "val_loader = torch.utils.data.DataLoader(         test_dataset, batch_size=opt.batch_size,         num_workers=opt.num_workers, pin_memory=True, shuffle=True)"
+          },
+          {
+            "line": 294,
+            "has_shuffle_true": false,
+            "snippet": "train_loader, val_loader = set_loader(opt)          # build model and criterion         model, criterion = set_model(opt)"
+          }
+        ]
+      },
+      "supervised-baselines/single_main_ce.py": {
+        "num_workers_line": 39,
+        "val_loader": [
+          {
+            "line": 151,
+            "has_shuffle_true": true,
+            "snippet": "val_loader = torch.utils.data.DataLoader(         test_dataset, batch_size=opt.batch_size,         num_workers=opt.num_workers, pin_memory=True, shuffle=True)"
+          },
+          {
+            "line": 302,
+            "has_shuffle_true": false,
+            "snippet": "train_loader, val_loader = set_loader(opt)          # build model and criterion         model, criterion = set_model(opt)"
+          }
+        ]
+      }
+    },
+    "dataset_return_signatures": {
+      "Cosmo/data_pre.py": [
+        "return sensor_data1, sensor_data2, activity_label",
+        "return sensor_data, activity_label"
+      ],
+      "CMC/data_pre.py": [
+        "return sensor_data1, sensor_data2, activity_label",
+        "return sensor_data, activity_label"
+      ],
+      "supervised-baselines/data_pre.py": [
+        "return sensor_data1, sensor_data2, activity_label",
+        "return sensor_data, activity_label"
+      ]
+    },
+    "eval_ref_metrics": {
+      "n_test_samples": 215,
+      "unique_pred_classes": 14,
+      "pred_classes_sample": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        14,
+        16,
+        17
+      ],
+      "acc": 10.232558139534884,
+      "macro_f1": 0.08484831174889654,
+      "avg_loss": 3.3257415948912157
+    },
+    "shuffle_vs_ref_and_id_restoration": {
+      "seed_0": {
+        "acc_equal": true,
+        "macro_f1_equal": true,
+        "confusion_equal": true,
+        "loss_abs_diff": 5.655510504354311e-08,
+        "raw_pred_order_matches_ref": false,
+        "raw_pred_mismatch_count": 153,
+        "raw_label_order_matches_ref": false,
+        "first_10_shuffled_ids": [
+          208,
+          142,
+          147,
+          198,
+          103,
+          38,
+          114,
+          57,
+          212,
+          184
+        ],
+        "restored_pred_exact_match": true,
+        "restored_label_exact_match": true,
+        "restored_logits_max_abs_diff": 4.76837158203125e-07
+      },
+      "seed_1": {
+        "acc_equal": true,
+        "macro_f1_equal": true,
+        "confusion_equal": true,
+        "loss_abs_diff": 1.1089236640060562e-08,
+        "raw_pred_order_matches_ref": false,
+        "raw_pred_mismatch_count": 148,
+        "raw_label_order_matches_ref": false,
+        "first_10_shuffled_ids": [
+          203,
+          14,
+          214,
+          52,
+          114,
+          197,
+          169,
+          72,
+          9,
+          18
+        ],
+        "restored_pred_exact_match": true,
+        "restored_label_exact_match": true,
+        "restored_logits_max_abs_diff": 5.960464477539062e-07
+      },
+      "seed_2026": {
+        "acc_equal": true,
+        "macro_f1_equal": true,
+        "confusion_equal": true,
+        "loss_abs_diff": 5.433725780434884e-08,
+        "raw_pred_order_matches_ref": false,
+        "raw_pred_mismatch_count": 142,
+        "raw_label_order_matches_ref": false,
+        "first_10_shuffled_ids": [
+          101,
+          126,
+          137,
+          95,
+          158,
+          84,
+          97,
+          108,
+          200,
+          59
+        ],
+        "restored_pred_exact_match": true,
+        "restored_label_exact_match": true,
+        "restored_logits_max_abs_diff": 7.152557373046875e-07
+      }
+    },
+    "rng_side_effect": {
+      "next_train_perm_after_val_shuffle_False": [
+        21,
+        25,
+        7,
+        5,
+        1,
+        14,
+        11,
+        0,
+        19,
+        16
+      ],
+      "next_train_perm_after_val_shuffle_True": [
+        1,
+        13,
+        11,
+        20,
+        16,
+        24,
+        7,
+        15,
+        25,
+        5
+      ],
+      "val_shuffle_perturbs_subsequent_rng": true
+    },
+    "windows_dataloader_timing": {
+      "num_workers_0_sec": 0.0022,
+      "num_workers_2_sec": 2.5323,
+      "num_workers_2_err": null
+    }
+  },
+  "L09": {
+    "supervised_default_300ep": {
+      "epochs": 300,
+      "decay_epochs": [
+        350,
+        400,
+        450
+      ],
+      "decay_rate": 0.1,
+      "cosine": false,
+      "lr_epoch_1": 0.001,
+      "lr_epoch_last": 0.001,
+      "unique_lrs": [
+        0.001
+      ],
+      "decay_transitions": []
+    },
+    "supervised_if_500ep": {
+      "epochs": 500,
+      "decay_epochs": [
+        350,
+        400,
+        450
+      ],
+      "decay_rate": 0.1,
+      "cosine": false,
+      "lr_epoch_1": 0.001,
+      "lr_epoch_last": 1.0000000000000002e-06,
+      "unique_lrs": [
+        1.0000000000000002e-06,
+        1.0000000000000003e-05,
+        0.0001,
+        0.001
+      ],
+      "decay_transitions": [
+        {
+          "epoch": 351,
+          "from": 0.001,
+          "to": 0.0001
+        },
+        {
+          "epoch": 401,
+          "from": 0.0001,
+          "to": 1.0000000000000003e-05
+        },
+        {
+          "epoch": 451,
+          "from": 1.0000000000000003e-05,
+          "to": 1.0000000000000002e-06
+        }
+      ]
+    },
+    "supervised_cosine_300ep": {
+      "epochs": 300,
+      "cosine": true,
+      "lr_epoch_1": 0.0009999726120980734,
+      "lr_epoch_last": 1.0000000000000002e-06
+    },
+    "stage1_con_default_300ep": {
+      "epochs": 300,
+      "decay_epochs": [
+        100,
+        200,
+        300
+      ],
+      "decay_rate": 0.9,
+      "cosine": false,
+      "lr_epoch_1": 0.01,
+      "lr_epoch_last": 0.008100000000000001,
+      "unique_lrs": [
+        0.008100000000000001,
+        0.009000000000000001,
+        0.01
+      ],
+      "decay_transitions": [
+        {
+          "epoch": 101,
+          "from": 0.01,
+          "to": 0.009000000000000001
+        },
+        {
+          "epoch": 201,
+          "from": 0.009000000000000001,
+          "to": 0.008100000000000001
+        }
+      ]
+    },
+    "stage2_linear_default_500ep": {
+      "epochs": 500,
+      "decay_epochs": [
+        350,
+        400,
+        450
+      ],
+      "decay_rate": 0.9,
+      "cosine": false,
+      "lr_epoch_1": 0.001,
+      "lr_epoch_last": 0.0007290000000000002,
+      "unique_lrs": [
+        0.0007290000000000002,
+        0.0008100000000000001,
+        0.0009000000000000001,
+        0.001
+      ],
+      "decay_transitions": [
+        {
+          "epoch": 351,
+          "from": 0.001,
+          "to": 0.0009000000000000001
+        },
+        {
+          "epoch": 401,
+          "from": 0.0009000000000000001,
+          "to": 0.0008100000000000001
+        },
+        {
+          "epoch": 451,
+          "from": 0.0008100000000000001,
+          "to": 0.0007290000000000002
+        }
+      ]
+    }
+  },
+  "L10": {
+    "num_class_3_flag1_labeled": {
+      "n_loaded_files": 3,
+      "n_returned_samples": 3,
+      "unique_class_prefixes": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "unique_y_labels": [
+        0,
+        1,
+        2
+      ],
+      "sample_ids_head": [
+        "a1_s6_t3",
+        "a2_s5_t4",
+        "a3_s3_t4"
+      ]
+    },
+    "num_class_3_flag2_test": {
+      "n_loaded_files": 24,
+      "n_returned_samples": 24,
+      "unique_class_prefixes": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "unique_y_labels": [
+        0,
+        1,
+        2
+      ],
+      "sample_ids_head": [
+        "a1_s7_t1",
+        "a1_s7_t2",
+        "a1_s7_t3",
+        "a1_s7_t4",
+        "a1_s8_t1",
+        "a1_s8_t2",
+        "a1_s8_t3",
+        "a1_s8_t4",
+        "a2_s7_t1",
+        "a2_s7_t2"
+      ]
+    },
+    "num_class_3_flag3_unlabeled": {
+      "n_loaded_files": 69,
+      "n_returned_samples": 57,
+      "unique_class_prefixes": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "unique_y_labels": [
+        0,
+        1,
+        2
+      ],
+      "sample_ids_head": [
+        "a1_s1_t1",
+        "a1_s1_t2",
+        "a1_s1_t3",
+        "a1_s1_t4",
+        "a1_s2_t1",
+        "a1_s2_t2",
+        "a1_s2_t3",
+        "a1_s2_t4",
+        "a1_s3_t1",
+        "a1_s3_t2"
+      ]
+    },
+    "accuracy_topk_1_5_error_at_num_class_3": "RuntimeError: selected index k out of range",
+    "accuracy_topk_1_5_ok_at_num_class_5": true
+  }
+}

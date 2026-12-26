@@ -1,0 +1,1419 @@
+{
+  "env": {
+    "python": "3.9.7 (default, Sep 16 2021, 16:59:28) [MSC v.1916 64 bit (AMD64)]",
+    "python_short": "3.9.7",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "1.8.1+cpu",
+    "torchvision": "0.9.1+cpu",
+    "numpy": "1.20.3",
+    "sklearn": "0.24.2",
+    "opencv": "4.5.5",
+    "cuda_available": false,
+    "tensorboard_logger_installed": false,
+    "apex_installed": false,
+    "torch_load_signature": "(f, map_location=None, pickle_module=<module 'pickle' from 'D:\\\\Anaconda\\\\envs\\\\cosmo_py397\\\\lib\\\\pickle.py'>, **pickle_load_args)"
+  },
+  "readme_raw_commands": {
+    "cmd1_cosmo_con": {
+      "cwd": "Cosmo/sample-code-UTD/Cosmo",
+      "cmd": "main_con.py --batch_size 32 --label_rate 5 --learning_rate 0.01",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_con.py\", line 10, in <module>\n    import tensorboard_logger as tb_logger\nModuleNotFoundError: No module named 'tensorboard_logger'\n"
+    },
+    "cmd2_cosmo_lin": {
+      "cwd": "Cosmo/sample-code-UTD/Cosmo",
+      "cmd": "main_linear_iterative.py --batch_size 16 --label_rate 5 --learning_rate 0.001 --guide_flag 1 --method iterative",
+      "returncode": 1,
+      "stdout": "train labeled data:\n(27, 120, 6)\n(27, 40, 20, 3)\n(27,)\ntest data:\nNo such file: a27_s8_t4\nNo such file: a27_s8_t4\n(215, 120, 6)\n(215, 40, 20, 3)\n(215,)\n",
+      "stderr": "D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\sklearn\\utils\\fixes.py:28: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n  from pkg_resources import parse_version  # type: ignore\nTraceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_linear_iterative.py\", line 361, in <module>\n    main()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_linear_iterative.py\", line 309, in main\n    model, classifier, criterion = set_model(opt)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_linear_iterative.py\", line 142, in set_model\n    classifier = LinearClassifierAttn(num_classes=opt.num_class, guide = guide_flag)\nNameError: name 'guide_flag' is not defined\n"
+    },
+    "cmd3_cmc_con": {
+      "cwd": "Cosmo/sample-code-UTD/CMC",
+      "cmd": "main_con.py --batch_size 32 --label_rate 5 --learning_rate 0.01",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\main_con.py\", line 10, in <module>\n    import tensorboard_logger as tb_logger\nModuleNotFoundError: No module named 'tensorboard_logger'\n"
+    },
+    "cmd4_cmc_lin": {
+      "cwd": "Cosmo/sample-code-UTD/CMC",
+      "cmd": "main_linear.py --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "returncode": 1,
+      "stdout": "train labeled data:\n(27, 120, 6)\n(27, 40, 20, 3)\n(27,)\ntest data:\nNo such file: a27_s8_t4\nNo such file: a27_s8_t4\n(215, 120, 6)\n(215, 40, 20, 3)\n(215,)\n",
+      "stderr": "D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\sklearn\\utils\\fixes.py:28: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n  from pkg_resources import parse_version  # type: ignore\nTraceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\main_linear.py\", line 354, in <module>\n    main()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\main_linear.py\", line 301, in main\n    model, classifier, criterion = set_model(opt)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\main_linear.py\", line 143, in set_model\n    ckpt = torch.load(ckpt_path, map_location='cpu')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\serialization.py\", line 579, in load\n    with _open_file_like(f, 'rb') as opened_file:\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\serialization.py\", line 230, in _open_file_like\n    return _open_file(name_or_buffer, mode)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\serialization.py\", line 211, in __init__\n    super(_open_file, self).__init__(open(name, mode))\nFileNotFoundError: [Errno 2] No such file or directory: './save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth'\n"
+    },
+    "cmd5_attnsense": {
+      "cwd": "Cosmo/sample-code-UTD/supervised-baselines",
+      "cmd": "attnsense_main_ce.py --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\attnsense_main_ce.py\", line 9, in <module>\n    import tensorboard_logger as tb_logger\nModuleNotFoundError: No module named 'tensorboard_logger'\n"
+    },
+    "cmd6_deepsense": {
+      "cwd": "Cosmo/sample-code-UTD/supervised-baselines",
+      "cmd": "deepsense_main_ce.py --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\deepsense_main_ce.py\", line 9, in <module>\n    import tensorboard_logger as tb_logger\nModuleNotFoundError: No module named 'tensorboard_logger'\n"
+    },
+    "cmd7_single_imu": {
+      "cwd": "Cosmo/sample-code-UTD/supervised-baselines",
+      "cmd": "single_main_ce.py --modality inertial --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_main_ce.py\", line 9, in <module>\n    import tensorboard_logger as tb_logger\nModuleNotFoundError: No module named 'tensorboard_logger'\n"
+    },
+    "cmd8_single_skel": {
+      "cwd": "Cosmo/sample-code-UTD/supervised-baselines",
+      "cmd": "single_main_ce.py --modality skeleton --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_main_ce.py\", line 9, in <module>\n    import tensorboard_logger as tb_logger\nModuleNotFoundError: No module named 'tensorboard_logger'\n"
+    }
+  },
+  "readme_after_tb_isolation": {
+    "cmd1_cosmo_con": {
+      "ok": false,
+      "exc_type": "AttributeError",
+      "exc_msg": "'Namespace' object has no attribute 'trial'",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 195, in _run\n    return mod.main()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_con.py\", line 216, in main\n    opt = parse_option()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_con.py\", line 99, in parse_option\n    opt.lr_decay_rate, opt.batch_size, opt.temp, opt.trial, opt.epochs)\nAttributeError: 'Namespace' object has no attribute 'trial'\n",
+      "cwd": "Cosmo/sample-code-UTD/Cosmo",
+      "cmd": "main_con.py --batch_size 32 --label_rate 5 --learning_rate 0.01",
+      "blocked_makedirs": []
+    },
+    "cmd2_cosmo_lin": {
+      "ok": false,
+      "exc_type": "NameError",
+      "exc_msg": "name 'guide_flag' is not defined",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 195, in _run\n    return mod.main()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_linear_iterative.py\", line 309, in main\n    model, classifier, criterion = set_model(opt)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_linear_iterative.py\", line 142, in set_model\n    classifier = LinearClassifierAttn(num_classes=opt.num_class, guide = guide_flag)\nNameError: name 'guide_flag' is not defined\n",
+      "cwd": "Cosmo/sample-code-UTD/Cosmo",
+      "cmd": "main_linear_iterative.py --batch_size 16 --label_rate 5 --learning_rate 0.001 --guide_flag 1 --method iterative",
+      "blocked_makedirs": []
+    },
+    "cmd3_cmc_con": {
+      "ok": false,
+      "exc_type": "ImportError",
+      "exc_msg": "cannot import name 'TwoCropTransform' from 'util' (D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\util.py)",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 194, in _run\n    mod = load_module_from_path(script[:-3], SAMPLE_DIR / subdir / script)\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 168, in load_module_from_path\n    spec.loader.exec_module(mod)\n  File \"<frozen importlib._bootstrap_external>\", line 850, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\main_con.py\", line 14, in <module>\n    from util import TwoCropTransform, AverageMeter\nImportError: cannot import name 'TwoCropTransform' from 'util' (D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\util.py)\n",
+      "cwd": "Cosmo/sample-code-UTD/CMC",
+      "cmd": "main_con.py --batch_size 32 --label_rate 5 --learning_rate 0.01",
+      "blocked_makedirs": []
+    },
+    "cmd4_cmc_lin": {
+      "ok": false,
+      "exc_type": "FileNotFoundError",
+      "exc_msg": "[Errno 2] No such file or directory: './save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth'",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 195, in _run\n    return mod.main()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\main_linear.py\", line 301, in main\n    model, classifier, criterion = set_model(opt)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\main_linear.py\", line 143, in set_model\n    ckpt = torch.load(ckpt_path, map_location='cpu')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\serialization.py\", line 579, in load\n    with _open_file_like(f, 'rb') as opened_file:\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\serialization.py\", line 230, in _open_file_like\n    return _open_file(name_or_buffer, mode)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\serialization.py\", line 211, in __init__\n    super(_open_file, self).__init__(open(name, mode))\nFileNotFoundError: [Errno 2] No such file or directory: './save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth'\n",
+      "cwd": "Cosmo/sample-code-UTD/CMC",
+      "cmd": "main_linear.py --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "blocked_makedirs": []
+    },
+    "cmd5_attnsense": {
+      "ok": false,
+      "exc_type": "TypeError",
+      "exc_msg": "'str' object cannot be interpreted as an integer",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 195, in _run\n    return mod.main()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\attnsense_main_ce.py\", line 288, in main\n    result_record = np.zeros((opt.trial, 3))\nTypeError: 'str' object cannot be interpreted as an integer\n",
+      "cwd": "Cosmo/sample-code-UTD/supervised-baselines",
+      "cmd": "attnsense_main_ce.py --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "blocked_makedirs": [
+        "./save/attnsense/UTD-MHAD_tensorboard\\attnsense_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3",
+        "./save/attnsense/UTD-MHAD_models\\attnsense_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3"
+      ]
+    },
+    "cmd6_deepsense": {
+      "ok": false,
+      "exc_type": "TypeError",
+      "exc_msg": "'str' object cannot be interpreted as an integer",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 195, in _run\n    return mod.main()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\deepsense_main_ce.py\", line 289, in main\n    result_record = np.zeros((opt.trial, 3))\nTypeError: 'str' object cannot be interpreted as an integer\n",
+      "cwd": "Cosmo/sample-code-UTD/supervised-baselines",
+      "cmd": "deepsense_main_ce.py --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "blocked_makedirs": [
+        "./save/deepsense/UTD-MHAD_tensorboard\\deepsense_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3",
+        "./save/deepsense/UTD-MHAD_models\\deepsense_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3"
+      ]
+    },
+    "cmd7_single_imu": {
+      "ok": false,
+      "exc_type": "StopAtLogger",
+      "exc_msg": "STOP_AT_TB_LOGGER: logdir=./save/inertial/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 195, in _run\n    return mod.main()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_main_ce.py\", line 311, in main\n    logger = tb_logger.Logger(logdir=opt.tb_folder, flush_secs=2)\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 129, in __init__\n    raise StopAtLogger(f\"STOP_AT_TB_LOGGER: logdir={logdir}\")\nisolated_import_env.<locals>.StopAtLogger: STOP_AT_TB_LOGGER: logdir=./save/inertial/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3\n",
+      "cwd": "Cosmo/sample-code-UTD/supervised-baselines",
+      "cmd": "single_main_ce.py --modality inertial --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "blocked_makedirs": [
+        "./save/inertial/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3",
+        "./save/inertial/UTD-MHAD_models\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3"
+      ]
+    },
+    "cmd8_single_skel": {
+      "ok": false,
+      "exc_type": "StopAtLogger",
+      "exc_msg": "STOP_AT_TB_LOGGER: logdir=./save/skeleton/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 195, in _run\n    return mod.main()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_main_ce.py\", line 311, in main\n    logger = tb_logger.Logger(logdir=opt.tb_folder, flush_secs=2)\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 129, in __init__\n    raise StopAtLogger(f\"STOP_AT_TB_LOGGER: logdir={logdir}\")\nisolated_import_env.<locals>.StopAtLogger: STOP_AT_TB_LOGGER: logdir=./save/skeleton/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3\n",
+      "cwd": "Cosmo/sample-code-UTD/supervised-baselines",
+      "cmd": "single_main_ce.py --modality skeleton --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "blocked_makedirs": [
+        "./save/skeleton/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3",
+        "./save/skeleton/UTD-MHAD_models\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3"
+      ]
+    },
+    "single_1epoch_smoke_inertial": {
+      "ok": true,
+      "value": "None",
+      "mocked_disk_saves": [
+        "torch.save:./save/inertial/UTD-MHAD_models\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_1\\last.pth",
+        "savetxt:single_result_inertial_labelrate_5_0.txt"
+      ],
+      "tb_logs": [
+        [
+          "init",
+          "./save/inertial/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_1"
+        ],
+        [
+          "train_loss",
+          3.438769305193866,
+          1
+        ],
+        [
+          "train_acc",
+          3.7037036418914795,
+          1
+        ],
+        [
+          "learning_rate",
+          0.001,
+          1
+        ],
+        [
+          "val_loss",
+          3.2970428755117016,
+          1
+        ],
+        [
+          "val_acc",
+          3.720930337905884,
+          1
+        ],
+        [
+          "val_f1",
+          0.002657365886065438,
+          1
+        ]
+      ]
+    },
+    "single_1epoch_smoke_skeleton": {
+      "ok": true,
+      "value": "None",
+      "mocked_disk_saves": [
+        "torch.save:./save/skeleton/UTD-MHAD_models\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_1\\last.pth",
+        "savetxt:single_result_skeleton_labelrate_5_0.txt"
+      ],
+      "tb_logs": [
+        [
+          "init",
+          "./save/skeleton/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_1"
+        ],
+        [
+          "train_loss",
+          3.3684715341638634,
+          1
+        ],
+        [
+          "train_acc",
+          7.407407283782959,
+          1
+        ],
+        [
+          "learning_rate",
+          0.001,
+          1
+        ],
+        [
+          "val_loss",
+          3.29738005704658,
+          1
+        ],
+        [
+          "val_acc",
+          3.720930337905884,
+          1
+        ],
+        [
+          "val_f1",
+          0.002657365886065438,
+          1
+        ]
+      ]
+    }
+  },
+  "isolated_probes": {
+    "R01_cosmo_main_con": {
+      "readme_args": {
+        "ok": false,
+        "exc_type": "AttributeError",
+        "exc_msg": "'Namespace' object has no attribute 'trial'",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_con.py\", line 99, in parse_option\n    opt.lr_decay_rate, opt.batch_size, opt.temp, opt.trial, opt.epochs)\nAttributeError: 'Namespace' object has no attribute 'trial'\n",
+        "captured_stderr": ""
+      },
+      "default_args": {
+        "ok": false,
+        "exc_type": "AttributeError",
+        "exc_msg": "'Namespace' object has no attribute 'trial'",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_con.py\", line 99, in parse_option\n    opt.lr_decay_rate, opt.batch_size, opt.temp, opt.trial, opt.epochs)\nAttributeError: 'Namespace' object has no attribute 'trial'\n",
+        "captured_stderr": ""
+      },
+      "explicit_trial_arg": {
+        "ok": false,
+        "exc_type": "SystemExit",
+        "exc_msg": "2",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_con.py\", line 86, in parse_option\n    opt = parser.parse_args()\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\argparse.py\", line 1823, in parse_args\n    self.error(msg % ' '.join(argv))\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\argparse.py\", line 2577, in error\n    self.exit(2, _('%(prog)s: error: %(message)s\\n') % args)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\argparse.py\", line 2564, in exit\n    _sys.exit(status)\nSystemExit: 2\n",
+        "captured_stderr": "usage: argument for training [-h] [--print_freq PRINT_FREQ]\n                             [--save_freq SAVE_FREQ] [--batch_size BATCH_SIZE]\n                             [--num_workers NUM_WORKERS] [--epochs EPOCHS]\n                             [--learning_rate LEARNING_RATE]\n                             [--lr_decay_epochs LR_DECAY_EPOCHS]\n                             [--lr_decay_rate LR_DECAY_RATE]\n                             [--weight_decay WEIGHT_DECAY]\n                             [--momentum MOMENTUM] [--model MODEL]\n                             [--dataset {USC-HAR,UTD-MHAD,ours}]\n                             [--num_class NUM_CLASS]\n                             [--num_train_basic NUM_TRAIN_BASIC]\n                             [--num_train_unlabel_basic NUM_TRAIN_UNLABEL_BASIC]\n                             [--label_rate LABEL_RATE] [--method {Cosmo}]\n                             [--num_positive NUM_POSITIVE] [--temp TEMP]\n                             [--cosine] [--syncBN] [--warm]\nargument for training: error: unrecognized arguments: --trial 0\n"
+      }
+    },
+    "R03_cosmo_guide_flag": {
+      "readme_guide1": {
+        "ok": false,
+        "exc_type": "NameError",
+        "exc_msg": "name 'guide_flag' is not defined",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 278, in <lambda>\n    res = capture_exc(lambda: mod.set_model(opt))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_linear_iterative.py\", line 142, in set_model\n    classifier = LinearClassifierAttn(num_classes=opt.num_class, guide = guide_flag)\nNameError: name 'guide_flag' is not defined\n",
+        "opt_guide_flag": 1
+      },
+      "guide0": {
+        "ok": false,
+        "exc_type": "NameError",
+        "exc_msg": "name 'guide_flag' is not defined",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 278, in <lambda>\n    res = capture_exc(lambda: mod.set_model(opt))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_linear_iterative.py\", line 142, in set_model\n    classifier = LinearClassifierAttn(num_classes=opt.num_class, guide = guide_flag)\nNameError: name 'guide_flag' is not defined\n",
+        "opt_guide_flag": 0
+      },
+      "default_args": {
+        "ok": false,
+        "exc_type": "NameError",
+        "exc_msg": "name 'guide_flag' is not defined",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 278, in <lambda>\n    res = capture_exc(lambda: mod.set_model(opt))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_linear_iterative.py\", line 142, in set_model\n    classifier = LinearClassifierAttn(num_classes=opt.num_class, guide = guide_flag)\nNameError: name 'guide_flag' is not defined\n",
+        "opt_guide_flag": 1
+      }
+    },
+    "R04_record_dir": {
+      "repo_cosmo_has_record_dir": false,
+      "without_record_dir": {
+        "ok": false,
+        "exc_type": "FileNotFoundError",
+        "exc_msg": "[Errno 2] No such file or directory: './record/confusion_result_labelrate_5_epoch5_0.txt'",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 293, in <lambda>\n    miss = capture_exc(lambda: np.savetxt(\"./record/confusion_result_labelrate_5_epoch5_0.txt\", arr))\n  File \"<__array_function__ internals>\", line 5, in savetxt\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\numpy\\lib\\npyio.py\", line 1366, in savetxt\n    open(fname, 'wt').close()\nFileNotFoundError: [Errno 2] No such file or directory: './record/confusion_result_labelrate_5_epoch5_0.txt'\n"
+      },
+      "with_record_dir": {
+        "ok": true,
+        "value": "None"
+      }
+    },
+    "R05_attn_layers": {
+      "via_LinearClassifierAttn_27_1": {
+        "ok": false,
+        "exc_type": "TypeError",
+        "exc_msg": "__init__() takes 1 positional argument but 2 were given",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 310, in <lambda>\n    r05[\"via_LinearClassifierAttn_27_1\"] = capture_exc(lambda: cmg.LinearClassifierAttn(27, 1))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\cosmo_model_guide.py\", line 227, in __init__\n    self.attn = Attn(guide)\nTypeError: __init__() takes 1 positional argument but 2 were given\n"
+      },
+      "via_LinearClassifierAttn_27_0": {
+        "ok": false,
+        "exc_type": "TypeError",
+        "exc_msg": "__init__() takes 1 positional argument but 2 were given",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 311, in <lambda>\n    r05[\"via_LinearClassifierAttn_27_0\"] = capture_exc(lambda: cmg.LinearClassifierAttn(27, 0))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\cosmo_model_guide.py\", line 227, in __init__\n    self.attn = Attn(guide)\nTypeError: __init__() takes 1 positional argument but 2 were given\n"
+      },
+      "direct_Attn_no_args": {
+        "ok": false,
+        "exc_type": "NameError",
+        "exc_msg": "name 'guide' is not defined",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 312, in <lambda>\n    r05[\"direct_Attn_no_args\"] = capture_exc(lambda: cmg.Attn())\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\cosmo_model_guide.py\", line 175, in __init__\n    super().__init__(self, guide)\nNameError: name 'guide' is not defined\n"
+      },
+      "direct_Attn_with_global_guide": {
+        "ok": false,
+        "exc_type": "TypeError",
+        "exc_msg": "__init__() takes 1 positional argument but 3 were given",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 315, in <lambda>\n    r05[\"direct_Attn_with_global_guide\"] = capture_exc(lambda: cmg.Attn())\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\cosmo_model_guide.py\", line 175, in __init__\n    super().__init__(self, guide)\nTypeError: __init__() takes 1 positional argument but 3 were given\n"
+      }
+    },
+    "R06_cmc_main_con_import": {
+      "ok": false,
+      "exc_type": "ImportError",
+      "exc_msg": "cannot import name 'TwoCropTransform' from 'util' (D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\util.py)",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 327, in <lambda>\n    lambda: load_module_from_path(\"main_con\", SAMPLE_DIR / \"CMC\" / \"main_con.py\")\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 168, in load_module_from_path\n    spec.loader.exec_module(mod)\n  File \"<frozen importlib._bootstrap_external>\", line 850, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\main_con.py\", line 14, in <module>\n    from util import TwoCropTransform, AverageMeter\nImportError: cannot import name 'TwoCropTransform' from 'util' (D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\util.py)\n"
+    },
+    "R06_cmc_util_symbols": [
+      "AverageMeter",
+      "accuracy",
+      "adjust_learning_rate",
+      "math",
+      "np",
+      "optim",
+      "print_function",
+      "save_model",
+      "set_optimizer",
+      "torch",
+      "warmup_learning_rate"
+    ],
+    "R06_twocrop_occurrences_in_cmc_main_con": [
+      [
+        14,
+        "from util import TwoCropTransform, AverageMeter"
+      ]
+    ],
+    "R07_cmc_set_model": {
+      "ok": false,
+      "exc_type": "NameError",
+      "exc_msg": "name 'ConFusionLoss' is not defined",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 339, in <lambda>\n    out[\"R07_cmc_set_model\"] = capture_exc(lambda: mod.set_model(opt))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\main_con.py\", line 152, in set_model\n    criterion = ConFusionLoss(temperature=opt.temp)\nNameError: name 'ConFusionLoss' is not defined\n"
+    },
+    "R08_cmc_loss_init": {
+      "ok": false,
+      "exc_type": "NameError",
+      "exc_msg": "name 'ConFusionLoss' is not defined",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 344, in <lambda>\n    out[\"R08_cmc_loss_init\"] = capture_exc(lambda: cmc_design.CMCLoss())\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\cmc_design.py\", line 25, in __init__\n    super(ConFusionLoss, self).__init__()\nNameError: name 'ConFusionLoss' is not defined\n"
+    },
+    "R09_trial_type": {
+      "attnsense_main_ce.py_5": {
+        "ok": false,
+        "exc_type": "TypeError",
+        "exc_msg": "'str' object cannot be interpreted as an integer",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\attnsense_main_ce.py\", line 288, in main\n    result_record = np.zeros((opt.trial, 3))\nTypeError: 'str' object cannot be interpreted as an integer\n",
+        "opt_trial_type": "str",
+        "opt_trial_val": "3"
+      },
+      "attnsense_main_ce.py_5_5": {
+        "ok": false,
+        "exc_type": "TypeError",
+        "exc_msg": "'str' object cannot be interpreted as an integer",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\attnsense_main_ce.py\", line 288, in main\n    result_record = np.zeros((opt.trial, 3))\nTypeError: 'str' object cannot be interpreted as an integer\n",
+        "opt_trial_type": "str",
+        "opt_trial_val": "5"
+      },
+      "deepsense_main_ce.py_5": {
+        "ok": false,
+        "exc_type": "TypeError",
+        "exc_msg": "'str' object cannot be interpreted as an integer",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\deepsense_main_ce.py\", line 289, in main\n    result_record = np.zeros((opt.trial, 3))\nTypeError: 'str' object cannot be interpreted as an integer\n",
+        "opt_trial_type": "str",
+        "opt_trial_val": "3"
+      },
+      "deepsense_main_ce.py_5_5": {
+        "ok": false,
+        "exc_type": "TypeError",
+        "exc_msg": "'str' object cannot be interpreted as an integer",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\deepsense_main_ce.py\", line 289, in main\n    result_record = np.zeros((opt.trial, 3))\nTypeError: 'str' object cannot be interpreted as an integer\n",
+        "opt_trial_type": "str",
+        "opt_trial_val": "5"
+      },
+      "single_main_ce.py_inertial_5": {
+        "ok": false,
+        "exc_type": "StopAtLogger",
+        "exc_msg": "STOP_AT_TB_LOGGER: logdir=./save/inertial/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_main_ce.py\", line 311, in main\n    logger = tb_logger.Logger(logdir=opt.tb_folder, flush_secs=2)\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 129, in __init__\n    raise StopAtLogger(f\"STOP_AT_TB_LOGGER: logdir={logdir}\")\nisolated_import_env.<locals>.StopAtLogger: STOP_AT_TB_LOGGER: logdir=./save/inertial/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3\n",
+        "opt_trial_type": "int",
+        "opt_trial_val": 3
+      },
+      "single_main_ce.py_skeleton_5": {
+        "ok": false,
+        "exc_type": "StopAtLogger",
+        "exc_msg": "STOP_AT_TB_LOGGER: logdir=./save/skeleton/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_main_ce.py\", line 311, in main\n    logger = tb_logger.Logger(logdir=opt.tb_folder, flush_secs=2)\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 129, in __init__\n    raise StopAtLogger(f\"STOP_AT_TB_LOGGER: logdir={logdir}\")\nisolated_import_env.<locals>.StopAtLogger: STOP_AT_TB_LOGGER: logdir=./save/skeleton/UTD-MHAD_tensorboard\\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3\n",
+        "opt_trial_type": "int",
+        "opt_trial_val": 3
+      }
+    },
+    "R10_ckpt_paths": {
+      "CMC": {
+        "readme_quick_start": {
+          "stage1_save": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+          "stage2_load": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": false
+        },
+        "script_defaults": {
+          "stage1_save": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+          "stage2_load": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": true
+        },
+        "paper_bsz64": {
+          "stage1_save": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_64_temp_0.07_trial_0_epoch_300/last.pth",
+          "stage2_load": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": false
+        },
+        "stage1_cosine": {
+          "stage1_save": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300_cosine/last.pth",
+          "stage2_load": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": false
+        },
+        "stage1_epochs100": {
+          "stage1_save": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_100/last.pth",
+          "stage2_load": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": false
+        },
+        "custom_full_ckpt_arg": {
+          "stage1_save": "./save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+          "stage2_load": "./custom/last.pth5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": false
+        }
+      },
+      "Cosmo": {
+        "readme_quick_start_assuming_trial0": {
+          "stage1_save_if_trial0": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+          "stage2_load": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": true
+        },
+        "avoid_R02_bsz27": {
+          "stage1_save_if_trial0": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+          "stage2_load": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": false
+        },
+        "paper_bsz64": {
+          "stage1_save_if_trial0": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_64_temp_0.07_trial_0_epoch_300/last.pth",
+          "stage2_load": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": false
+        },
+        "stage1_cosine": {
+          "stage1_save_if_trial0": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300_cosine/last.pth",
+          "stage2_load": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": false
+        },
+        "stage1_epochs100": {
+          "stage1_save_if_trial0": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_100/last.pth",
+          "stage2_load": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": false
+        },
+        "custom_full_ckpt_arg": {
+          "stage1_save_if_trial0": "./save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+          "stage2_load": "./custom/last.pth5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+          "exact_match": false
+        }
+      }
+    },
+    "R02_batchnorm1d_tail1": {
+      "arithmetic_by_label_rate": {
+        "rate_5": {
+          "n_unlabel": 513,
+          "unlabel_rem": {
+            "16": 1,
+            "27": 0,
+            "32": 1,
+            "64": 1,
+            "128": 1,
+            "256": 1
+          },
+          "n_label": 27,
+          "label_rem": {
+            "16": 11,
+            "27": 0,
+            "32": 27,
+            "64": 27
+          }
+        },
+        "rate_10": {
+          "n_unlabel": 486,
+          "unlabel_rem": {
+            "16": 6,
+            "27": 0,
+            "32": 6,
+            "64": 38,
+            "128": 102,
+            "256": 230
+          },
+          "n_label": 54,
+          "label_rem": {
+            "16": 6,
+            "27": 0,
+            "32": 22,
+            "64": 54
+          }
+        },
+        "rate_15": {
+          "n_unlabel": 459,
+          "unlabel_rem": {
+            "16": 11,
+            "27": 0,
+            "32": 11,
+            "64": 11,
+            "128": 75,
+            "256": 203
+          },
+          "n_label": 81,
+          "label_rem": {
+            "16": 1,
+            "27": 0,
+            "32": 17,
+            "64": 17
+          }
+        },
+        "rate_20": {
+          "n_unlabel": 432,
+          "unlabel_rem": {
+            "16": 0,
+            "27": 0,
+            "32": 16,
+            "64": 48,
+            "128": 48,
+            "256": 176
+          },
+          "n_label": 108,
+          "label_rem": {
+            "16": 12,
+            "27": 0,
+            "32": 12,
+            "64": 44
+          }
+        },
+        "rate_30": {
+          "n_unlabel": 378,
+          "unlabel_rem": {
+            "16": 10,
+            "27": 0,
+            "32": 26,
+            "64": 58,
+            "128": 122,
+            "256": 122
+          },
+          "n_label": 162,
+          "label_rem": {
+            "16": 2,
+            "27": 0,
+            "32": 2,
+            "64": 34
+          }
+        },
+        "rate_40": {
+          "n_unlabel": 324,
+          "unlabel_rem": {
+            "16": 4,
+            "27": 0,
+            "32": 4,
+            "64": 4,
+            "128": 68,
+            "256": 68
+          },
+          "n_label": 216,
+          "label_rem": {
+            "16": 8,
+            "27": 0,
+            "32": 24,
+            "64": 24
+          }
+        }
+      },
+      "real_5pct_unlabel_n": 513,
+      "real_5pct_loader_bsz32_batch_sizes": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        1
+      ],
+      "real_5pct_loader_bsz27_batch_sizes": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27
+      ],
+      "cosmo_s1_bsz1_train": {
+        "ok": false,
+        "exc_type": "ValueError",
+        "exc_msg": "Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 480, in <lambda>\n    res_bsz1_train = capture_exc(lambda: model(b1_x1.unsqueeze(0), b1_x2.unsqueeze(0)))\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\cosmo_model_guide.py\", line 141, in forward\n    imu_output = F.normalize(self.head_1(imu_output.view(imu_output.size(0), -1)), dim=1)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\container.py\", line 119, in forward\n    input = module(input)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\batchnorm.py\", line 135, in forward\n    return F.batch_norm(\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2147, in batch_norm\n    _verify_batch_size(input.size())\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2114, in _verify_batch_size\n    raise ValueError(\"Expected more than 1 value per channel when training, got input size {}\".format(size))\nValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])\n"
+      },
+      "cosmo_s1_bsz2_train": {
+        "ok": true,
+        "value": "(torch.Size([2, 128]), torch.Size([2, 128]))"
+      },
+      "cosmo_s1_bsz1_eval": {
+        "ok": true,
+        "value": "(torch.Size([1, 128]), torch.Size([1, 128]))"
+      },
+      "cosmo_s2_ep4_model_train_clf_eval_bsz1": {
+        "ok": true,
+        "value": "(torch.Size([1, 27]), torch.Size([1]), torch.Size([1]))"
+      },
+      "cosmo_s2_ep5_model_eval_clf_train_bsz1": {
+        "ok": false,
+        "exc_type": "ValueError",
+        "exc_msg": "Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 512, in <lambda>\n    cosmo_s2_ep5 = capture_exc(lambda: tuple(t.shape for t in cosmo_clf(*model.encoder(b1_x1.unsqueeze(0), b1_x2.unsqueeze(0)))))\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\cosmo_model_guide.py\", line 250, in forward\n    fused_feature, weight1, weight2 = self.attn(feature1, feature2)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\cosmo_model_guide.py\", line 205, in forward\n    activation = self.weight(concat_feature)#[bsz, 2]\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\container.py\", line 119, in forward\n    input = module(input)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\batchnorm.py\", line 135, in forward\n    return F.batch_norm(\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2147, in batch_norm\n    _verify_batch_size(input.size())\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2114, in _verify_batch_size\n    raise ValueError(\"Expected more than 1 value per channel when training, got input size {}\".format(size))\nValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])\n"
+      },
+      "cmc_s1_bsz1_train": {
+        "ok": false,
+        "exc_type": "ValueError",
+        "exc_msg": "Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 518, in <lambda>\n    cmc_s1_bsz1 = capture_exc(lambda: cmc_feat(b1_x1.unsqueeze(0), b1_x2.unsqueeze(0)))\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\cmc_model.py\", line 139, in forward\n    imu_output = F.normalize(self.head_1(imu_output.view(imu_output.size(0), -1)), dim=1)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\container.py\", line 119, in forward\n    input = module(input)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\batchnorm.py\", line 135, in forward\n    return F.batch_norm(\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2147, in batch_norm\n    _verify_batch_size(input.size())\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2114, in _verify_batch_size\n    raise ValueError(\"Expected more than 1 value per channel when training, got input size {}\".format(size))\nValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])\n"
+      },
+      "cmc_s1_bsz2_train": {
+        "ok": true,
+        "value": "(torch.Size([2, 128]), torch.Size([2, 128]))"
+      },
+      "cmc_s2_ep1_both_train_bsz1": {
+        "ok": false,
+        "exc_type": "ValueError",
+        "exc_msg": "Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 523, in <lambda>\n    cmc_s2_ep1_bsz1 = capture_exc(lambda: cmc_clf(*cmc_feat.encoder(b1_x1.unsqueeze(0), b1_x2.unsqueeze(0)))[0].shape)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\cmc_model.py\", line 219, in forward\n    fused_feature, weight1, weight2 = self.attn(feature1, feature2)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\cmc_model.py\", line 179, in forward\n    activation = self.weight(concat_feature)#[bsz, 2]\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\container.py\", line 119, in forward\n    input = module(input)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\batchnorm.py\", line 135, in forward\n    return F.batch_norm(\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2147, in batch_norm\n    _verify_batch_size(input.size())\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2114, in _verify_batch_size\n    raise ValueError(\"Expected more than 1 value per channel when training, got input size {}\".format(size))\nValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])\n"
+      },
+      "supervised_baselines_bsz1_train": {
+        "attnsense": {
+          "ok": false,
+          "exc_type": "ValueError",
+          "exc_msg": "Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 531, in <lambda>\n    (\"attnsense\", lambda: attnsense_model.MyUTDmodel(1, 27).train()(b1_x1.unsqueeze(0), b1_x2.unsqueeze(0))),\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\attnsense_model.py\", line 178, in forward\n    fused_feature, acc_weight, gyro_weight = self.attn(imu_output, skeleton_output)#[bsz, 16, 1, 198]\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\attnsense_model.py\", line 130, in forward\n    activation = self.weight(concat_feature)#[bsz, 2]\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\container.py\", line 119, in forward\n    input = module(input)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\batchnorm.py\", line 135, in forward\n    return F.batch_norm(\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2147, in batch_norm\n    _verify_batch_size(input.size())\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2114, in _verify_batch_size\n    raise ValueError(\"Expected more than 1 value per channel when training, got input size {}\".format(size))\nValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])\n"
+        },
+        "deepsense": {
+          "ok": false,
+          "exc_type": "ValueError",
+          "exc_msg": "Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 532, in <lambda>\n    (\"deepsense\", lambda: deepsense_model.MyUTDmodel(1, 27).train()(b1_x1.unsqueeze(0), b1_x2.unsqueeze(0))),\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\deepsense_model.py\", line 133, in forward\n    output = self.classifier(fused_feature)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\container.py\", line 119, in forward\n    input = module(input)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\batchnorm.py\", line 135, in forward\n    return F.batch_norm(\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2147, in batch_norm\n    _verify_batch_size(input.size())\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2114, in _verify_batch_size\n    raise ValueError(\"Expected more than 1 value per channel when training, got input size {}\".format(size))\nValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])\n"
+        },
+        "single_inertial": {
+          "ok": false,
+          "exc_type": "ValueError",
+          "exc_msg": "Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 533, in <lambda>\n    (\"single_inertial\", lambda: single_model.MyUTDmodel(1, 27, \"inertial\").train()(b1_x1.unsqueeze(0))),\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_model.py\", line 159, in forward\n    output = self.cnn_layers(x)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_model.py\", line 69, in forward\n    out = self.classifier(x)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\container.py\", line 119, in forward\n    input = module(input)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\batchnorm.py\", line 135, in forward\n    return F.batch_norm(\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2147, in batch_norm\n    _verify_batch_size(input.size())\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2114, in _verify_batch_size\n    raise ValueError(\"Expected more than 1 value per channel when training, got input size {}\".format(size))\nValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])\n"
+        },
+        "single_skeleton": {
+          "ok": false,
+          "exc_type": "ValueError",
+          "exc_msg": "Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 534, in <lambda>\n    (\"single_skeleton\", lambda: single_model.MyUTDmodel(1, 27, \"skeleton\").train()(b1_x2.unsqueeze(0))),\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_model.py\", line 159, in forward\n    output = self.cnn_layers(x)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_model.py\", line 141, in forward\n    out = self.classifier(x)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\container.py\", line 119, in forward\n    input = module(input)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 889, in _call_impl\n    result = self.forward(*input, **kwargs)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\batchnorm.py\", line 135, in forward\n    return F.batch_norm(\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2147, in batch_norm\n    _verify_batch_size(input.size())\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\functional.py\", line 2114, in _verify_batch_size\n    raise ValueError(\"Expected more than 1 value per channel when training, got input size {}\".format(size))\nValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 1280])\n"
+        }
+      }
+    },
+    "C01_torch_load_py397_pt181": {
+      "torch_version": "1.8.1+cpu",
+      "torch_load_sig": "(f, map_location=None, pickle_module=<module 'pickle' from 'D:\\\\Anaconda\\\\envs\\\\cosmo_py397\\\\lib\\\\pickle.py'>, **pickle_load_args)",
+      "save_model_full_with_Namespace": {
+        "ok": true,
+        "value": "{'keys': ['epoch', 'model', 'opt', 'optimizer'], 'opt_type': 'Namespace', 'opt_method': 'Cosmo', 'epoch': 300, 'load_state_dict': '<All keys matched successfully>'}"
+      },
+      "weights_only_kwarg_in_pt181": {
+        "ok": false,
+        "exc_type": "TypeError",
+        "exc_msg": "'weights_only' is an invalid keyword argument for Unpickler()",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 582, in <lambda>\n    load_weights_only_kwarg = capture_exc(lambda: torch.load(buf, map_location=\"cpu\", weights_only=False))\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\serialization.py\", line 592, in load\n    return _load(opened_zipfile, map_location, pickle_module, **pickle_load_args)\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\serialization.py\", line 849, in _load\n    unpickler = pickle_module.Unpickler(data_file, **pickle_load_args)\nTypeError: 'weights_only' is an invalid keyword argument for Unpickler()\n"
+      },
+      "state_dict_only": {
+        "ok": true,
+        "value": "['model']"
+      }
+    },
+    "C02_dataparallel_matrix": {
+      "host_cuda_available": false,
+      "gpu_branches_simulated": true,
+      "matrix": {
+        "Cosmo": {
+          "plain_to_cpu": {
+            "ok": true,
+            "value": "<All keys matched successfully>"
+          },
+          "plain_to_single_gpu": {
+            "ok": true,
+            "value": "<All keys matched successfully>"
+          },
+          "plain_to_multi_gpu": {
+            "ok": false,
+            "exc_type": "RuntimeError",
+            "exc_msg": "Error(s) in loading state_dict for MyUTDModelFeature:\n\tMissing key(s) in state_dict: \"encoder.module.imu_cnn_layers.features.0.weight\", \"encoder.module.imu_cnn_layers.features.0.bias\", \"encoder.module.imu_cnn_layers.features.1.weight\", \"encoder.module.imu_cnn_layers.features.1.bias\", \"encoder.module.imu_cnn_layers.features.1.running_mean\", \"encoder.module.imu_cnn_layers.features.1.running_var\", \"encoder.module.imu_cnn_layers.features.4.weight\", \"encoder.module.imu_cnn_layers.features.4.bias\", \"encoder.module.imu_cnn_layers.features.5.weight\", \"encoder.module.imu_cnn_layers.features.5.bias\", \"encoder.module.imu_cnn_layers.features.5.running_mean\", \"encoder.module.imu_cnn_layers.features.5.running_var\", \"encoder.module.imu_cnn_layers.features.8.weight\", \"encoder.module.imu_cnn_layers.features.8.bias\", \"encoder.module.imu_cnn_layers.features.9.weight\", \"encoder.module.imu_cnn_layers.features.9.bias\", \"encoder.module.imu_cnn_layers.features.9.running_mean\", \"encoder.module.imu_cnn_layers.features.9.running_var\", \"encoder.module.imu_cnn_layers.features.12.weight\", \"encoder.module.imu_cnn_layers.features.12.bias\", \"encoder.module.imu_cnn_layers.features.13.weight\", \"encoder.module.imu_cnn_layers.features.13.bias\", \"encoder.module.imu_cnn_layers.features.13.running_mean\", \"encoder.module.imu_cnn_layers.features.13.running_var\", \"encoder.module.skeleton_cnn_layers.features.0.weight\", \"encoder.module.skeleton_cnn_layers.features.0.bias\", \"encoder.module.skeleton_cnn_layers.features.1.weight\", \"encoder.module.skeleton_cnn_layers.features.1.bias\", \"encoder.module.skeleton_cnn_layers.features.1.running_mean\", \"encoder.module.skeleton_cnn_layers.features.1.running_var\", \"encoder.module.skeleton_cnn_layers.features.4.weight\", \"encoder.module.skeleton_cnn_layers.features.4.bias\", \"encoder.module.skeleton_cnn_layers.features.5.weight\", \"encoder.module.skeleton_cnn_layers.features.5.bias\", \"encoder.module.skeleton_cnn_layers.features.5.running_mean\", \"encoder.module.skeleton_cnn_layers.features.5.running_var\", \"encoder.module.skeleton_cnn_layers.features.8.weight\", \"encoder.module.skeleton_cnn_layers.features.8.bias\", \"encoder.module.skeleton_cnn_layers.features.9.weight\", \"encoder.module.skeleton_cnn_layers.features.9.bias\", \"encoder.module.skeleton_cnn_layers.features.9.running_mean\", \"encoder.module.skeleton_cnn_layers.features.9.running_var\", \"encoder.module.skeleton_cnn_layers.features.12.weight\", \"encoder.module.skeleton_cnn_layers.features.12.bias\", \"encoder.module.skeleton_cnn_layers.features.13.weight\", \"encoder.module.skeleton_cnn_layers.features.13.bias\", \"encoder.module.skeleton_cnn_layers.features.13.running_mean\", \"encoder.module.skeleton_cnn_layers.features.13.running_var\". \n\tUnexpected key(s) in state_dict: \"encoder.imu_cnn_layers.features.0.weight\", \"encoder.imu_cnn_layers.features.0.bias\", \"encoder.imu_cnn_layers.features.1.weight\", \"encoder.imu_cnn_layers.features.1.bias\", \"encoder.imu_cnn_layers.features.1.running_mean\", \"encoder.imu_cnn_layers.features.1.running_var\", \"encoder.imu_cnn_layers.features.1.num_batches_tracked\", \"encoder.imu_cnn_layers.features.4.weight\", \"encoder.imu_cnn_layers.features.4.bias\", \"encoder.imu_cnn_layers.features.5.weight\", \"encoder.imu_cnn_layers.features.5.bias\", \"encoder.imu_cnn_layers.features.5.running_mean\", \"encoder.imu_cnn_layers.features.5.running_var\", \"encoder.imu_cnn_layers.features.5.num_batches_tracked\", \"encoder.imu_cnn_layers.features.8.weight\", \"encoder.imu_cnn_layers.features.8.bias\", \"encoder.imu_cnn_layers.features.9.weight\", \"encoder.imu_cnn_layers.features.9.bias\", \"encoder.imu_cnn_layers.features.9.running_mean\", \"encoder.imu_cnn_layers.features.9.running_var\", \"encoder.imu_cnn_layers.features.9.num_batches_tracked\", \"encoder.imu_cnn_layers.features.12.weight\", \"encoder.imu_cnn_layers.features.12.bias\", \"encoder.imu_cnn_layers.features.13.weight\", \"encoder.imu_cnn_layers.features.13.bias\", \"encoder.imu_cnn_layers.features.13.running_mean\", \"encoder.imu_cnn_layers.features.13.running_var\", \"encoder.imu_cnn_layers.features.13.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.0.weight\", \"encoder.skeleton_cnn_layers.features.0.bias\", \"encoder.skeleton_cnn_layers.features.1.weight\", \"encoder.skeleton_cnn_layers.features.1.bias\", \"encoder.skeleton_cnn_layers.features.1.running_mean\", \"encoder.skeleton_cnn_layers.features.1.running_var\", \"encoder.skeleton_cnn_layers.features.1.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.4.weight\", \"encoder.skeleton_cnn_layers.features.4.bias\", \"encoder.skeleton_cnn_layers.features.5.weight\", \"encoder.skeleton_cnn_layers.features.5.bias\", \"encoder.skeleton_cnn_layers.features.5.running_mean\", \"encoder.skeleton_cnn_layers.features.5.running_var\", \"encoder.skeleton_cnn_layers.features.5.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.8.weight\", \"encoder.skeleton_cnn_layers.features.8.bias\", \"encoder.skeleton_cnn_layers.features.9.weight\", \"encoder.skeleton_cnn_layers.features.9.bias\", \"encoder.skeleton_cnn_layers.features.9.running_mean\", \"encoder.skeleton_cnn_layers.features.9.running_var\", \"encoder.skeleton_cnn_layers.features.9.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.12.weight\", \"encoder.skeleton_cnn_layers.features.12.bias\", \"encoder.skeleton_cnn_layers.features.13.weight\", \"encoder.skeleton_cnn_layers.features.13.bias\", \"encoder.skeleton_cnn_layers.features.13.running_mean\", \"encoder.skeleton_cnn_layers.features.13.running_var\", \"encoder.skeleton_cnn_layers.features.13.num_batches_tracked\". ",
+            "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 626, in <lambda>\n    res = capture_exc(lambda: m_tgt.load_state_dict(sd))\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1223, in load_state_dict\n    raise RuntimeError('Error(s) in loading state_dict for {}:\\n\\t{}'.format(\nRuntimeError: Error(s) in loading state_dict for MyUTDModelFeature:\n\tMissing key(s) in state_dict: \"encoder.module.imu_cnn_layers.features.0.weight\", \"encoder.module.imu_cnn_layers.features.0.bias\", \"encoder.module.imu_cnn_layers.features.1.weight\", \"encoder.module.imu_cnn_layers.features.1.bias\", \"encoder.module.imu_cnn_layers.features.1.running_mean\", \"encoder.module.imu_cnn_layers.features.1.running_var\", \"encoder.module.imu_cnn_layers.features.4.weight\", \"encoder.module.imu_cnn_layers.features.4.bias\", \"encoder.module.imu_cnn_layers.features.5.weight\", \"encoder.module.imu_cnn_layers.features.5.bias\", \"encoder.module.imu_cnn_layers.features.5.running_mean\", \"encoder.module.imu_cnn_layers.features.5.running_var\", \"encoder.module.imu_cnn_layers.features.8.weight\", \"encoder.module.imu_cnn_layers.features.8.bias\", \"encoder.module.imu_cnn_layers.features.9.weight\", \"encoder.module.imu_cnn_layers.features.9.bias\", \"encoder.module.imu_cnn_layers.features.9.running_mean\", \"encoder.module.imu_cnn_layers.features.9.running_var\", \"encoder.module.imu_cnn_layers.features.12.weight\", \"encoder.module.imu_cnn_layers.features.12.bias\", \"encoder.module.imu_cnn_layers.features.13.weight\", \"encoder.module.imu_cnn_layers.features.13.bias\", \"encoder.module.imu_cnn_layers.features.13.running_mean\", \"encoder.module.imu_cnn_layers.features.13.running_var\", \"encoder.module.skeleton_cnn_layers.features.0.weight\", \"encoder.module.skeleton_cnn_layers.features.0.bias\", \"encoder.module.skeleton_cnn_layers.features.1.weight\", \"encoder.module.skeleton_cnn_layers.features.1.bias\", \"encoder.module.skeleton_cnn_layers.features.1.running_mean\", \"encoder.module.skeleton_cnn_layers.features.1.running_var\", \"encoder.module.skeleton_cnn_layers.features.4.weight\", \"encoder.module.skeleton_cnn_layers.features.4.bias\", \"encoder.module.skeleton_cnn_layers.features.5.weight\", \"encoder.module.skeleton_cnn_layers.features.5.bias\", \"encoder.module.skeleton_cnn_layers.features.5.running_mean\", \"encoder.module.skeleton_cnn_layers.features.5.running_var\", \"encoder.module.skeleton_cnn_layers.features.8.weight\", \"encoder.module.skeleton_cnn_layers.features.8.bias\", \"encoder.module.skeleton_cnn_layers.features.9.weight\", \"encoder.module.skeleton_cnn_layers.features.9.bias\", \"encoder.module.skeleton_cnn_layers.features.9.running_mean\", \"encoder.module.skeleton_cnn_layers.features.9.running_var\", \"encoder.module.skeleton_cnn_layers.features.12.weight\", \"encoder.module.skeleton_cnn_layers.features.12.bias\", \"encoder.module.skeleton_cnn_layers.features.13.weight\", \"encoder.module.skeleton_cnn_layers.features.13.bias\", \"encoder.module.skeleton_cnn_layers.features.13.running_mean\", \"encoder.module.skeleton_cnn_layers.features.13.running_var\". \n\tUnexpected key(s) in state_dict: \"encoder.imu_cnn_layers.features.0.weight\", \"encoder.imu_cnn_layers.features.0.bias\", \"encoder.imu_cnn_layers.features.1.weight\", \"encoder.imu_cnn_layers.features.1.bias\", \"encoder.imu_cnn_layers.features.1.running_mean\", \"encoder.imu_cnn_layers.features.1.running_var\", \"encoder.imu_cnn_layers.features.1.num_batches_tracked\", \"encoder.imu_cnn_layers.features.4.weight\", \"encoder.imu_cnn_layers.features.4.bias\", \"encoder.imu_cnn_layers.features.5.weight\", \"encoder.imu_cnn_layers.features.5.bias\", \"encoder.imu_cnn_layers.features.5.running_mean\", \"encoder.imu_cnn_layers.features.5.running_var\", \"encoder.imu_cnn_layers.features.5.num_batches_tracked\", \"encoder.imu_cnn_layers.features.8.weight\", \"encoder.imu_cnn_layers.features.8.bias\", \"encoder.imu_cnn_layers.features.9.weight\", \"encoder.imu_cnn_layers.features.9.bias\", \"encoder.imu_cnn_layers.features.9.running_mean\", \"encoder.imu_cnn_layers.features.9.running_var\", \"encoder.imu_cnn_layers.features.9.num_batches_tracked\", \"encoder.imu_cnn_layers.features.12.weight\", \"encoder.imu_cnn_layers.features.12.bias\", \"encoder.imu_cnn_layers.features.13.weight\", \"encoder.imu_cnn_layers.features.13.bias\", \"encoder.imu_cnn_layers.features.13.running_mean\", \"encoder.imu_cnn_layers.features.13.running_var\", \"encoder.imu_cnn_layers.features.13.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.0.weight\", \"encoder.skeleton_cnn_layers.features.0.bias\", \"encoder.skeleton_cnn_layers.features.1.weight\", \"encoder.skeleton_cnn_layers.features.1.bias\", \"encoder.skeleton_cnn_layers.features.1.running_mean\", \"encoder.skeleton_cnn_layers.features.1.running_var\", \"encoder.skeleton_cnn_layers.features.1.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.4.weight\", \"encoder.skeleton_cnn_layers.features.4.bias\", \"encoder.skeleton_cnn_layers.features.5.weight\", \"encoder.skeleton_cnn_layers.features.5.bias\", \"encoder.skeleton_cnn_layers.features.5.running_mean\", \"encoder.skeleton_cnn_layers.features.5.running_var\", \"encoder.skeleton_cnn_layers.features.5.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.8.weight\", \"encoder.skeleton_cnn_layers.features.8.bias\", \"encoder.skeleton_cnn_layers.features.9.weight\", \"encoder.skeleton_cnn_layers.features.9.bias\", \"encoder.skeleton_cnn_layers.features.9.running_mean\", \"encoder.skeleton_cnn_layers.features.9.running_var\", \"encoder.skeleton_cnn_layers.features.9.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.12.weight\", \"encoder.skeleton_cnn_layers.features.12.bias\", \"encoder.skeleton_cnn_layers.features.13.weight\", \"encoder.skeleton_cnn_layers.features.13.bias\", \"encoder.skeleton_cnn_layers.features.13.running_mean\", \"encoder.skeleton_cnn_layers.features.13.running_var\", \"encoder.skeleton_cnn_layers.features.13.num_batches_tracked\". \n",
+            "summary": "Error(s) in loading state_dict for MyUTDModelFeature: | Missing key(s) in state_dict=48 ; Unexpected key(s) in state_dict=56"
+          },
+          "dp_encoder_to_cpu": {
+            "ok": false,
+            "exc_type": "RuntimeError",
+            "exc_msg": "Error(s) in loading state_dict for MyUTDModelFeature:\n\tMissing key(s) in state_dict: \"encoder.imu_cnn_layers.features.0.weight\", \"encoder.imu_cnn_layers.features.0.bias\", \"encoder.imu_cnn_layers.features.1.weight\", \"encoder.imu_cnn_layers.features.1.bias\", \"encoder.imu_cnn_layers.features.1.running_mean\", \"encoder.imu_cnn_layers.features.1.running_var\", \"encoder.imu_cnn_layers.features.4.weight\", \"encoder.imu_cnn_layers.features.4.bias\", \"encoder.imu_cnn_layers.features.5.weight\", \"encoder.imu_cnn_layers.features.5.bias\", \"encoder.imu_cnn_layers.features.5.running_mean\", \"encoder.imu_cnn_layers.features.5.running_var\", \"encoder.imu_cnn_layers.features.8.weight\", \"encoder.imu_cnn_layers.features.8.bias\", \"encoder.imu_cnn_layers.features.9.weight\", \"encoder.imu_cnn_layers.features.9.bias\", \"encoder.imu_cnn_layers.features.9.running_mean\", \"encoder.imu_cnn_layers.features.9.running_var\", \"encoder.imu_cnn_layers.features.12.weight\", \"encoder.imu_cnn_layers.features.12.bias\", \"encoder.imu_cnn_layers.features.13.weight\", \"encoder.imu_cnn_layers.features.13.bias\", \"encoder.imu_cnn_layers.features.13.running_mean\", \"encoder.imu_cnn_layers.features.13.running_var\", \"encoder.skeleton_cnn_layers.features.0.weight\", \"encoder.skeleton_cnn_layers.features.0.bias\", \"encoder.skeleton_cnn_layers.features.1.weight\", \"encoder.skeleton_cnn_layers.features.1.bias\", \"encoder.skeleton_cnn_layers.features.1.running_mean\", \"encoder.skeleton_cnn_layers.features.1.running_var\", \"encoder.skeleton_cnn_layers.features.4.weight\", \"encoder.skeleton_cnn_layers.features.4.bias\", \"encoder.skeleton_cnn_layers.features.5.weight\", \"encoder.skeleton_cnn_layers.features.5.bias\", \"encoder.skeleton_cnn_layers.features.5.running_mean\", \"encoder.skeleton_cnn_layers.features.5.running_var\", \"encoder.skeleton_cnn_layers.features.8.weight\", \"encoder.skeleton_cnn_layers.features.8.bias\", \"encoder.skeleton_cnn_layers.features.9.weight\", \"encoder.skeleton_cnn_layers.features.9.bias\", \"encoder.skeleton_cnn_layers.features.9.running_mean\", \"encoder.skeleton_cnn_layers.features.9.running_var\", \"encoder.skeleton_cnn_layers.features.12.weight\", \"encoder.skeleton_cnn_layers.features.12.bias\", \"encoder.skeleton_cnn_layers.features.13.weight\", \"encoder.skeleton_cnn_layers.features.13.bias\", \"encoder.skeleton_cnn_layers.features.13.running_mean\", \"encoder.skeleton_cnn_layers.features.13.running_var\". \n\tUnexpected key(s) in state_dict: \"encoder.module.imu_cnn_layers.features.0.weight\", \"encoder.module.imu_cnn_layers.features.0.bias\", \"encoder.module.imu_cnn_layers.features.1.weight\", \"encoder.module.imu_cnn_layers.features.1.bias\", \"encoder.module.imu_cnn_layers.features.1.running_mean\", \"encoder.module.imu_cnn_layers.features.1.running_var\", \"encoder.module.imu_cnn_layers.features.1.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.4.weight\", \"encoder.module.imu_cnn_layers.features.4.bias\", \"encoder.module.imu_cnn_layers.features.5.weight\", \"encoder.module.imu_cnn_layers.features.5.bias\", \"encoder.module.imu_cnn_layers.features.5.running_mean\", \"encoder.module.imu_cnn_layers.features.5.running_var\", \"encoder.module.imu_cnn_layers.features.5.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.8.weight\", \"encoder.module.imu_cnn_layers.features.8.bias\", \"encoder.module.imu_cnn_layers.features.9.weight\", \"encoder.module.imu_cnn_layers.features.9.bias\", \"encoder.module.imu_cnn_layers.features.9.running_mean\", \"encoder.module.imu_cnn_layers.features.9.running_var\", \"encoder.module.imu_cnn_layers.features.9.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.12.weight\", \"encoder.module.imu_cnn_layers.features.12.bias\", \"encoder.module.imu_cnn_layers.features.13.weight\", \"encoder.module.imu_cnn_layers.features.13.bias\", \"encoder.module.imu_cnn_layers.features.13.running_mean\", \"encoder.module.imu_cnn_layers.features.13.running_var\", \"encoder.module.imu_cnn_layers.features.13.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.0.weight\", \"encoder.module.skeleton_cnn_layers.features.0.bias\", \"encoder.module.skeleton_cnn_layers.features.1.weight\", \"encoder.module.skeleton_cnn_layers.features.1.bias\", \"encoder.module.skeleton_cnn_layers.features.1.running_mean\", \"encoder.module.skeleton_cnn_layers.features.1.running_var\", \"encoder.module.skeleton_cnn_layers.features.1.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.4.weight\", \"encoder.module.skeleton_cnn_layers.features.4.bias\", \"encoder.module.skeleton_cnn_layers.features.5.weight\", \"encoder.module.skeleton_cnn_layers.features.5.bias\", \"encoder.module.skeleton_cnn_layers.features.5.running_mean\", \"encoder.module.skeleton_cnn_layers.features.5.running_var\", \"encoder.module.skeleton_cnn_layers.features.5.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.8.weight\", \"encoder.module.skeleton_cnn_layers.features.8.bias\", \"encoder.module.skeleton_cnn_layers.features.9.weight\", \"encoder.module.skeleton_cnn_layers.features.9.bias\", \"encoder.module.skeleton_cnn_layers.features.9.running_mean\", \"encoder.module.skeleton_cnn_layers.features.9.running_var\", \"encoder.module.skeleton_cnn_layers.features.9.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.12.weight\", \"encoder.module.skeleton_cnn_layers.features.12.bias\", \"encoder.module.skeleton_cnn_layers.features.13.weight\", \"encoder.module.skeleton_cnn_layers.features.13.bias\", \"encoder.module.skeleton_cnn_layers.features.13.running_mean\", \"encoder.module.skeleton_cnn_layers.features.13.running_var\", \"encoder.module.skeleton_cnn_layers.features.13.num_batches_tracked\". ",
+            "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 626, in <lambda>\n    res = capture_exc(lambda: m_tgt.load_state_dict(sd))\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1223, in load_state_dict\n    raise RuntimeError('Error(s) in loading state_dict for {}:\\n\\t{}'.format(\nRuntimeError: Error(s) in loading state_dict for MyUTDModelFeature:\n\tMissing key(s) in state_dict: \"encoder.imu_cnn_layers.features.0.weight\", \"encoder.imu_cnn_layers.features.0.bias\", \"encoder.imu_cnn_layers.features.1.weight\", \"encoder.imu_cnn_layers.features.1.bias\", \"encoder.imu_cnn_layers.features.1.running_mean\", \"encoder.imu_cnn_layers.features.1.running_var\", \"encoder.imu_cnn_layers.features.4.weight\", \"encoder.imu_cnn_layers.features.4.bias\", \"encoder.imu_cnn_layers.features.5.weight\", \"encoder.imu_cnn_layers.features.5.bias\", \"encoder.imu_cnn_layers.features.5.running_mean\", \"encoder.imu_cnn_layers.features.5.running_var\", \"encoder.imu_cnn_layers.features.8.weight\", \"encoder.imu_cnn_layers.features.8.bias\", \"encoder.imu_cnn_layers.features.9.weight\", \"encoder.imu_cnn_layers.features.9.bias\", \"encoder.imu_cnn_layers.features.9.running_mean\", \"encoder.imu_cnn_layers.features.9.running_var\", \"encoder.imu_cnn_layers.features.12.weight\", \"encoder.imu_cnn_layers.features.12.bias\", \"encoder.imu_cnn_layers.features.13.weight\", \"encoder.imu_cnn_layers.features.13.bias\", \"encoder.imu_cnn_layers.features.13.running_mean\", \"encoder.imu_cnn_layers.features.13.running_var\", \"encoder.skeleton_cnn_layers.features.0.weight\", \"encoder.skeleton_cnn_layers.features.0.bias\", \"encoder.skeleton_cnn_layers.features.1.weight\", \"encoder.skeleton_cnn_layers.features.1.bias\", \"encoder.skeleton_cnn_layers.features.1.running_mean\", \"encoder.skeleton_cnn_layers.features.1.running_var\", \"encoder.skeleton_cnn_layers.features.4.weight\", \"encoder.skeleton_cnn_layers.features.4.bias\", \"encoder.skeleton_cnn_layers.features.5.weight\", \"encoder.skeleton_cnn_layers.features.5.bias\", \"encoder.skeleton_cnn_layers.features.5.running_mean\", \"encoder.skeleton_cnn_layers.features.5.running_var\", \"encoder.skeleton_cnn_layers.features.8.weight\", \"encoder.skeleton_cnn_layers.features.8.bias\", \"encoder.skeleton_cnn_layers.features.9.weight\", \"encoder.skeleton_cnn_layers.features.9.bias\", \"encoder.skeleton_cnn_layers.features.9.running_mean\", \"encoder.skeleton_cnn_layers.features.9.running_var\", \"encoder.skeleton_cnn_layers.features.12.weight\", \"encoder.skeleton_cnn_layers.features.12.bias\", \"encoder.skeleton_cnn_layers.features.13.weight\", \"encoder.skeleton_cnn_layers.features.13.bias\", \"encoder.skeleton_cnn_layers.features.13.running_mean\", \"encoder.skeleton_cnn_layers.features.13.running_var\". \n\tUnexpected key(s) in state_dict: \"encoder.module.imu_cnn_layers.features.0.weight\", \"encoder.module.imu_cnn_layers.features.0.bias\", \"encoder.module.imu_cnn_layers.features.1.weight\", \"encoder.module.imu_cnn_layers.features.1.bias\", \"encoder.module.imu_cnn_layers.features.1.running_mean\", \"encoder.module.imu_cnn_layers.features.1.running_var\", \"encoder.module.imu_cnn_layers.features.1.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.4.weight\", \"encoder.module.imu_cnn_layers.features.4.bias\", \"encoder.module.imu_cnn_layers.features.5.weight\", \"encoder.module.imu_cnn_layers.features.5.bias\", \"encoder.module.imu_cnn_layers.features.5.running_mean\", \"encoder.module.imu_cnn_layers.features.5.running_var\", \"encoder.module.imu_cnn_layers.features.5.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.8.weight\", \"encoder.module.imu_cnn_layers.features.8.bias\", \"encoder.module.imu_cnn_layers.features.9.weight\", \"encoder.module.imu_cnn_layers.features.9.bias\", \"encoder.module.imu_cnn_layers.features.9.running_mean\", \"encoder.module.imu_cnn_layers.features.9.running_var\", \"encoder.module.imu_cnn_layers.features.9.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.12.weight\", \"encoder.module.imu_cnn_layers.features.12.bias\", \"encoder.module.imu_cnn_layers.features.13.weight\", \"encoder.module.imu_cnn_layers.features.13.bias\", \"encoder.module.imu_cnn_layers.features.13.running_mean\", \"encoder.module.imu_cnn_layers.features.13.running_var\", \"encoder.module.imu_cnn_layers.features.13.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.0.weight\", \"encoder.module.skeleton_cnn_layers.features.0.bias\", \"encoder.module.skeleton_cnn_layers.features.1.weight\", \"encoder.module.skeleton_cnn_layers.features.1.bias\", \"encoder.module.skeleton_cnn_layers.features.1.running_mean\", \"encoder.module.skeleton_cnn_layers.features.1.running_var\", \"encoder.module.skeleton_cnn_layers.features.1.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.4.weight\", \"encoder.module.skeleton_cnn_layers.features.4.bias\", \"encoder.module.skeleton_cnn_layers.features.5.weight\", \"encoder.module.skeleton_cnn_layers.features.5.bias\", \"encoder.module.skeleton_cnn_layers.features.5.running_mean\", \"encoder.module.skeleton_cnn_layers.features.5.running_var\", \"encoder.module.skeleton_cnn_layers.features.5.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.8.weight\", \"encoder.module.skeleton_cnn_layers.features.8.bias\", \"encoder.module.skeleton_cnn_layers.features.9.weight\", \"encoder.module.skeleton_cnn_layers.features.9.bias\", \"encoder.module.skeleton_cnn_layers.features.9.running_mean\", \"encoder.module.skeleton_cnn_layers.features.9.running_var\", \"encoder.module.skeleton_cnn_layers.features.9.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.12.weight\", \"encoder.module.skeleton_cnn_layers.features.12.bias\", \"encoder.module.skeleton_cnn_layers.features.13.weight\", \"encoder.module.skeleton_cnn_layers.features.13.bias\", \"encoder.module.skeleton_cnn_layers.features.13.running_mean\", \"encoder.module.skeleton_cnn_layers.features.13.running_var\", \"encoder.module.skeleton_cnn_layers.features.13.num_batches_tracked\". \n",
+            "summary": "Error(s) in loading state_dict for MyUTDModelFeature: | Missing key(s) in state_dict=48 ; Unexpected key(s) in state_dict=56"
+          },
+          "dp_encoder_to_single_gpu": {
+            "ok": true,
+            "value": "<All keys matched successfully>"
+          },
+          "dp_encoder_to_multi_gpu": {
+            "ok": true,
+            "value": "<All keys matched successfully>"
+          }
+        },
+        "CMC": {
+          "plain_to_cpu": {
+            "ok": true,
+            "value": "<All keys matched successfully>"
+          },
+          "plain_to_single_gpu": {
+            "ok": true,
+            "value": "<All keys matched successfully>"
+          },
+          "plain_to_multi_gpu": {
+            "ok": false,
+            "exc_type": "RuntimeError",
+            "exc_msg": "Error(s) in loading state_dict for MyUTDModelFeature:\n\tMissing key(s) in state_dict: \"encoder.module.imu_cnn_layers.features.0.weight\", \"encoder.module.imu_cnn_layers.features.0.bias\", \"encoder.module.imu_cnn_layers.features.1.weight\", \"encoder.module.imu_cnn_layers.features.1.bias\", \"encoder.module.imu_cnn_layers.features.1.running_mean\", \"encoder.module.imu_cnn_layers.features.1.running_var\", \"encoder.module.imu_cnn_layers.features.4.weight\", \"encoder.module.imu_cnn_layers.features.4.bias\", \"encoder.module.imu_cnn_layers.features.5.weight\", \"encoder.module.imu_cnn_layers.features.5.bias\", \"encoder.module.imu_cnn_layers.features.5.running_mean\", \"encoder.module.imu_cnn_layers.features.5.running_var\", \"encoder.module.imu_cnn_layers.features.8.weight\", \"encoder.module.imu_cnn_layers.features.8.bias\", \"encoder.module.imu_cnn_layers.features.9.weight\", \"encoder.module.imu_cnn_layers.features.9.bias\", \"encoder.module.imu_cnn_layers.features.9.running_mean\", \"encoder.module.imu_cnn_layers.features.9.running_var\", \"encoder.module.imu_cnn_layers.features.12.weight\", \"encoder.module.imu_cnn_layers.features.12.bias\", \"encoder.module.imu_cnn_layers.features.13.weight\", \"encoder.module.imu_cnn_layers.features.13.bias\", \"encoder.module.imu_cnn_layers.features.13.running_mean\", \"encoder.module.imu_cnn_layers.features.13.running_var\", \"encoder.module.skeleton_cnn_layers.features.0.weight\", \"encoder.module.skeleton_cnn_layers.features.0.bias\", \"encoder.module.skeleton_cnn_layers.features.1.weight\", \"encoder.module.skeleton_cnn_layers.features.1.bias\", \"encoder.module.skeleton_cnn_layers.features.1.running_mean\", \"encoder.module.skeleton_cnn_layers.features.1.running_var\", \"encoder.module.skeleton_cnn_layers.features.4.weight\", \"encoder.module.skeleton_cnn_layers.features.4.bias\", \"encoder.module.skeleton_cnn_layers.features.5.weight\", \"encoder.module.skeleton_cnn_layers.features.5.bias\", \"encoder.module.skeleton_cnn_layers.features.5.running_mean\", \"encoder.module.skeleton_cnn_layers.features.5.running_var\", \"encoder.module.skeleton_cnn_layers.features.8.weight\", \"encoder.module.skeleton_cnn_layers.features.8.bias\", \"encoder.module.skeleton_cnn_layers.features.9.weight\", \"encoder.module.skeleton_cnn_layers.features.9.bias\", \"encoder.module.skeleton_cnn_layers.features.9.running_mean\", \"encoder.module.skeleton_cnn_layers.features.9.running_var\", \"encoder.module.skeleton_cnn_layers.features.12.weight\", \"encoder.module.skeleton_cnn_layers.features.12.bias\", \"encoder.module.skeleton_cnn_layers.features.13.weight\", \"encoder.module.skeleton_cnn_layers.features.13.bias\", \"encoder.module.skeleton_cnn_layers.features.13.running_mean\", \"encoder.module.skeleton_cnn_layers.features.13.running_var\". \n\tUnexpected key(s) in state_dict: \"encoder.imu_cnn_layers.features.0.weight\", \"encoder.imu_cnn_layers.features.0.bias\", \"encoder.imu_cnn_layers.features.1.weight\", \"encoder.imu_cnn_layers.features.1.bias\", \"encoder.imu_cnn_layers.features.1.running_mean\", \"encoder.imu_cnn_layers.features.1.running_var\", \"encoder.imu_cnn_layers.features.1.num_batches_tracked\", \"encoder.imu_cnn_layers.features.4.weight\", \"encoder.imu_cnn_layers.features.4.bias\", \"encoder.imu_cnn_layers.features.5.weight\", \"encoder.imu_cnn_layers.features.5.bias\", \"encoder.imu_cnn_layers.features.5.running_mean\", \"encoder.imu_cnn_layers.features.5.running_var\", \"encoder.imu_cnn_layers.features.5.num_batches_tracked\", \"encoder.imu_cnn_layers.features.8.weight\", \"encoder.imu_cnn_layers.features.8.bias\", \"encoder.imu_cnn_layers.features.9.weight\", \"encoder.imu_cnn_layers.features.9.bias\", \"encoder.imu_cnn_layers.features.9.running_mean\", \"encoder.imu_cnn_layers.features.9.running_var\", \"encoder.imu_cnn_layers.features.9.num_batches_tracked\", \"encoder.imu_cnn_layers.features.12.weight\", \"encoder.imu_cnn_layers.features.12.bias\", \"encoder.imu_cnn_layers.features.13.weight\", \"encoder.imu_cnn_layers.features.13.bias\", \"encoder.imu_cnn_layers.features.13.running_mean\", \"encoder.imu_cnn_layers.features.13.running_var\", \"encoder.imu_cnn_layers.features.13.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.0.weight\", \"encoder.skeleton_cnn_layers.features.0.bias\", \"encoder.skeleton_cnn_layers.features.1.weight\", \"encoder.skeleton_cnn_layers.features.1.bias\", \"encoder.skeleton_cnn_layers.features.1.running_mean\", \"encoder.skeleton_cnn_layers.features.1.running_var\", \"encoder.skeleton_cnn_layers.features.1.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.4.weight\", \"encoder.skeleton_cnn_layers.features.4.bias\", \"encoder.skeleton_cnn_layers.features.5.weight\", \"encoder.skeleton_cnn_layers.features.5.bias\", \"encoder.skeleton_cnn_layers.features.5.running_mean\", \"encoder.skeleton_cnn_layers.features.5.running_var\", \"encoder.skeleton_cnn_layers.features.5.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.8.weight\", \"encoder.skeleton_cnn_layers.features.8.bias\", \"encoder.skeleton_cnn_layers.features.9.weight\", \"encoder.skeleton_cnn_layers.features.9.bias\", \"encoder.skeleton_cnn_layers.features.9.running_mean\", \"encoder.skeleton_cnn_layers.features.9.running_var\", \"encoder.skeleton_cnn_layers.features.9.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.12.weight\", \"encoder.skeleton_cnn_layers.features.12.bias\", \"encoder.skeleton_cnn_layers.features.13.weight\", \"encoder.skeleton_cnn_layers.features.13.bias\", \"encoder.skeleton_cnn_layers.features.13.running_mean\", \"encoder.skeleton_cnn_layers.features.13.running_var\", \"encoder.skeleton_cnn_layers.features.13.num_batches_tracked\". ",
+            "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 626, in <lambda>\n    res = capture_exc(lambda: m_tgt.load_state_dict(sd))\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1223, in load_state_dict\n    raise RuntimeError('Error(s) in loading state_dict for {}:\\n\\t{}'.format(\nRuntimeError: Error(s) in loading state_dict for MyUTDModelFeature:\n\tMissing key(s) in state_dict: \"encoder.module.imu_cnn_layers.features.0.weight\", \"encoder.module.imu_cnn_layers.features.0.bias\", \"encoder.module.imu_cnn_layers.features.1.weight\", \"encoder.module.imu_cnn_layers.features.1.bias\", \"encoder.module.imu_cnn_layers.features.1.running_mean\", \"encoder.module.imu_cnn_layers.features.1.running_var\", \"encoder.module.imu_cnn_layers.features.4.weight\", \"encoder.module.imu_cnn_layers.features.4.bias\", \"encoder.module.imu_cnn_layers.features.5.weight\", \"encoder.module.imu_cnn_layers.features.5.bias\", \"encoder.module.imu_cnn_layers.features.5.running_mean\", \"encoder.module.imu_cnn_layers.features.5.running_var\", \"encoder.module.imu_cnn_layers.features.8.weight\", \"encoder.module.imu_cnn_layers.features.8.bias\", \"encoder.module.imu_cnn_layers.features.9.weight\", \"encoder.module.imu_cnn_layers.features.9.bias\", \"encoder.module.imu_cnn_layers.features.9.running_mean\", \"encoder.module.imu_cnn_layers.features.9.running_var\", \"encoder.module.imu_cnn_layers.features.12.weight\", \"encoder.module.imu_cnn_layers.features.12.bias\", \"encoder.module.imu_cnn_layers.features.13.weight\", \"encoder.module.imu_cnn_layers.features.13.bias\", \"encoder.module.imu_cnn_layers.features.13.running_mean\", \"encoder.module.imu_cnn_layers.features.13.running_var\", \"encoder.module.skeleton_cnn_layers.features.0.weight\", \"encoder.module.skeleton_cnn_layers.features.0.bias\", \"encoder.module.skeleton_cnn_layers.features.1.weight\", \"encoder.module.skeleton_cnn_layers.features.1.bias\", \"encoder.module.skeleton_cnn_layers.features.1.running_mean\", \"encoder.module.skeleton_cnn_layers.features.1.running_var\", \"encoder.module.skeleton_cnn_layers.features.4.weight\", \"encoder.module.skeleton_cnn_layers.features.4.bias\", \"encoder.module.skeleton_cnn_layers.features.5.weight\", \"encoder.module.skeleton_cnn_layers.features.5.bias\", \"encoder.module.skeleton_cnn_layers.features.5.running_mean\", \"encoder.module.skeleton_cnn_layers.features.5.running_var\", \"encoder.module.skeleton_cnn_layers.features.8.weight\", \"encoder.module.skeleton_cnn_layers.features.8.bias\", \"encoder.module.skeleton_cnn_layers.features.9.weight\", \"encoder.module.skeleton_cnn_layers.features.9.bias\", \"encoder.module.skeleton_cnn_layers.features.9.running_mean\", \"encoder.module.skeleton_cnn_layers.features.9.running_var\", \"encoder.module.skeleton_cnn_layers.features.12.weight\", \"encoder.module.skeleton_cnn_layers.features.12.bias\", \"encoder.module.skeleton_cnn_layers.features.13.weight\", \"encoder.module.skeleton_cnn_layers.features.13.bias\", \"encoder.module.skeleton_cnn_layers.features.13.running_mean\", \"encoder.module.skeleton_cnn_layers.features.13.running_var\". \n\tUnexpected key(s) in state_dict: \"encoder.imu_cnn_layers.features.0.weight\", \"encoder.imu_cnn_layers.features.0.bias\", \"encoder.imu_cnn_layers.features.1.weight\", \"encoder.imu_cnn_layers.features.1.bias\", \"encoder.imu_cnn_layers.features.1.running_mean\", \"encoder.imu_cnn_layers.features.1.running_var\", \"encoder.imu_cnn_layers.features.1.num_batches_tracked\", \"encoder.imu_cnn_layers.features.4.weight\", \"encoder.imu_cnn_layers.features.4.bias\", \"encoder.imu_cnn_layers.features.5.weight\", \"encoder.imu_cnn_layers.features.5.bias\", \"encoder.imu_cnn_layers.features.5.running_mean\", \"encoder.imu_cnn_layers.features.5.running_var\", \"encoder.imu_cnn_layers.features.5.num_batches_tracked\", \"encoder.imu_cnn_layers.features.8.weight\", \"encoder.imu_cnn_layers.features.8.bias\", \"encoder.imu_cnn_layers.features.9.weight\", \"encoder.imu_cnn_layers.features.9.bias\", \"encoder.imu_cnn_layers.features.9.running_mean\", \"encoder.imu_cnn_layers.features.9.running_var\", \"encoder.imu_cnn_layers.features.9.num_batches_tracked\", \"encoder.imu_cnn_layers.features.12.weight\", \"encoder.imu_cnn_layers.features.12.bias\", \"encoder.imu_cnn_layers.features.13.weight\", \"encoder.imu_cnn_layers.features.13.bias\", \"encoder.imu_cnn_layers.features.13.running_mean\", \"encoder.imu_cnn_layers.features.13.running_var\", \"encoder.imu_cnn_layers.features.13.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.0.weight\", \"encoder.skeleton_cnn_layers.features.0.bias\", \"encoder.skeleton_cnn_layers.features.1.weight\", \"encoder.skeleton_cnn_layers.features.1.bias\", \"encoder.skeleton_cnn_layers.features.1.running_mean\", \"encoder.skeleton_cnn_layers.features.1.running_var\", \"encoder.skeleton_cnn_layers.features.1.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.4.weight\", \"encoder.skeleton_cnn_layers.features.4.bias\", \"encoder.skeleton_cnn_layers.features.5.weight\", \"encoder.skeleton_cnn_layers.features.5.bias\", \"encoder.skeleton_cnn_layers.features.5.running_mean\", \"encoder.skeleton_cnn_layers.features.5.running_var\", \"encoder.skeleton_cnn_layers.features.5.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.8.weight\", \"encoder.skeleton_cnn_layers.features.8.bias\", \"encoder.skeleton_cnn_layers.features.9.weight\", \"encoder.skeleton_cnn_layers.features.9.bias\", \"encoder.skeleton_cnn_layers.features.9.running_mean\", \"encoder.skeleton_cnn_layers.features.9.running_var\", \"encoder.skeleton_cnn_layers.features.9.num_batches_tracked\", \"encoder.skeleton_cnn_layers.features.12.weight\", \"encoder.skeleton_cnn_layers.features.12.bias\", \"encoder.skeleton_cnn_layers.features.13.weight\", \"encoder.skeleton_cnn_layers.features.13.bias\", \"encoder.skeleton_cnn_layers.features.13.running_mean\", \"encoder.skeleton_cnn_layers.features.13.running_var\", \"encoder.skeleton_cnn_layers.features.13.num_batches_tracked\". \n",
+            "summary": "Error(s) in loading state_dict for MyUTDModelFeature: | Missing key(s) in state_dict=48 ; Unexpected key(s) in state_dict=56"
+          },
+          "dp_encoder_to_cpu": {
+            "ok": false,
+            "exc_type": "RuntimeError",
+            "exc_msg": "Error(s) in loading state_dict for MyUTDModelFeature:\n\tMissing key(s) in state_dict: \"encoder.imu_cnn_layers.features.0.weight\", \"encoder.imu_cnn_layers.features.0.bias\", \"encoder.imu_cnn_layers.features.1.weight\", \"encoder.imu_cnn_layers.features.1.bias\", \"encoder.imu_cnn_layers.features.1.running_mean\", \"encoder.imu_cnn_layers.features.1.running_var\", \"encoder.imu_cnn_layers.features.4.weight\", \"encoder.imu_cnn_layers.features.4.bias\", \"encoder.imu_cnn_layers.features.5.weight\", \"encoder.imu_cnn_layers.features.5.bias\", \"encoder.imu_cnn_layers.features.5.running_mean\", \"encoder.imu_cnn_layers.features.5.running_var\", \"encoder.imu_cnn_layers.features.8.weight\", \"encoder.imu_cnn_layers.features.8.bias\", \"encoder.imu_cnn_layers.features.9.weight\", \"encoder.imu_cnn_layers.features.9.bias\", \"encoder.imu_cnn_layers.features.9.running_mean\", \"encoder.imu_cnn_layers.features.9.running_var\", \"encoder.imu_cnn_layers.features.12.weight\", \"encoder.imu_cnn_layers.features.12.bias\", \"encoder.imu_cnn_layers.features.13.weight\", \"encoder.imu_cnn_layers.features.13.bias\", \"encoder.imu_cnn_layers.features.13.running_mean\", \"encoder.imu_cnn_layers.features.13.running_var\", \"encoder.skeleton_cnn_layers.features.0.weight\", \"encoder.skeleton_cnn_layers.features.0.bias\", \"encoder.skeleton_cnn_layers.features.1.weight\", \"encoder.skeleton_cnn_layers.features.1.bias\", \"encoder.skeleton_cnn_layers.features.1.running_mean\", \"encoder.skeleton_cnn_layers.features.1.running_var\", \"encoder.skeleton_cnn_layers.features.4.weight\", \"encoder.skeleton_cnn_layers.features.4.bias\", \"encoder.skeleton_cnn_layers.features.5.weight\", \"encoder.skeleton_cnn_layers.features.5.bias\", \"encoder.skeleton_cnn_layers.features.5.running_mean\", \"encoder.skeleton_cnn_layers.features.5.running_var\", \"encoder.skeleton_cnn_layers.features.8.weight\", \"encoder.skeleton_cnn_layers.features.8.bias\", \"encoder.skeleton_cnn_layers.features.9.weight\", \"encoder.skeleton_cnn_layers.features.9.bias\", \"encoder.skeleton_cnn_layers.features.9.running_mean\", \"encoder.skeleton_cnn_layers.features.9.running_var\", \"encoder.skeleton_cnn_layers.features.12.weight\", \"encoder.skeleton_cnn_layers.features.12.bias\", \"encoder.skeleton_cnn_layers.features.13.weight\", \"encoder.skeleton_cnn_layers.features.13.bias\", \"encoder.skeleton_cnn_layers.features.13.running_mean\", \"encoder.skeleton_cnn_layers.features.13.running_var\". \n\tUnexpected key(s) in state_dict: \"encoder.module.imu_cnn_layers.features.0.weight\", \"encoder.module.imu_cnn_layers.features.0.bias\", \"encoder.module.imu_cnn_layers.features.1.weight\", \"encoder.module.imu_cnn_layers.features.1.bias\", \"encoder.module.imu_cnn_layers.features.1.running_mean\", \"encoder.module.imu_cnn_layers.features.1.running_var\", \"encoder.module.imu_cnn_layers.features.1.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.4.weight\", \"encoder.module.imu_cnn_layers.features.4.bias\", \"encoder.module.imu_cnn_layers.features.5.weight\", \"encoder.module.imu_cnn_layers.features.5.bias\", \"encoder.module.imu_cnn_layers.features.5.running_mean\", \"encoder.module.imu_cnn_layers.features.5.running_var\", \"encoder.module.imu_cnn_layers.features.5.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.8.weight\", \"encoder.module.imu_cnn_layers.features.8.bias\", \"encoder.module.imu_cnn_layers.features.9.weight\", \"encoder.module.imu_cnn_layers.features.9.bias\", \"encoder.module.imu_cnn_layers.features.9.running_mean\", \"encoder.module.imu_cnn_layers.features.9.running_var\", \"encoder.module.imu_cnn_layers.features.9.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.12.weight\", \"encoder.module.imu_cnn_layers.features.12.bias\", \"encoder.module.imu_cnn_layers.features.13.weight\", \"encoder.module.imu_cnn_layers.features.13.bias\", \"encoder.module.imu_cnn_layers.features.13.running_mean\", \"encoder.module.imu_cnn_layers.features.13.running_var\", \"encoder.module.imu_cnn_layers.features.13.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.0.weight\", \"encoder.module.skeleton_cnn_layers.features.0.bias\", \"encoder.module.skeleton_cnn_layers.features.1.weight\", \"encoder.module.skeleton_cnn_layers.features.1.bias\", \"encoder.module.skeleton_cnn_layers.features.1.running_mean\", \"encoder.module.skeleton_cnn_layers.features.1.running_var\", \"encoder.module.skeleton_cnn_layers.features.1.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.4.weight\", \"encoder.module.skeleton_cnn_layers.features.4.bias\", \"encoder.module.skeleton_cnn_layers.features.5.weight\", \"encoder.module.skeleton_cnn_layers.features.5.bias\", \"encoder.module.skeleton_cnn_layers.features.5.running_mean\", \"encoder.module.skeleton_cnn_layers.features.5.running_var\", \"encoder.module.skeleton_cnn_layers.features.5.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.8.weight\", \"encoder.module.skeleton_cnn_layers.features.8.bias\", \"encoder.module.skeleton_cnn_layers.features.9.weight\", \"encoder.module.skeleton_cnn_layers.features.9.bias\", \"encoder.module.skeleton_cnn_layers.features.9.running_mean\", \"encoder.module.skeleton_cnn_layers.features.9.running_var\", \"encoder.module.skeleton_cnn_layers.features.9.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.12.weight\", \"encoder.module.skeleton_cnn_layers.features.12.bias\", \"encoder.module.skeleton_cnn_layers.features.13.weight\", \"encoder.module.skeleton_cnn_layers.features.13.bias\", \"encoder.module.skeleton_cnn_layers.features.13.running_mean\", \"encoder.module.skeleton_cnn_layers.features.13.running_var\", \"encoder.module.skeleton_cnn_layers.features.13.num_batches_tracked\". ",
+            "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 626, in <lambda>\n    res = capture_exc(lambda: m_tgt.load_state_dict(sd))\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1223, in load_state_dict\n    raise RuntimeError('Error(s) in loading state_dict for {}:\\n\\t{}'.format(\nRuntimeError: Error(s) in loading state_dict for MyUTDModelFeature:\n\tMissing key(s) in state_dict: \"encoder.imu_cnn_layers.features.0.weight\", \"encoder.imu_cnn_layers.features.0.bias\", \"encoder.imu_cnn_layers.features.1.weight\", \"encoder.imu_cnn_layers.features.1.bias\", \"encoder.imu_cnn_layers.features.1.running_mean\", \"encoder.imu_cnn_layers.features.1.running_var\", \"encoder.imu_cnn_layers.features.4.weight\", \"encoder.imu_cnn_layers.features.4.bias\", \"encoder.imu_cnn_layers.features.5.weight\", \"encoder.imu_cnn_layers.features.5.bias\", \"encoder.imu_cnn_layers.features.5.running_mean\", \"encoder.imu_cnn_layers.features.5.running_var\", \"encoder.imu_cnn_layers.features.8.weight\", \"encoder.imu_cnn_layers.features.8.bias\", \"encoder.imu_cnn_layers.features.9.weight\", \"encoder.imu_cnn_layers.features.9.bias\", \"encoder.imu_cnn_layers.features.9.running_mean\", \"encoder.imu_cnn_layers.features.9.running_var\", \"encoder.imu_cnn_layers.features.12.weight\", \"encoder.imu_cnn_layers.features.12.bias\", \"encoder.imu_cnn_layers.features.13.weight\", \"encoder.imu_cnn_layers.features.13.bias\", \"encoder.imu_cnn_layers.features.13.running_mean\", \"encoder.imu_cnn_layers.features.13.running_var\", \"encoder.skeleton_cnn_layers.features.0.weight\", \"encoder.skeleton_cnn_layers.features.0.bias\", \"encoder.skeleton_cnn_layers.features.1.weight\", \"encoder.skeleton_cnn_layers.features.1.bias\", \"encoder.skeleton_cnn_layers.features.1.running_mean\", \"encoder.skeleton_cnn_layers.features.1.running_var\", \"encoder.skeleton_cnn_layers.features.4.weight\", \"encoder.skeleton_cnn_layers.features.4.bias\", \"encoder.skeleton_cnn_layers.features.5.weight\", \"encoder.skeleton_cnn_layers.features.5.bias\", \"encoder.skeleton_cnn_layers.features.5.running_mean\", \"encoder.skeleton_cnn_layers.features.5.running_var\", \"encoder.skeleton_cnn_layers.features.8.weight\", \"encoder.skeleton_cnn_layers.features.8.bias\", \"encoder.skeleton_cnn_layers.features.9.weight\", \"encoder.skeleton_cnn_layers.features.9.bias\", \"encoder.skeleton_cnn_layers.features.9.running_mean\", \"encoder.skeleton_cnn_layers.features.9.running_var\", \"encoder.skeleton_cnn_layers.features.12.weight\", \"encoder.skeleton_cnn_layers.features.12.bias\", \"encoder.skeleton_cnn_layers.features.13.weight\", \"encoder.skeleton_cnn_layers.features.13.bias\", \"encoder.skeleton_cnn_layers.features.13.running_mean\", \"encoder.skeleton_cnn_layers.features.13.running_var\". \n\tUnexpected key(s) in state_dict: \"encoder.module.imu_cnn_layers.features.0.weight\", \"encoder.module.imu_cnn_layers.features.0.bias\", \"encoder.module.imu_cnn_layers.features.1.weight\", \"encoder.module.imu_cnn_layers.features.1.bias\", \"encoder.module.imu_cnn_layers.features.1.running_mean\", \"encoder.module.imu_cnn_layers.features.1.running_var\", \"encoder.module.imu_cnn_layers.features.1.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.4.weight\", \"encoder.module.imu_cnn_layers.features.4.bias\", \"encoder.module.imu_cnn_layers.features.5.weight\", \"encoder.module.imu_cnn_layers.features.5.bias\", \"encoder.module.imu_cnn_layers.features.5.running_mean\", \"encoder.module.imu_cnn_layers.features.5.running_var\", \"encoder.module.imu_cnn_layers.features.5.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.8.weight\", \"encoder.module.imu_cnn_layers.features.8.bias\", \"encoder.module.imu_cnn_layers.features.9.weight\", \"encoder.module.imu_cnn_layers.features.9.bias\", \"encoder.module.imu_cnn_layers.features.9.running_mean\", \"encoder.module.imu_cnn_layers.features.9.running_var\", \"encoder.module.imu_cnn_layers.features.9.num_batches_tracked\", \"encoder.module.imu_cnn_layers.features.12.weight\", \"encoder.module.imu_cnn_layers.features.12.bias\", \"encoder.module.imu_cnn_layers.features.13.weight\", \"encoder.module.imu_cnn_layers.features.13.bias\", \"encoder.module.imu_cnn_layers.features.13.running_mean\", \"encoder.module.imu_cnn_layers.features.13.running_var\", \"encoder.module.imu_cnn_layers.features.13.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.0.weight\", \"encoder.module.skeleton_cnn_layers.features.0.bias\", \"encoder.module.skeleton_cnn_layers.features.1.weight\", \"encoder.module.skeleton_cnn_layers.features.1.bias\", \"encoder.module.skeleton_cnn_layers.features.1.running_mean\", \"encoder.module.skeleton_cnn_layers.features.1.running_var\", \"encoder.module.skeleton_cnn_layers.features.1.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.4.weight\", \"encoder.module.skeleton_cnn_layers.features.4.bias\", \"encoder.module.skeleton_cnn_layers.features.5.weight\", \"encoder.module.skeleton_cnn_layers.features.5.bias\", \"encoder.module.skeleton_cnn_layers.features.5.running_mean\", \"encoder.module.skeleton_cnn_layers.features.5.running_var\", \"encoder.module.skeleton_cnn_layers.features.5.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.8.weight\", \"encoder.module.skeleton_cnn_layers.features.8.bias\", \"encoder.module.skeleton_cnn_layers.features.9.weight\", \"encoder.module.skeleton_cnn_layers.features.9.bias\", \"encoder.module.skeleton_cnn_layers.features.9.running_mean\", \"encoder.module.skeleton_cnn_layers.features.9.running_var\", \"encoder.module.skeleton_cnn_layers.features.9.num_batches_tracked\", \"encoder.module.skeleton_cnn_layers.features.12.weight\", \"encoder.module.skeleton_cnn_layers.features.12.bias\", \"encoder.module.skeleton_cnn_layers.features.13.weight\", \"encoder.module.skeleton_cnn_layers.features.13.bias\", \"encoder.module.skeleton_cnn_layers.features.13.running_mean\", \"encoder.module.skeleton_cnn_layers.features.13.running_var\", \"encoder.module.skeleton_cnn_layers.features.13.num_batches_tracked\". \n",
+            "summary": "Error(s) in loading state_dict for MyUTDModelFeature: | Missing key(s) in state_dict=48 ; Unexpected key(s) in state_dict=56"
+          },
+          "dp_encoder_to_single_gpu": {
+            "ok": true,
+            "value": "<All keys matched successfully>"
+          },
+          "dp_encoder_to_multi_gpu": {
+            "ok": true,
+            "value": "<All keys matched successfully>"
+          }
+        }
+      }
+    },
+    "C03_topk5_small_classes": {
+      "Cosmo": {
+        "num_classes_3": {
+          "ok": false,
+          "exc_type": "RuntimeError",
+          "exc_msg": "selected index k out of range",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 660, in <lambda>\n    pkg_c03[f\"num_classes_{nc}\"] = capture_exc(lambda: [x.item() for x in u.accuracy(logits, tgt, topk=(1, 5))])\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\util.py\", line 33, in accuracy\n    _, pred = output.topk(maxk, 1, True, True)\nRuntimeError: selected index k out of range\n"
+        },
+        "num_classes_4": {
+          "ok": false,
+          "exc_type": "RuntimeError",
+          "exc_msg": "selected index k out of range",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 660, in <lambda>\n    pkg_c03[f\"num_classes_{nc}\"] = capture_exc(lambda: [x.item() for x in u.accuracy(logits, tgt, topk=(1, 5))])\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\util.py\", line 33, in accuracy\n    _, pred = output.topk(maxk, 1, True, True)\nRuntimeError: selected index k out of range\n"
+        },
+        "num_classes_5": {
+          "ok": true,
+          "value": "[25.0, 100.0]"
+        },
+        "num_classes_27": {
+          "ok": true,
+          "value": "[0.0, 50.0]"
+        }
+      },
+      "CMC": {
+        "num_classes_3": {
+          "ok": false,
+          "exc_type": "RuntimeError",
+          "exc_msg": "selected index k out of range",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 660, in <lambda>\n    pkg_c03[f\"num_classes_{nc}\"] = capture_exc(lambda: [x.item() for x in u.accuracy(logits, tgt, topk=(1, 5))])\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\util.py\", line 33, in accuracy\n    _, pred = output.topk(maxk, 1, True, True)\nRuntimeError: selected index k out of range\n"
+        },
+        "num_classes_4": {
+          "ok": false,
+          "exc_type": "RuntimeError",
+          "exc_msg": "selected index k out of range",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 660, in <lambda>\n    pkg_c03[f\"num_classes_{nc}\"] = capture_exc(lambda: [x.item() for x in u.accuracy(logits, tgt, topk=(1, 5))])\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\util.py\", line 33, in accuracy\n    _, pred = output.topk(maxk, 1, True, True)\nRuntimeError: selected index k out of range\n"
+        },
+        "num_classes_5": {
+          "ok": true,
+          "value": "[25.0, 100.0]"
+        },
+        "num_classes_27": {
+          "ok": true,
+          "value": "[0.0, 50.0]"
+        }
+      },
+      "supervised-baselines": {
+        "num_classes_3": {
+          "ok": false,
+          "exc_type": "RuntimeError",
+          "exc_msg": "selected index k out of range",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 660, in <lambda>\n    pkg_c03[f\"num_classes_{nc}\"] = capture_exc(lambda: [x.item() for x in u.accuracy(logits, tgt, topk=(1, 5))])\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\util.py\", line 34, in accuracy\n    _, pred = output.topk(maxk, 1, True, True)\nRuntimeError: selected index k out of range\n"
+        },
+        "num_classes_4": {
+          "ok": false,
+          "exc_type": "RuntimeError",
+          "exc_msg": "selected index k out of range",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 660, in <lambda>\n    pkg_c03[f\"num_classes_{nc}\"] = capture_exc(lambda: [x.item() for x in u.accuracy(logits, tgt, topk=(1, 5))])\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\util.py\", line 34, in accuracy\n    _, pred = output.topk(maxk, 1, True, True)\nRuntimeError: selected index k out of range\n"
+        },
+        "num_classes_5": {
+          "ok": true,
+          "value": "[25.0, 100.0]"
+        },
+        "num_classes_27": {
+          "ok": true,
+          "value": "[0.0, 50.0]"
+        }
+      }
+    },
+    "C04_cosmo_num_positive": {
+      "0": {
+        "ok": false,
+        "exc_type": "RuntimeError",
+        "exc_msg": "stack expects a non-empty TensorList",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 677, in _eval_c04\n    feats = cosmo_design.FeatureConstructor(f1, f2, v)\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\cosmo_design.py\", line 18, in FeatureConstructor\n    fused_feature = torch.stack(fused_feature, dim = 1)\nRuntimeError: stack expects a non-empty TensorList\n"
+      },
+      "1": {
+        "imu_weights": [
+          0.1
+        ],
+        "skel_weights": [
+          0.9
+        ],
+        "shape": [
+          4,
+          1,
+          128
+        ],
+        "loss": NaN,
+        "is_nan": true,
+        "has_negative_skel_weight": false
+      },
+      "2": {
+        "imu_weights": [
+          0.1,
+          0.2
+        ],
+        "skel_weights": [
+          0.9,
+          0.8
+        ],
+        "shape": [
+          4,
+          2,
+          128
+        ],
+        "loss": 5.9604644775390625e-06,
+        "is_nan": false,
+        "has_negative_skel_weight": false
+      },
+      "5": {
+        "imu_weights": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "skel_weights": [
+          0.9,
+          0.8,
+          0.7,
+          0.6,
+          0.5
+        ],
+        "shape": [
+          4,
+          5,
+          128
+        ],
+        "loss": 1.7111495733261108,
+        "is_nan": false,
+        "has_negative_skel_weight": false
+      },
+      "9": {
+        "imu_weights": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "skel_weights": [
+          0.9,
+          0.8,
+          0.7,
+          0.6,
+          0.5,
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ],
+        "shape": [
+          4,
+          9,
+          128
+        ],
+        "loss": 4.144358158111572,
+        "is_nan": false,
+        "has_negative_skel_weight": false
+      },
+      "10": {
+        "imu_weights": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "skel_weights": [
+          0.9,
+          0.8,
+          0.7,
+          0.6,
+          0.5,
+          0.4,
+          0.3,
+          0.2,
+          0.1,
+          0.0
+        ],
+        "shape": [
+          4,
+          10,
+          128
+        ],
+        "loss": 4.661406517028809,
+        "is_nan": false,
+        "has_negative_skel_weight": false
+      },
+      "11": {
+        "imu_weights": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1
+        ],
+        "skel_weights": [
+          0.9,
+          0.8,
+          0.7,
+          0.6,
+          0.5,
+          0.4,
+          0.3,
+          0.2,
+          0.1,
+          0.0,
+          -0.1
+        ],
+        "shape": [
+          4,
+          11,
+          128
+        ],
+        "loss": 5.103774547576904,
+        "is_nan": false,
+        "has_negative_skel_weight": true
+      }
+    },
+    "C05_cmc_num_positive": {
+      "0": {
+        "shape": [
+          4,
+          2,
+          128
+        ],
+        "bitwise_equal_to_k2": true
+      },
+      "1": {
+        "shape": [
+          4,
+          2,
+          128
+        ],
+        "bitwise_equal_to_k2": true
+      },
+      "2": {
+        "shape": [
+          4,
+          2,
+          128
+        ],
+        "bitwise_equal_to_k2": true
+      },
+      "5": {
+        "shape": [
+          4,
+          2,
+          128
+        ],
+        "bitwise_equal_to_k2": true
+      },
+      "9": {
+        "shape": [
+          4,
+          2,
+          128
+        ],
+        "bitwise_equal_to_k2": true
+      }
+    },
+    "C06_label_rate_handling": {
+      "packaged_utd_train_dirs": [
+        "label-27-5-percent"
+      ],
+      "Cosmo": {
+        "flag1_label_rate_5": {
+          "ok": true,
+          "value": "(120, 6)"
+        },
+        "flag1_label_rate_10": {
+          "ok": false,
+          "exc_type": "FileNotFoundError",
+          "exc_msg": "[Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/label/inertial/a1_s6_t3_inertial.npy'",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 721, in <lambda>\n    \"flag1_label_rate_10\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 1, 10)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\data_pre.py\", line 164, in load_class_data_single\n    data_sample = np.load('../UTD-data/split-6-2/train/' + train_folder + '/label/' + sensor_str + '/' + temp_file + '_' + sensor_str + '.npy')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\numpy\\lib\\npyio.py\", line 417, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nFileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/label/inertial/a1_s6_t3_inertial.npy'\n"
+        },
+        "flag1_label_rate_15": {
+          "ok": false,
+          "exc_type": "FileNotFoundError",
+          "exc_msg": "[Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-81-15-percent/label/inertial/a1_s6_t4_inertial.npy'",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 722, in <lambda>\n    \"flag1_label_rate_15\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 1, 15)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\data_pre.py\", line 164, in load_class_data_single\n    data_sample = np.load('../UTD-data/split-6-2/train/' + train_folder + '/label/' + sensor_str + '/' + temp_file + '_' + sensor_str + '.npy')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\numpy\\lib\\npyio.py\", line 417, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nFileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-81-15-percent/label/inertial/a1_s6_t4_inertial.npy'\n"
+        },
+        "flag1_label_rate_25": {
+          "ok": false,
+          "exc_type": "UnboundLocalError",
+          "exc_msg": "local variable 'label_file_name' referenced before assignment",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 723, in <lambda>\n    \"flag1_label_rate_25\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 1, 25)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\data_pre.py\", line 162, in load_class_data_single\n    temp_file = label_file_name[ activity_class * file_per_class + file_id ]#0-> 0,1; 1-> 2,3\nUnboundLocalError: local variable 'label_file_name' referenced before assignment\n"
+        },
+        "flag3_label_rate_25": {
+          "ok": false,
+          "exc_type": "UnboundLocalError",
+          "exc_msg": "local variable 'label_file_name' referenced before assignment",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 724, in <lambda>\n    \"flag3_label_rate_25\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 3, 25)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\data_pre.py\", line 193, in load_class_data_single\n    elif (temp_file in label_file_name) == False:\nUnboundLocalError: local variable 'label_file_name' referenced before assignment\n"
+        },
+        "flag3_label_rate_10": {
+          "ok": false,
+          "exc_type": "FileNotFoundError",
+          "exc_msg": "[Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/unlabel/inertial/a1_s1_t1_inertial.npy'",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 725, in <lambda>\n    \"flag3_label_rate_10\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 3, 10)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\data_pre.py\", line 194, in load_class_data_single\n    data_sample = np.load('../UTD-data/split-6-2/train/' + train_folder + '/unlabel/' + sensor_str + '/' + temp_file + '_' + sensor_str + '.npy')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\numpy\\lib\\npyio.py\", line 417, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nFileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/unlabel/inertial/a1_s1_t1_inertial.npy'\n"
+        },
+        "flag2_test_label_rate_25": {
+          "ok": true,
+          "value": "(960, 6)"
+        }
+      },
+      "CMC": {
+        "flag1_label_rate_5": {
+          "ok": true,
+          "value": "(120, 6)"
+        },
+        "flag1_label_rate_10": {
+          "ok": false,
+          "exc_type": "FileNotFoundError",
+          "exc_msg": "[Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/label/inertial/a1_s6_t3_inertial.npy'",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 721, in <lambda>\n    \"flag1_label_rate_10\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 1, 10)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\data_pre.py\", line 163, in load_class_data_single\n    data_sample = np.load('../UTD-data/split-6-2/train/' + train_folder + '/label/' + sensor_str + '/' + temp_file + '_' + sensor_str + '.npy')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\numpy\\lib\\npyio.py\", line 417, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nFileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/label/inertial/a1_s6_t3_inertial.npy'\n"
+        },
+        "flag1_label_rate_15": {
+          "ok": false,
+          "exc_type": "FileNotFoundError",
+          "exc_msg": "[Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-81-15-percent/label/inertial/a1_s6_t4_inertial.npy'",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 722, in <lambda>\n    \"flag1_label_rate_15\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 1, 15)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\data_pre.py\", line 163, in load_class_data_single\n    data_sample = np.load('../UTD-data/split-6-2/train/' + train_folder + '/label/' + sensor_str + '/' + temp_file + '_' + sensor_str + '.npy')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\numpy\\lib\\npyio.py\", line 417, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nFileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-81-15-percent/label/inertial/a1_s6_t4_inertial.npy'\n"
+        },
+        "flag1_label_rate_25": {
+          "ok": false,
+          "exc_type": "UnboundLocalError",
+          "exc_msg": "local variable 'label_file_name' referenced before assignment",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 723, in <lambda>\n    \"flag1_label_rate_25\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 1, 25)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\data_pre.py\", line 161, in load_class_data_single\n    temp_file = label_file_name[ activity_class * file_per_class + file_id ]#0-> 0,1; 1-> 2,3\nUnboundLocalError: local variable 'label_file_name' referenced before assignment\n"
+        },
+        "flag3_label_rate_25": {
+          "ok": false,
+          "exc_type": "UnboundLocalError",
+          "exc_msg": "local variable 'label_file_name' referenced before assignment",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 724, in <lambda>\n    \"flag3_label_rate_25\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 3, 25)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\data_pre.py\", line 192, in load_class_data_single\n    elif (temp_file in label_file_name) == False:\nUnboundLocalError: local variable 'label_file_name' referenced before assignment\n"
+        },
+        "flag3_label_rate_10": {
+          "ok": false,
+          "exc_type": "FileNotFoundError",
+          "exc_msg": "[Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/unlabel/inertial/a1_s1_t1_inertial.npy'",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 725, in <lambda>\n    \"flag3_label_rate_10\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 3, 10)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\data_pre.py\", line 193, in load_class_data_single\n    data_sample = np.load('../UTD-data/split-6-2/train/' + train_folder + '/unlabel/' + sensor_str + '/' + temp_file + '_' + sensor_str + '.npy')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\numpy\\lib\\npyio.py\", line 417, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nFileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/unlabel/inertial/a1_s1_t1_inertial.npy'\n"
+        },
+        "flag2_test_label_rate_25": {
+          "ok": true,
+          "value": "(960, 6)"
+        }
+      },
+      "supervised-baselines": {
+        "flag1_label_rate_5": {
+          "ok": true,
+          "value": "(120, 6)"
+        },
+        "flag1_label_rate_10": {
+          "ok": false,
+          "exc_type": "FileNotFoundError",
+          "exc_msg": "[Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/label/inertial/a1_s6_t3_inertial.npy'",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 721, in <lambda>\n    \"flag1_label_rate_10\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 1, 10)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\data_pre.py\", line 163, in load_class_data_single\n    data_sample = np.load('../UTD-data/split-6-2/train/' + train_folder + '/label/' + sensor_str + '/' + temp_file + '_' + sensor_str + '.npy')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\numpy\\lib\\npyio.py\", line 417, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nFileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/label/inertial/a1_s6_t3_inertial.npy'\n"
+        },
+        "flag1_label_rate_15": {
+          "ok": false,
+          "exc_type": "FileNotFoundError",
+          "exc_msg": "[Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-81-15-percent/label/inertial/a1_s6_t4_inertial.npy'",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 722, in <lambda>\n    \"flag1_label_rate_15\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 1, 15)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\data_pre.py\", line 163, in load_class_data_single\n    data_sample = np.load('../UTD-data/split-6-2/train/' + train_folder + '/label/' + sensor_str + '/' + temp_file + '_' + sensor_str + '.npy')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\numpy\\lib\\npyio.py\", line 417, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nFileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-81-15-percent/label/inertial/a1_s6_t4_inertial.npy'\n"
+        },
+        "flag1_label_rate_25": {
+          "ok": false,
+          "exc_type": "UnboundLocalError",
+          "exc_msg": "local variable 'label_file_name' referenced before assignment",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 723, in <lambda>\n    \"flag1_label_rate_25\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 1, 25)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\data_pre.py\", line 161, in load_class_data_single\n    temp_file = label_file_name[ activity_class * file_per_class + file_id ]#0-> 0,1; 1-> 2,3\nUnboundLocalError: local variable 'label_file_name' referenced before assignment\n"
+        },
+        "flag3_label_rate_25": {
+          "ok": false,
+          "exc_type": "UnboundLocalError",
+          "exc_msg": "local variable 'label_file_name' referenced before assignment",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 724, in <lambda>\n    \"flag3_label_rate_25\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 3, 25)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\data_pre.py\", line 192, in load_class_data_single\n    elif (temp_file in label_file_name) == False:\nUnboundLocalError: local variable 'label_file_name' referenced before assignment\n"
+        },
+        "flag3_label_rate_10": {
+          "ok": false,
+          "exc_type": "FileNotFoundError",
+          "exc_msg": "[Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/unlabel/inertial/a1_s1_t1_inertial.npy'",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 725, in <lambda>\n    \"flag3_label_rate_10\": capture_exc(lambda: dp.load_class_data_single(\"inertial\", 0, 3, 10)),\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\data_pre.py\", line 193, in load_class_data_single\n    data_sample = np.load('../UTD-data/split-6-2/train/' + train_folder + '/unlabel/' + sensor_str + '/' + temp_file + '_' + sensor_str + '.npy')\n  File \"D:\\Anaconda\\envs\\cosmo_py397\\lib\\site-packages\\numpy\\lib\\npyio.py\", line 417, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nFileNotFoundError: [Errno 2] No such file or directory: '../UTD-data/split-6-2/train/label-54-10-percent/unlabel/inertial/a1_s1_t1_inertial.npy'\n"
+        },
+        "flag2_test_label_rate_25": {
+          "ok": true,
+          "value": "(960, 6)"
+        }
+      }
+    },
+    "T10_warmup": {
+      "ast_scan": {
+        "Cosmo/main_con.py": {
+          "import_lines": [
+            15
+          ],
+          "call_lines": []
+        },
+        "Cosmo/main_linear_iterative.py": {
+          "import_lines": [
+            14
+          ],
+          "call_lines": []
+        },
+        "CMC/main_con.py": {
+          "import_lines": [
+            15
+          ],
+          "call_lines": []
+        },
+        "CMC/main_linear.py": {
+          "import_lines": [
+            14
+          ],
+          "call_lines": []
+        },
+        "supervised-baselines/attnsense_main_ce.py": {
+          "import_lines": [
+            15
+          ],
+          "call_lines": []
+        },
+        "supervised-baselines/deepsense_main_ce.py": {
+          "import_lines": [
+            14
+          ],
+          "call_lines": []
+        },
+        "supervised-baselines/single_main_ce.py": {
+          "import_lines": [
+            14
+          ],
+          "call_lines": []
+        }
+      },
+      "lr0.1_no_warm_ep1_12": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "lr0.1_warm_actual_ep1_12": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "lr0.1_warm_if_called_ep1_12": [
+        0.01,
+        0.019,
+        0.028,
+        0.037,
+        0.046,
+        0.055,
+        0.064,
+        0.073,
+        0.082,
+        0.091,
+        0.1,
+        0.1
+      ],
+      "actual_identical_to_no_warm": true
+    },
+    "T11_dataset_flag": {
+      "Cosmo/main_con.py": {
+        "accepts_USC_HAR": true,
+        "accepts_ours": true,
+        "set_loader_uses_opt_dataset": false
+      },
+      "Cosmo/main_linear_iterative.py": {
+        "accepts_USC_HAR": true,
+        "accepts_ours": true,
+        "set_loader_uses_opt_dataset": false
+      },
+      "CMC/main_con.py": {
+        "accepts_USC_HAR": true,
+        "accepts_ours": false,
+        "set_loader_uses_opt_dataset": false
+      },
+      "CMC/main_linear.py": {
+        "accepts_USC_HAR": true,
+        "accepts_ours": false,
+        "set_loader_uses_opt_dataset": false
+      },
+      "supervised-baselines/attnsense_main_ce.py": {
+        "accepts_USC_HAR": true,
+        "accepts_ours": false,
+        "set_loader_uses_opt_dataset": false
+      },
+      "supervised-baselines/deepsense_main_ce.py": {
+        "accepts_USC_HAR": true,
+        "accepts_ours": true,
+        "set_loader_uses_opt_dataset": false
+      },
+      "supervised-baselines/single_main_ce.py": {
+        "accepts_USC_HAR": true,
+        "accepts_ours": true,
+        "set_loader_uses_opt_dataset": false
+      },
+      "dynamic_single_USC_HAR": {
+        "opt_dataset": "USC-HAR",
+        "opt_model_name": "single_USC-HAR_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3",
+        "opt_save_folder": "./save/inertial/USC-HAR_models/single_USC-HAR_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3",
+        "first_3_npload_paths": [
+          "../UTD-data/split-6-2/train/label-27-5-percent/label/inertial/a1_s6_t3_inertial.npy",
+          "../UTD-data/split-6-2/train/label-27-5-percent/label/skeleton/a1_s6_t3_skeleton.npy",
+          "../UTD-data/split-6-2/train/label-27-5-percent/label/inertial/a2_s5_t4_inertial.npy"
+        ],
+        "all_paths_under_UTD_data": true,
+        "total_nploads": 484
+      }
+    },
+    "T12_cmc_method": {
+      "method_lines_in_cmc_main_con": [
+        [
+          68,
+          "# method"
+        ],
+        [
+          69,
+          "parser.add_argument('--method', type=str, default='CMC',"
+        ],
+        [
+          70,
+          "choices=['ConFusion', 'CMC'], help='choose method')"
+        ],
+        [
+          100,
+          "format(opt.method, opt.dataset, opt.model, opt.label_rate, opt.learning_rate,"
+        ]
+      ],
+      "method_ConFusion_model_name": "ConFusion_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300",
+      "method_ConFusion_save_folder": "./save/CMC/UTD-MHAD_models/ConFusion_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300"
+    },
+    "CandidateA_syncBN_no_apex": {
+      "Cosmo/main_con.py": {
+        "ok": false,
+        "exc_type": "NameError",
+        "exc_msg": "name 'apex' is not defined",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 861, in <lambda>\n    cand_a[f\"{pkg}/{fn}\"] = capture_exc(lambda: mod.set_model(opt))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\Cosmo\\main_con.py\", line 154, in set_model\n    model = apex.parallel.convert_syncbn_model(model)\nNameError: name 'apex' is not defined\n"
+      },
+      "CMC/main_con.py": {
+        "ok": false,
+        "exc_type": "NameError",
+        "exc_msg": "name 'apex' is not defined",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 861, in <lambda>\n    cand_a[f\"{pkg}/{fn}\"] = capture_exc(lambda: mod.set_model(opt))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\CMC\\main_con.py\", line 156, in set_model\n    model = apex.parallel.convert_syncbn_model(model)\nNameError: name 'apex' is not defined\n"
+      },
+      "supervised-baselines/attnsense_main_ce.py": {
+        "ok": false,
+        "exc_type": "NameError",
+        "exc_msg": "name 'apex' is not defined",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 861, in <lambda>\n    cand_a[f\"{pkg}/{fn}\"] = capture_exc(lambda: mod.set_model(opt))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\attnsense_main_ce.py\", line 155, in set_model\n    model = apex.parallel.convert_syncbn_model(model)\nNameError: name 'apex' is not defined\n"
+      },
+      "supervised-baselines/deepsense_main_ce.py": {
+        "ok": false,
+        "exc_type": "NameError",
+        "exc_msg": "name 'apex' is not defined",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 861, in <lambda>\n    cand_a[f\"{pkg}/{fn}\"] = capture_exc(lambda: mod.set_model(opt))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\deepsense_main_ce.py\", line 154, in set_model\n    model = apex.parallel.convert_syncbn_model(model)\nNameError: name 'apex' is not defined\n"
+      },
+      "supervised-baselines/single_main_ce.py": {
+        "ok": false,
+        "exc_type": "NameError",
+        "exc_msg": "name 'apex' is not defined",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 174, in capture_exc\n    val = fn()\n  File \"D:\\Desktop\\Cosmo修复\\workspace\\audit\\reviews\\zhy_evidence\\probe_pkg3.py\", line 861, in <lambda>\n    cand_a[f\"{pkg}/{fn}\"] = capture_exc(lambda: mod.set_model(opt))\n  File \"D:\\Desktop\\Cosmo修复\\Cosmo\\sample-code-UTD\\supervised-baselines\\single_main_ce.py\", line 165, in set_model\n    model = apex.parallel.convert_syncbn_model(model)\nNameError: name 'apex' is not defined\n"
+      }
+    },
+    "CandidateB_cross_load_ckpt": {
+      "num_state_dict_entries": 74,
+      "exact_same_keys": true,
+      "exact_same_shapes": true,
+      "cosmo_ckpt_opt_meta": {
+        "method": "Cosmo",
+        "label_rate": 15
+      },
+      "cmc_ckpt_opt_meta": {
+        "method": "CMC",
+        "label_rate": 5
+      },
+      "cmc_strict_load_cosmo": {
+        "ok": true,
+        "value": "<All keys matched successfully>"
+      },
+      "cmc_encoder_fwd_after_cosmo_ckpt": {
+        "ok": true,
+        "value": "(torch.Size([2, 16, 118, 4]), torch.Size([2, 16, 24, 7, 1]))"
+      },
+      "cosmo_strict_load_cmc": {
+        "ok": true,
+        "value": "<All keys matched successfully>"
+      },
+      "cosmo_encoder_fwd_after_cmc_ckpt": {
+        "ok": true,
+        "value": "(torch.Size([2, 16, 118, 4]), torch.Size([2, 16, 24, 7, 1]))"
+      }
+    }
+  }
+}
