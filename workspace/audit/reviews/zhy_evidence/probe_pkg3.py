@@ -13,7 +13,8 @@ import os
 import platform
 import subprocess
 import sys
-import tempfile
+import shutil
+from unittest.mock import patch
 import traceback
 import types
 from contextlib import contextmanager
@@ -22,9 +23,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from probe_runtime import start_run
+
 ROOT = Path(__file__).resolve().parents[4]
 SAMPLE_DIR = ROOT / "Cosmo" / "sample-code-UTD"
-OUT_DIR = Path(__file__).resolve().parent
 
 
 def env_info():
@@ -61,23 +63,35 @@ README_COMMANDS = [
 ]
 
 
-def run_readme_commands_raw():
-    """Run all 8 README Quick Start commands literally with -B (no pycache) in real environment."""
+def run_readme_commands_raw(out_dir):
+    """在干净副本内重放；不复制已有检查点、日志或保存目录。"""
+    if importlib.util.find_spec("tensorboard_logger") is not None:
+        raise RuntimeError("已安装日志包，不符合归档首错条件；停止以避免启动默认训练。")
+    sandbox = out_dir / "raw"
+    for subdir in {cmd[1] for cmd in README_COMMANDS}:
+        (sandbox / subdir).mkdir(parents=True)
+        for source in (SAMPLE_DIR / subdir).glob("*.py"):
+            shutil.copyfile(source, sandbox / subdir / source.name)
+    for source in (SAMPLE_DIR / "UTD-data").rglob("*.npy"):
+        target = sandbox / source.relative_to(SAMPLE_DIR)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
     results = {}
     env = os.environ.copy()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
     for name, subdir, script, args in README_COMMANDS:
         cmd = [sys.executable, "-B", script] + args
         proc = subprocess.run(
             cmd,
-            cwd=str(SAMPLE_DIR / subdir),
+            cwd=str(sandbox / subdir),
             capture_output=True,
-            text=True,
+            encoding="utf-8",
             env=env,
             timeout=60,
         )
         results[name] = {
-            "cwd": f"Cosmo/sample-code-UTD/{subdir}",
+            "cwd": f"raw/{subdir}",
             "cmd": " ".join([script] + args),
             "returncode": proc.returncode,
             "stdout": proc.stdout,
@@ -230,7 +244,72 @@ def run_readme_commands_after_tb_isolation():
     return results
 
 
-def run_isolated_probes():
+def _save_request(pre, argv):
+    """调用原main，跳过训练循环，只截取最后一次save_model的路径。"""
+    parse_args = argparse.ArgumentParser.parse_args
+
+    def supply_missing_trial(parser, *args, **kwargs):
+        opt = parse_args(parser, *args, **kwargs)
+        if not hasattr(opt, "trial"):  # 仅隔离Cosmo的R01
+            opt.trial = "0"
+        return opt
+
+    with patch.object(sys, "argv", ["main_con.py", *argv]), \
+            patch.object(argparse.ArgumentParser, "parse_args", supply_missing_trial), \
+            patch.object(pre, "range", return_value=(), create=True), \
+            patch.object(pre, "set_loader"), patch.object(pre, "set_optimizer"), \
+            patch.object(pre, "set_model", return_value=(None, None)), \
+            patch.object(pre, "save_model") as save:
+        pre.main()
+        save.assert_called_once()
+        return Path(save.call_args.args[-1]).as_posix()
+
+
+def _load_request(linear, argv):
+    """隔离R03/R05，在原set_model调用torch.load时停止，不读取检查点。"""
+    class StopAtLoad(Exception):
+        pass
+
+    with patch.object(sys, "argv", [Path(linear.__file__).name, *argv]):
+        opt = linear.parse_option()
+    with patch.object(linear, "guide_flag", getattr(opt, "guide_flag", None), create=True), \
+            patch.object(linear, "LinearClassifierAttn"), patch.object(linear, "MyUTDModelFeature"), \
+            patch.object(torch, "load", side_effect=StopAtLoad) as load:
+        try:
+            linear.set_model(opt)
+        except StopAtLoad:
+            return Path(load.call_args.args[0]).as_posix()
+        raise AssertionError("set_model未调用torch.load")
+
+
+def probe_checkpoint_paths():
+    """R10：两侧都读取实际调用的路径，不在探针中复制命名公式。"""
+    result = {}
+    for pkg, linear_name in (("CMC", "main_linear"), ("Cosmo", "main_linear_iterative")):
+        cases = {}
+        with isolated_import_env(pkg, stub_tb=True, tb_mode="noop", stub_twocrop=(pkg == "CMC"),
+                                 block_makedirs=True):
+            pre = load_module_from_path("main_con", SAMPLE_DIR / pkg / "main_con.py")
+            linear = load_module_from_path(linear_name, SAMPLE_DIR / pkg / (linear_name + ".py"))
+            pre_args, linear_args = [args for _, subdir, _, args in README_COMMANDS if subdir == pkg]
+            for case, first, second in [
+                ("readme_quick_start", pre_args, linear_args),
+                ("script_defaults", [], []),
+                ("avoid_R02_bsz27", ["--batch_size", "27"], linear_args),
+                ("paper_bsz64", ["--batch_size", "64"], linear_args),
+                ("stage1_cosine", ["--cosine"], []),
+                ("stage1_epochs100", ["--epochs", "100"], []),
+                ("custom_full_ckpt_arg", pre_args, ["--ckpt", "./custom/last.pth"]),
+            ]:
+                saved = _save_request(pre, first)
+                loaded = _load_request(linear, second)
+                cases[case] = {"stage1_save": saved, "stage2_load": loaded,
+                               "exact_match": saved == loaded}
+        result[pkg] = cases
+    return result
+
+
+def run_isolated_probes(out_dir):
     out = {}
 
     # ------------------------------------------------------------------
@@ -285,21 +364,17 @@ def run_isolated_probes():
     # ------------------------------------------------------------------
     # R04: ./record directory missing vs present (and check repo Cosmo dir)
     # ------------------------------------------------------------------
-    with tempfile.TemporaryDirectory() as td:
-        old_cwd = os.getcwd()
-        try:
-            os.chdir(td)
-            arr = np.zeros((27, 27))
-            miss = capture_exc(lambda: np.savetxt("./record/confusion_result_labelrate_5_epoch5_0.txt", arr))
-            os.makedirs("./record")
-            present = capture_exc(lambda: np.savetxt("./record/confusion_result_labelrate_5_epoch5_0.txt", arr))
-            out["R04_record_dir"] = {
-                "repo_cosmo_has_record_dir": (SAMPLE_DIR / "Cosmo" / "record").exists(),
-                "without_record_dir": miss,
-                "with_record_dir": present,
-            }
-        finally:
-            os.chdir(old_cwd)
+    record = out_dir / "r04" / "record"
+    record.parent.mkdir()
+    path = record / "confusion_result_labelrate_5_epoch5_0.txt"
+    arr = np.zeros((27, 27))
+    miss = capture_exc(lambda: np.savetxt(path, arr))
+    record.mkdir()
+    out["R04_record_dir"] = {
+        "repo_cosmo_has_record_dir": (SAMPLE_DIR / "Cosmo" / "record").exists(),
+        "without_record_dir": miss,
+        "with_record_dir": capture_exc(lambda: np.savetxt(path, arr)),
+    }
 
     # ------------------------------------------------------------------
     # R05: Cosmo Attn constructor 3-layer failure
@@ -374,74 +449,7 @@ def run_isolated_probes():
     # ------------------------------------------------------------------
     # R10: Comprehensive Stage-1 save path vs Stage-2 load path comparison (Cosmo & CMC)
     # ------------------------------------------------------------------
-    r10 = {"CMC": {}, "Cosmo": {}}
-
-    # CMC path comparison (real parse_option for both main_con [with tb & twocrop isolated] and main_linear)
-    with isolated_import_env("CMC", stub_tb=True, stub_twocrop=True, block_makedirs=True):
-        old_argv = sys.argv[:]
-        try:
-            cmc_con = load_module_from_path("main_con", SAMPLE_DIR / "CMC" / "main_con.py")
-            cmc_lin = load_module_from_path("main_linear", SAMPLE_DIR / "CMC" / "main_linear.py")
-
-            def cmc_stage1_path(argv):
-                sys.argv = ["main_con.py"] + argv
-                o = cmc_con.parse_option()
-                return os.path.join(o.save_folder, "last.pth").replace("\\", "/")
-
-            def cmc_stage2_path(argv):
-                sys.argv = ["main_linear.py"] + argv
-                o = cmc_lin.parse_option()
-                return (o.ckpt + str(o.label_rate) + "_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth").replace("\\", "/")
-
-            for case, s1_args, s2_args in [
-                ("readme_quick_start", ["--batch_size", "32", "--label_rate", "5", "--learning_rate", "0.01"], ["--batch_size", "16", "--label_rate", "5", "--learning_rate", "0.001"]),
-                ("script_defaults", [], []),
-                ("paper_bsz64", ["--batch_size", "64", "--label_rate", "5", "--learning_rate", "0.01"], ["--batch_size", "16", "--label_rate", "5"]),
-                ("stage1_cosine", ["--batch_size", "27", "--cosine"], []),
-                ("stage1_epochs100", ["--batch_size", "27", "--epochs", "100"], []),
-                ("custom_full_ckpt_arg", ["--batch_size", "32"], ["--ckpt", "./custom/last.pth"]),
-            ]:
-                p1 = cmc_stage1_path(s1_args)
-                p2 = cmc_stage2_path(s2_args)
-                r10["CMC"][case] = {"stage1_save": p1, "stage2_load": p2, "exact_match": p1 == p2}
-        finally:
-            sys.argv = old_argv
-
-    # Cosmo path comparison (formula from main_con.py:89,97-99 assuming R01 fixed with trial='0', vs real main_linear_iterative.py:79,146)
-    with isolated_import_env("Cosmo", block_makedirs=True):
-        old_argv = sys.argv[:]
-        try:
-            cosmo_lin = load_module_from_path("main_linear_iterative", SAMPLE_DIR / "Cosmo" / "main_linear_iterative.py")
-
-            def cosmo_stage1_formula(bsz=32, lr=0.01, decay=0.9, label_rate=5, temp=0.07, trial=0, epochs=300, cosine=False, warm=False):
-                name = "Cosmo_UTD-MHAD_MyUTDmodel_label_{}_lr_{}_decay_{}_bsz_{}_temp_{}_trial_{}_epoch_{}".format(
-                    label_rate, lr, decay, bsz, temp, trial, epochs
-                )
-                if cosine:
-                    name += "_cosine"
-                if bsz > 256 or warm:
-                    name += "_warm"
-                return f"./save/Cosmo/UTD-MHAD_models/{name}/last.pth"
-
-            def cosmo_stage2_path(argv):
-                sys.argv = ["main_linear_iterative.py"] + argv
-                o = cosmo_lin.parse_option()
-                return (o.ckpt + str(o.label_rate) + "_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth").replace("\\", "/")
-
-            for case, s1_kw, s2_args in [
-                ("readme_quick_start_assuming_trial0", dict(bsz=32, lr=0.01, label_rate=5), ["--batch_size", "16", "--label_rate", "5", "--learning_rate", "0.001", "--guide_flag", "1", "--method", "iterative"]),
-                ("avoid_R02_bsz27", dict(bsz=27, lr=0.01, label_rate=5), ["--batch_size", "16", "--label_rate", "5"]),
-                ("paper_bsz64", dict(bsz=64, lr=0.01, label_rate=5), ["--batch_size", "16", "--label_rate", "5"]),
-                ("stage1_cosine", dict(bsz=32, cosine=True), []),
-                ("stage1_epochs100", dict(bsz=32, epochs=100), []),
-                ("custom_full_ckpt_arg", dict(bsz=32), ["--ckpt", "./custom/last.pth"]),
-            ]:
-                p1 = cosmo_stage1_formula(**s1_kw)
-                p2 = cosmo_stage2_path(s2_args)
-                r10["Cosmo"][case] = {"stage1_save_if_trial0": p1, "stage2_load": p2, "exact_match": p1 == p2}
-        finally:
-            sys.argv = old_argv
-    out["R10_ckpt_paths"] = r10
+    out["R10_ckpt_paths"] = probe_checkpoint_paths()
 
     # ------------------------------------------------------------------
     # R02: Comprehensive BatchNorm1d bsz=1 tail-batch check across ALL models & label rates
@@ -586,11 +594,11 @@ def run_isolated_probes():
         buf2.seek(0)
         load_sd_only = capture_exc(lambda: sorted(torch.load(buf2, map_location="cpu").keys()))
 
-        out["C01_torch_load_py397_pt181"] = {
+        out["C01_torch_load"] = {
             "torch_version": torch.__version__,
             "torch_load_sig": str(inspect.signature(torch.load)),
             "save_model_full_with_Namespace": load_full,
-            "weights_only_kwarg_in_pt181": load_weights_only_kwarg,
+            "weights_only_kwarg": load_weights_only_kwarg,
             "state_dict_only": load_sd_only,
         }
 
@@ -862,8 +870,11 @@ def run_isolated_probes():
     out["CandidateA_syncBN_no_apex"] = cand_a
 
     # ------------------------------------------------------------------
-    # Candidate B: Full save_model -> torch.load -> strict cross-load Cosmo <-> CMC + forward pass
+    # Candidate B: UTD only; in-memory cross-load and encoder forward, not the stage-2 entry point.
     # ------------------------------------------------------------------
+    if not load_full["ok"]:
+        out["CandidateB_cross_load_ckpt"] = {"skipped": "C01: default full checkpoint load failed"}
+        return out
     with isolated_import_env("Cosmo"):
         import cosmo_model_guide as cmg
         import util as cosmo_util
@@ -906,8 +917,8 @@ def run_isolated_probes():
         "num_state_dict_entries": len(cosmo_sd),
         "exact_same_keys": same_keys,
         "exact_same_shapes": same_shapes,
-        "cosmo_ckpt_opt_meta": {"method": loaded_cosmo["opt"].method, "label_rate": loaded_cosmo["opt"].label_rate},
-        "cmc_ckpt_opt_meta": {"method": loaded_cmc["opt"].method, "label_rate": loaded_cmc["opt"].label_rate},
+        "cosmo_ckpt_opt_meta": {k: getattr(loaded_cosmo["opt"], k) for k in ("method", "dataset", "label_rate")},
+        "cmc_ckpt_opt_meta": {k: getattr(loaded_cmc["opt"], k) for k in ("method", "dataset", "label_rate")},
         "cmc_strict_load_cosmo": cmc_load_cosmo,
         "cmc_encoder_fwd_after_cosmo_ckpt": cmc_fwd_after_cosmo,
         "cosmo_strict_load_cmc": cosmo_load_cmc,
@@ -918,13 +929,14 @@ def run_isolated_probes():
 
 
 def main():
+    out_dir = start_run(__file__)
     report = {
         "env": env_info(),
-        "readme_raw_commands": run_readme_commands_raw(),
+        "readme_raw_commands": run_readme_commands_raw(out_dir),
         "readme_after_tb_isolation": run_readme_commands_after_tb_isolation(),
-        "isolated_probes": run_isolated_probes(),
+        "isolated_probes": run_isolated_probes(out_dir),
     }
-    out_file = OUT_DIR / "pkg3_results_py397_pt181.json"
+    out_file = out_dir / "pkg3_results.json"
     out_file.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {out_file}")
     print("ENV:", report["env"]["python_short"], "torch", report["env"]["torch"], "np", report["env"]["numpy"], "sklearn", report["env"]["sklearn"], "cv2", report["env"]["opencv"])
@@ -939,7 +951,7 @@ def main():
         else:
             print(f"  ISO {k}: {v.get('exc_type')}: {v.get('exc_msg')}")
     print("--- KEY CHECKS ---")
-    print("C01:", json.dumps(report["isolated_probes"]["C01_torch_load_py397_pt181"], ensure_ascii=False))
+    print("C01:", json.dumps(report["isolated_probes"]["C01_torch_load"], ensure_ascii=False))
     print("R10 CMC:", json.dumps(report["isolated_probes"]["R10_ckpt_paths"]["CMC"], ensure_ascii=False))
     print("R10 Cosmo:", json.dumps(report["isolated_probes"]["R10_ckpt_paths"]["Cosmo"], ensure_ascii=False))
     print("R02 S2 ep4/ep5:", report["isolated_probes"]["R02_batchnorm1d_tail1"]["cosmo_s2_ep4_model_train_clf_eval_bsz1"]["ok"], report["isolated_probes"]["R02_batchnorm1d_tail1"]["cosmo_s2_ep5_model_eval_clf_train_bsz1"]["exc_msg"])

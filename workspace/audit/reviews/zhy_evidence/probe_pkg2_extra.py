@@ -28,11 +28,12 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from probe_runtime import start_run
+
 ROOT = Path(__file__).resolve().parents[4]
 SAMPLE_DIR = ROOT / "Cosmo" / "sample-code-UTD"
 UTD_DIR = SAMPLE_DIR / "UTD-data" / "split-6-2"
 ZIP_PATH = ROOT / "Cosmo" / "UTD-data.zip"
-OUT_DIR = Path(__file__).resolve().parent
 
 
 @contextmanager
@@ -876,6 +877,7 @@ def run_controlled_eval_and_persistence(all_trials):
 
 
 def main():
+    out_dir = start_run(__file__)
     all_trials, file_meta = index_disk_trials()
     integrity_l05 = check_data_pre_integrity_and_l05(all_trials)
     t06_ext = check_t06_extended(all_trials)
@@ -889,7 +891,7 @@ def main():
         "p02_exact_rational": p02_exact,
         "runtime_eval_persistence": runtime_eval,
     }
-    out_file = OUT_DIR / "pkg2_extra_py397_pt181.json"
+    out_file = out_dir / "pkg2_extra.json"
     out_file.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {out_file}")
     print("Shapes:", file_meta["shapes"])

@@ -18,13 +18,14 @@ import numpy as np
 import torch
 from sklearn.metrics import f1_score
 
+from probe_runtime import start_run
+
 ROOT = Path(__file__).resolve().parents[4]
 SAMPLE_DIR = ROOT / "Cosmo" / "sample-code-UTD"
 UTD_DIR = SAMPLE_DIR / "UTD-data" / "split-6-2"
 ZIP_PATH = ROOT / "Cosmo" / "UTD-data.zip"
 README_PATH = Path(__file__).resolve().parent / "upstream_README_7f6d849.md"
 LICENSE_PATH = ROOT / "Cosmo" / "LICENSE"
-OUT_DIR = Path(__file__).resolve().parent
 
 
 @contextmanager
@@ -67,6 +68,7 @@ def parse_defaults_from_ast(path):
 
 
 def main():
+    out_dir = start_run(__file__)
     out = {}
 
     # D07: Defaults across all 7 scripts vs README vs paper §5.3.3
@@ -215,7 +217,7 @@ def main():
             "only_first_k_classes": all(tid.startswith(("a1_", "a2_", "a3_")) for tid in loaded_ids),
         }
 
-    out_file = OUT_DIR / "pkg4_results_py397_pt181.json"
+    out_file = out_dir / "pkg4_results.json"
     out_file.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {out_file}")
     print("D07 steps:", out["D07_step_budget_5pct_27samples"])

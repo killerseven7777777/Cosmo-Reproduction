@@ -1,5 +1,7 @@
 # 分包 3 独立复核报告：入口与兼容（R01–R10、C01–C06、T10–T12、L01 及候选甲/乙）
 
+> 组内校订：原报告及生成归档证据的脚本见提交`2df7001`。本版校正证据边界，未改动复核者的逐项判定和建议。详见[复核校订记录](复核校订记录.md)。
+
 ## 1. 复核元数据与只读自检声明
 
 | 字段 | 内容 |
@@ -11,7 +13,7 @@
 | 基准提交与分支 | `main@8337e40`（当前工作分支：`review/zhy`；上游锁定 README 快照：`7f6d849`） |
 | 精确复核环境 | Conda 环境 `D:\Anaconda\envs\cosmo_py397`（精确匹配上游 README 声明）：Python `3.9.7`（MSC v.1916 64 bit）、PyTorch `1.8.1+cpu`、torchvision `0.9.1+cpu`、scikit-learn `0.24.2`、opencv-python `4.5.5`、numpy `1.20.3`；操作系统 `Windows-10-10.0.26300-SP0`；`torch.cuda.is_available() == False`；未安装 `tensorboard_logger` 与 `apex` |
 | 复核方法 | 全程直接通读 `Cosmo/sample-code-UTD/` 下全部 20 个 `.py` 源码及 `workspace/audit/reviews/zhy_evidence/upstream_README_7f6d849.md`，独立编写并运行只读探针 `workspace/audit/reviews/zhy_evidence/probe_pkg3.py` 产出 `workspace/audit/reviews/zhy_evidence/pkg3_results_py397_pt181.json`，先独立给出全部 22 项判定，最后逐条比对 `workspace/audit/六轮证据矩阵.csv`（未抄写 `workspace/audit/运行阻断与兼容性.md` 等前人报告） |
-| 只读自检声明 | 所有 Python 调用均附加 `-B` 与 `PYTHONDONTWRITEBYTECODE=1`，动态探针均以内存拦截替代 `os.makedirs`、`torch.save`、`np.savetxt` 等写盘操作；严禁修改 `workspace/audit/reviews/` 之外的任何文件。核验完成后执行 `git status --short Cosmo` 输出为空，确认 `Cosmo/`、`data/`、`paper/` 及原有审计台账/矩阵均零修改、零残留 `__pycache__` |
+| 只读边界 | 原提交的8条原始命令直接在作者样例目录运行，均在实际保存前报错；`-B`仅禁止字节码写入。后续局部探针按项拦截写入。校订版改用独立副本重放原始命令，原始JSON不变。 |
 
 ### 本机未覆盖的设备、版本与数据边界（单列）
 
@@ -43,7 +45,7 @@
 
 > **原样实测小结**：在严格按上游 README Requirements 搭建的精确环境中，8 条 Quick Start 命令 **0/8 可启动**：6 条（涉及 5 个脚本）在顶层导入即因未声明的 `tensorboard_logger`（`L01`）失败，1 条因 `guide_flag` 未定义（`R03`）失败，1 条因缺一阶段检查点（且硬拼 `bsz_27` 与 README 第 75 行 `--batch_size 32` 冲突）失败。
 
-### 2.2 仅隔离日志依赖（内存占位 `tensorboard_logger` + 拦截 `os.makedirs`）后的下一处停止点汇总表
+### 2.2 隔离日志及目录创建（内存占位 `tensorboard_logger` + 拦截 `os.makedirs`）后的下一处停止点汇总表
 
 证据来源：`workspace/audit/reviews/zhy_evidence/pkg3_results_py397_pt181.json` → `readme_after_tb_isolation`。
 
@@ -58,7 +60,7 @@
 | 7 | `cmd7_single_imu` | 内存 stub `tensorboard_logger`（`StopAtLogger`）+ 拦截 `os.makedirs` | `2` | 顺利通过 `parse_option`、`set_loader`、`set_model`、`set_optimizer`，安全抵达 `single_main_ce.py:311` `tb_logger.Logger(logdir=./save/inertial/UTD-MHAD_tensorboard\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3)` | **无前置阻断**；进一步以 `noop` stub + `--num_workers 0 --epochs 1 --trial 1` 并内存拦截 `torch.save`/`np.savetxt` 实测，**完整跑通 1 轮真实训练与验证**（`ok=True`，记录 7 条 tb 日志，模拟落盘 `last.pth` 与 `single_result_inertial_labelrate_5_0.txt`） |
 | 8 | `cmd8_single_skel` | 内存 stub `tensorboard_logger`（`StopAtLogger`）+ 拦截 `os.makedirs` | `2` | 顺利通过前置初始化，安全抵达 `single_main_ce.py:311` `tb_logger.Logger(logdir=./save/skeleton/UTD-MHAD_tensorboard\single_UTD-MHAD_MyUTDmodel_lr_0.001_decay_0.0001_bsz_16_trial_3)` | **无前置阻断**；进一步以 `noop` stub + `--num_workers 0 --epochs 1 --trial 1` 实测，**完整跑通 1 轮真实训练与验证**（`ok=True`，记录 7 条 tb 日志，模拟落盘 `last.pth` 与 `single_result_skeleton_labelrate_5_0.txt`） |
 
-> **关键新发现**：全仓 7 个入口脚本中，**仅 `supervised-baselines/single_main_ce.py`（`inertial` 与 `skeleton` 两条命令）在补齐/隔离 `tensorboard_logger` 后即可直接完成 5% 默认任务的完整训练-验证循环**；其余 6 个入口脚本均存在独立于 `L01` 之外的代码级运行阻断或衔接断链。
+> **证据边界**：两条单模态命令在第一轮隔离中只抵达日志构造处。另行将`num_workers`从16改为0、`epochs`从300改为1、`trial`从3改为1，并拦截日志、建目录和保存操作后，各完成1轮训练与验证。未验证默认全程、真实文件持久化及后续重复。
 
 ---
 
@@ -254,22 +256,22 @@
   - `Cosmo/sample-code-UTD/Cosmo/main_con.py:36,89,97-99,122,251`（默认 `batch_size=32`）
   - `Cosmo/sample-code-UTD/Cosmo/main_linear_iterative.py:76,146-147`（`ckpt_path = opt.ckpt + str(opt.label_rate) + '_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth'`）
   - 对照 `upstream_README_7f6d849.md:69-70,75-76`
-- **是否隔离及隔离内容**：① 原样运行 README 第 76 行 `CMC/main_linear.py` **无隔离**，保留缺产物首错；② 路径比对中对 `CMC/main_con.py` 内存占位 `tensorboard_logger` 与 `TwoCropTransform` 并拦截 `os.makedirs`；对 `Cosmo/main_con.py` 因 `R01` 缺 `opt.trial`，按 L97–99 源码模板假设 `trial=0` 与 `Cosmo/main_linear_iterative.py` 实测 `parse_option()` 比对。
+- **是否隔离及隔离内容**：归档中，CMC命令第76行的缺产物首错来自原入口；路径表中CMC保存目录来自隔离后的解析器，Cosmo保存目录按源码假设`trial=0`推导。两个加载路径均用解析参数和复写的后缀推导。校订版已另行截取原`save_model`与`torch.load`的调用参数，见[校订记录](复核校订记录.md)，不将新检查算作旧环境实测。
 - **实际观察或反例**：
   1. 原样执行 README 第 76 行 `CMC/main_linear.py` 在 L143 报 `FileNotFoundError`，目标路径固定含 `bsz_27`。
-  2. 两阶段路径全场景实测比对如下：
+  2. 归档路径对照如下（含推导，不代表已经完成两阶段读写）：
 
-| 框架 | 场景 | 一阶段实际写入路径 | 二阶段实际读取路径 | 是否匹配 |
+| 框架 | 场景 | 一阶段预计保存路径或自定义输入 | 二阶段预计请求路径 | 是否匹配 |
 |---|---|---|---|---|
 | **CMC** | README 快速上手（`bsz=32`） | `.../CMC_..._label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth` | `.../CMC_..._label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth` | **不匹配** |
 | **CMC** | 两脚本纯默认参数（`bsz=27`） | `..._bsz_27_..._epoch_300/last.pth` | `..._bsz_27_..._epoch_300/last.pth` | 匹配 |
 | **CMC** | 论文批大小（`bsz=64`） | `..._bsz_64_..._epoch_300/last.pth` | `..._bsz_27_..._epoch_300/last.pth` | **不匹配** |
 | **CMC** | 一阶段加 `--cosine` / `--epochs 100` | `..._epoch_300_cosine/last.pth` 或 `..._epoch_100/last.pth` | `..._epoch_300/last.pth` | **不匹配** |
-| **CMC** | 二阶段传 `--ckpt ./custom/last.pth` | `./custom/last.pth` | `./custom/last.pth5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth` | **不匹配（路径破坏）** |
+| **CMC** | 二阶段传 `--ckpt ./custom/last.pth` | 输入`./custom/last.pth` | `./custom/last.pth5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth` | **不匹配（路径破坏）** |
 | **Cosmo** | README 快速上手（假设 `R01` 补 `trial=0`） | `..._bsz_32_..._epoch_300/last.pth` | `..._bsz_32_..._epoch_300/last.pth` | 字符串匹配（但 `bsz=32` 撞 `R02`） |
 | **Cosmo** | 为避 `R02` 改 `bsz=27` 或论文 `bsz=64` | `..._bsz_27_...` / `..._bsz_64_...` | `..._bsz_32_...` | **不匹配** |
 | **Cosmo** | 一阶段加 `--cosine` / `--epochs 100` | `..._bsz_32_..._epoch_300_cosine/last.pth` / `..._bsz_32_..._epoch_100/last.pth` | `..._bsz_32_..._epoch_300/last.pth` | **不匹配** |
-| **Cosmo** | 二阶段传 `--ckpt ./custom/last.pth` | `./custom/last.pth` | `./custom/last.pth5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth` | **不匹配（路径破坏）** |
+| **Cosmo** | 二阶段传 `--ckpt ./custom/last.pth` | 输入`./custom/last.pth` | `./custom/last.pth5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth` | **不匹配（路径破坏）** |
 
 - **独立判定**：`确认`
 - **证据路径**：`workspace/audit/reviews/zhy_evidence/probe_pkg3.py`；`workspace/audit/reviews/zhy_evidence/pkg3_results_py397_pt181.json`（`readme_raw_commands.cmd4_cmc_lin`、`isolated_probes.R10_ckpt_paths`）
@@ -484,7 +486,7 @@
 - **原始位置**：
   - 文档清单：`workspace/audit/reviews/zhy_evidence/upstream_README_7f6d849.md:4-11`（仅列 6 个包，未含 `tensorboard_logger`）；命令见 `L69,75,82-85`
   - 强导入与无条件调用：`Cosmo/main_con.py:10,228,241-242`、`CMC/main_con.py:10,230,243-244`、`supervised-baselines/attnsense_main_ce.py:9,302,319-327`、`deepsense_main_ce.py:9,303,321-329`、`single_main_ce.py:9,311,327-335`
-- **是否隔离及隔离内容**：原样入口实测**无任何隔离**（见第 2.1 节全部 8 条命令）；另在 2.2 节进行仅隔离 `tensorboard_logger` 的下一层推进实测。
+- **是否隔离及隔离内容**：原样入口实测**无任何隔离**（见第 2.1 节全部 8 条命令）；另在 2.2 节进行占位日志包并拦截建目录的下一层实测。
 - **实际观察或反例**：
   1. 在精确按 README 搭建的 `cosmo_py397` 环境中，8 条 Quick Start 命令有 **6 条（5 个脚本）** 在进程启动的顶层 `import tensorboard_logger as tb_logger` 即刻报错退出：`ModuleNotFoundError: No module named 'tensorboard_logger'`。
   2. 严谨边界声明：此实测证明“按 README Requirements 无法满足代码实际硬依赖”，但**不能也不应据此断言作者当年运行机器上未安装该包**。
@@ -534,10 +536,10 @@
   1. 两套模型的 `state_dict` 均精确包含 **74 项**，键名列表完全一致（`exact_same_keys == True`），全部 74 个张量形状完全一致（`exact_same_shapes == True`）。
   2. 将 `method='Cosmo', label_rate=15` 的完整检查点交叉加载进 CMC 模型：`cmc_m.load_state_dict(loaded_cosmo["model"], strict=True)` 返回 `<All keys matched successfully>`，随后 `cmc_m.encoder(b2_x1, b2_x2)` 正常输出 `(torch.Size([2, 16, 118, 4]), torch.Size([2, 16, 24, 7, 1]))`，**全程零报错、零警告**。
   3. 反向将 `method='CMC', label_rate=5` 的完整检查点加载进 Cosmo 模型：同样 `<All keys matched successfully>` 且编码器前向正常输出完全相同形状，零报错、零警告。
-  4. 严谨边界声明：此反例仅证明“程序对跨方法、跨标注率、跨数据集的错配检查点无任何身份校验”，**不构成作者历史上发生过误载的证据**。
-- **独立判定**：`限定成立`（默认目录 `./save/Cosmo/` 与 `./save/CMC/` 在路径层存在隔离；但一旦手工指定 `--ckpt`、复制重命名文件，或在修复 `R10` 允许传入任意 `.pth` 路径后，跨方法或跨 `label_rate` 误载将被静默接受）
+  4. 两个检查点均为UTD-MHAD上的随机初始化状态，方法与标注率是人工设置的元数据。实测只覆盖同一数据集下的内存交叉加载和编码器前向。原加载源码未核对`opt.dataset`是静态观察；未实测跨数据集加载、完整第二阶段入口或历史误载。
+- **独立判定**：`限定成立`（默认目录 `./save/Cosmo/` 与 `./save/CMC/` 在路径层存在隔离；但一旦手工指定 `--ckpt`、复制重命名文件，或在修复 `R10` 允许传入任意 `.pth` 路径后，形状及键名兼容时存在跨方法或跨标注率误载的风险）
 - **证据路径**：`workspace/audit/reviews/zhy_evidence/probe_pkg3.py`；`workspace/audit/reviews/zhy_evidence/pkg3_results_py397_pt181.json`（`isolated_probes.CandidateB_cross_load_ckpt`）
-- **与现有结论的分歧**：与交接文档第 4 节观察一致（未入 `六轮证据矩阵.csv` 60 条）；补做了端到端 `save_model → torch.load → load_state_dict(strict=True) → encoder forward` 双向实测，证实即便 `ckpt['opt']` 已明确记录不同 `method` 与 `label_rate` 仍完全静默通过。
+- **与现有结论的分歧**：与交接文档第 4 节观察一致（未入 `六轮证据矩阵.csv` 60 条）；补做了内存中的 `save_model → torch.load → load_state_dict(strict=True) → encoder forward` 双向实测，证实即便 `ckpt['opt']` 已明确记录不同 `method` 与 `label_rate` 仍完全静默通过。
 - **建议处理与是否增号**：**建议增号（例如编为 `C08`，归入 `运行修复` / 复现工程防错项，并与 `R10` 联动验收）**。理由：① 一旦阶段 1 修复 `R10` 使 `--ckpt` 接受任意完整 `.pth` 文件路径，手工传错 Cosmo/CMC 或传错 5%/15% 检查点的风险将立刻显性化；② 该问题有独立可测负例（加载错配 `method`/`dataset`/`label_rate` 检查点须被拒绝），仅修好 `R10` 的路径拼接无法自动防范；③ 只需校验 `ckpt['opt']`（修复 `C01` 后为纯字典）中的 `method`、`dataset`、`label_rate` 即可低成本闭环。
 
 ---
@@ -567,7 +569,7 @@
 | 类别 | 条数 | 涉及编号 | 核心内容 |
 |---|---:|---|---|
 | **判定级别分歧** | `2` | `R10`, `C05` | 矩阵判为 `限定成立`，我方独立判为 `确认`（建议处理均为 `运行修复`）：① `R10` 下 CMC 官方 README 两阶段必断链，且 Cosmo/CMC 的 `--ckpt` 路径拼接契约在任意自定义完整路径下必然损坏；② `C05` 下 `num_positive` 在 `CMC/cmc_design.py:FeatureConstructor` 函数体内零次被读取、所有取值逐比特等同于硬编码 2 视图，合理性只影响修复方式而非“参数无效”的真伪。 |
-| **判定一致，但含重大原环境新证据** | `2` | `C01`, `L01` | ① **`C01`（关键新证）**：在作者声明环境 PyTorch `1.8.1+cpu` 中实测原 `torch.load(ckpt_path, map_location='cpu')` **可正常加载含 `argparse.Namespace` 的完整 `save_model` 包**，彻底证实不可将 PyTorch 2.10 的 `weights_only=True` 报错回推 1.8.1；并新发现 PyTorch 1.8.1 传 `weights_only=False` 会反报 `TypeError`，约束后续修复必须改存 `vars(opt)` 字典而非裸加 `weights_only=False`。<br>② **`L01`（原环境全量重放）**：首次在精确 README 环境（3.9.7 + 1.8.1）重放全部 8 条官方命令首错与隔离 `tensorboard_logger` 后下一停止点，并实测证实仅 `single_main_ce.py`（`inertial`/`skeleton`）隔离日志后即可跑通完整真实训练-验证循环。 |
+| **判定一致，但含重大原环境新证据** | `2` | `C01`, `L01` | ① **`C01`（关键新证）**：在作者声明环境 PyTorch `1.8.1+cpu` 中实测原 `torch.load(ckpt_path, map_location='cpu')` **可正常加载含 `argparse.Namespace` 的完整 `save_model` 包**，彻底证实不可将 PyTorch 2.10 的 `weights_only=True` 报错回推 1.8.1；并新发现 PyTorch 1.8.1 传 `weights_only=False` 会反报 `TypeError`，约束后续修复必须改存 `vars(opt)` 字典而非裸加 `weights_only=False`。<br>② **`L01`（原环境全量重放）**：首次在精确 README 环境（3.9.7 + 1.8.1）重放全部 8 条官方命令首错与隔离 `tensorboard_logger` 后下一停止点，并实测证实仅 `single_main_ce.py`（`inertial`/`skeleton`）在日志和写盘隔离、调整参数后各完成1轮训练及验证，未测默认全程。 |
 | **判定一致，且补充关键边界/反例** | `5` | `R01`, `R02`, `C04`, `C06`, `T10` | `R01` 补 `--trial 0` 报 `unrecognized arguments`；`R02` 补真实 `DataLoader(bsz=32)` 批大小序列、Cosmo 真实分类器第 4/5 轮分界与 4 个监督基线 `bsz=1` 全崩；`C04` 补 `k=0/2/5/10` 完整谱系；`C06` 补 `flag=3` 同样 `UnboundLocalError` 而 `flag=2` 忽略 `label_rate`；`T10` 补 `lr=0.1` 逐轮曲线对比。 |
 | **完全一致（无分歧）** | `11` | `R03, R04, R05, R06, R07, R08, R09, C02, C03, T11, T12` | 判定、建议处理、源码定位及边界均完全吻合；其中 `C02` 同样单列“本机无 GPU、多卡分支为 CPU 模拟”的未验边界。 |
 | **未编号候选增号建议** | `2` | `候选甲`, `候选乙` | 均建议组内表决正式增号（如 `C07`、`C08`）并列入 `运行修复`：`候选甲` 有独立 CLI 开关与不同缺失依赖（`apex`），`候选乙` 在修复 `R10` 开放自定义 `--ckpt` 后构成直接的跨方法/跨标注率静默误载风险。 |

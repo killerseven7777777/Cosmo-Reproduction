@@ -20,11 +20,12 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import f1_score
 
+from probe_runtime import start_run
+
 ROOT = Path(__file__).resolve().parents[4]
 SAMPLE_DIR = ROOT / "Cosmo" / "sample-code-UTD"
 UTD_DIR = SAMPLE_DIR / "UTD-data" / "split-6-2"
 ZIP_PATH = ROOT / "Cosmo" / "UTD-data.zip"
-OUT_DIR = Path(__file__).resolve().parent
 
 
 @contextmanager
@@ -496,6 +497,7 @@ def audit_p02_table2_arithmetic():
 
 
 def main():
+    out_dir = start_run(__file__)
     all_trials, p03_t06 = audit_p03_and_t06()
     sampling = audit_sampling_t09_x01_x02_l04_l05_p04(all_trials)
     eval_pers = audit_eval_and_persistence()
@@ -506,7 +508,7 @@ def main():
         "eval_persistence": eval_pers,
         "p02": p02,
     }
-    out_file = OUT_DIR / "pkg2_results_py397_pt181.json"
+    out_file = out_dir / "pkg2_results.json"
     out_file.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {out_file}")
     print("P03:", p03_t06["P03"]["total_pairs"], "missing:", p03_t06["P03"]["missing_from_864"])

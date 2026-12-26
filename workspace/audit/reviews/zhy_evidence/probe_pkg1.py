@@ -19,11 +19,12 @@ import cv2
 import numpy as np
 import torch
 
+from probe_runtime import start_run
+
 ROOT = Path(__file__).resolve().parents[4]
 SAMPLE_DIR = ROOT / "Cosmo" / "sample-code-UTD"
 PAPER_DIR = ROOT / "paper"
 AUDIT_DIR = ROOT / "workspace" / "audit"
-OUT_DIR = Path(__file__).resolve().parent
 
 
 @contextmanager
@@ -424,7 +425,7 @@ def group_weighted_centers(rows, profile):
     return centers
 
 
-def measure_fig15_and_fig16():
+def measure_fig15_and_fig16(out_dir):
     """Independent pixel calibration of Fig15.png and Fig16.png, plus annotated verification image."""
     img15 = cv2.imdecode(np.fromfile(str(PAPER_DIR / "original" / "Fig15.png"), dtype=np.uint8), cv2.IMREAD_COLOR)
     img16 = cv2.imdecode(np.fromfile(str(PAPER_DIR / "original" / "Fig16.png"), dtype=np.uint8), cv2.IMREAD_COLOR)
@@ -534,7 +535,7 @@ def measure_fig15_and_fig16():
         })
 
     # Save annotated Fig15 verification image
-    overlay_path = OUT_DIR / "fig15_calibration_overlay.png"
+    overlay_path = out_dir / "fig15_calibration_overlay.png"
     ok, buf = cv2.imencode(".png", vis15)
     assert ok
     buf.tofile(str(overlay_path))
@@ -606,7 +607,7 @@ def measure_fig15_and_fig16():
     }
 
 
-def run_c3_and_encoder_probes():
+def run_c3_and_encoder_probes(out_dir):
     """D01, D03, D04, D05, P01, P05, Q02, Q03."""
     out = {}
 
@@ -812,7 +813,7 @@ def run_c3_and_encoder_probes():
     }
 
     # P01 & P05: Fig15 & Fig16 pixel calibration
-    out["P01_P05_fig15_fig16"] = measure_fig15_and_fig16()
+    out["P01_P05_fig15_fig16"] = measure_fig15_and_fig16(out_dir)
 
     # Q03: Verify source_manifest.csv hashes against LF-normalized working copy and git 8337e40 tree
     manifest_rows = list(csv.DictReader((AUDIT_DIR / "source_manifest.csv").open(encoding="utf-8")))
@@ -869,6 +870,7 @@ def run_c3_and_encoder_probes():
 
 
 def main():
+    out_dir = start_run(__file__)
     env_info = {
         "python": sys.version.split()[0],
         "torch": torch.__version__,
@@ -886,9 +888,9 @@ def main():
         "env": env_info,
         "c2": run_c2_probes(),
         "c1": run_c1_probes(),
-        "c3_and_encoder": run_c3_and_encoder_probes(),
+        "c3_and_encoder": run_c3_and_encoder_probes(out_dir),
     }
-    out_file = OUT_DIR / "pkg1_results_py397_pt181.json"
+    out_file = out_dir / "pkg1_results.json"
     out_file.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {out_file}")
     t01_main = report["c2"]["T01"]["main_order_after_adjust_lr"]

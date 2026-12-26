@@ -1,5 +1,7 @@
 # 阶段 0.5 第二人独立复核报告｜分包 4：配置与材料（8 条）
 
+> 组内校订：原报告及生成归档证据的脚本见提交`2df7001`。本版校正证据边界，未改动复核者的逐项判定和建议。详见[复核校订记录](复核校订记录.md)。
+
 > **复核范围**：`D07, L02, L03, L06, L07, L08, L09, L10`（共 8 条，对应 [六轮审计汇总与复核交接](../六轮审计汇总与复核交接.md) 第 5 节“配置与材料”分包）。
 > **独立性声明**：本报告先直接核对 `Cosmo/sample-code-UTD/` 全部 7 个入口脚本与 `data_pre.py`/`util.py`/模型文件、锁定上游 README（blob `3dfc4e6d2121589f13dcb1541544197f54507377`）、`Cosmo/LICENSE`、`Cosmo/UTD-data.zip` 及论文 §5.3.3/§6.1/§6.6，在作者声明精确匹配环境 `cosmo_py397` 中独立运行探针得出判断，最后再与 `workspace/audit/六轮证据矩阵.csv` 逐条比对分歧。
 
@@ -75,7 +77,7 @@
 | --- | --- | --- | --- |
 | UTD-MHAD 样例代码（Cosmo / CMC / AttnSense / DeepSense / SingleModal） | §5.3.2, §6.1, 表 2, 图 11(b), 图 15–16 | **存在**（`Cosmo/sample-code-UTD/` 共 20 个 `.py` 文件） | L28 明确标注 `sample-code-UTD // sample code of each approach on the UTD dataset` |
 | UTD-MHAD 预处理数据包 `UTD-data.zip` | §6.1 表 1（写 864 条）, 表 2（写测试 216 条） | **部分存在**：仅含 `split-6-2/test`（215 对）与 `split-6-2/train/label-27-5-percent`（27 标注 + 619 未标注 = 646 对；合计 861 对 = 1,722 个 `.npy`）；无 10%/15%/20%/30%/40% 目录，无原始预处理/归一化拟合脚本 | L56 仅列 `UTD-data` 压缩包，L64 指示解压到 `sample-code-UTD` |
-| USC-HAD 数据集与完整训练代码 | §3, §6.1 表 1（38,312 条）, 表 2, 图 11(a), 图 12–14 | **缺失**（仅在 7 个入口的 `--dataset` `choices` 中保留 `'USC-HAR'` 字符串及若干注释数组，实际读取器仍硬读 UTD） | 无本地 USC 目录或脚本 |
+| USC-HAD 数据集与完整训练代码 | §3, §6.1 表 1（38,312 条）, 表 2, 图 11(a), 图 12–14 | **缺失**（仅在 7 个入口的 `--dataset` `choices` 中保留 `'USC-HAR'` 字符串及若干注释数组，实际读取器仍硬读 UTD） | 作者样例未提供该流程；本项目另有`data/USC-HAD/`原始数据 |
 | 自采多模态数据集（RGB/Depth/IMU/mmWave Radar）与代码 | §6.1 表 1（30 人 3,434 条）, 表 2, 图 10, 图 11(c), 图 12–14, §6.6 | **缺失**（仅 4 个入口 `--dataset` `choices` 留有 `'ours'` 字符串；20 个 `.py` 仅在注释中出现 `depth`） | 无自采数据或代码 |
 | CPC 基线 | §5.3.2, 图 11(a) | **缺失**（本地 20 个 `.py` 零命中 `CPC` / `predictive`） | L88 提供外链：`https://github.com/harkash/contrastive-predictive-coding-for-har` |
 | 离线数据质量评估（Hopkins 统计量 + K-means Silhouette → QoM 权重） | §5.2.1, 图 7（IMU 0.26 / Depth 0.74） | **缺失**（20 个 `.py` 零命中 `hopkins` / `silhouette` / `kmeans`；`Cosmo/cosmo_model_guide.py:156` 直接硬编码 `[0.3, 0.7]`） | L19 概述云端评估数据质量，未附离线脚本 |
@@ -242,13 +244,13 @@
      - `loss_abs_diff`: 分别为 `5.66e-8`、`1.11e-8`、`5.43e-8`（仅浮点求和顺序舍入差）。
   3. **样本级预测对齐失效与“通过样本 ID 还原预测顺序”实测验证**：
      - 未附带样本 ID 时，`shuffle=True` 收集到的原始 `pred_list` 顺序与基准顺序大面积错位：`seed=0` 错位 `153/215` 条、`seed=1` 错位 `148/215` 条、`seed=2026` 错位 `142/215` 条（`raw_pred_order_matches_ref: False`，`raw_label_order_matches_ref: False`），无法直接与测试样本 ID 对齐用于逐样本误差分析或模型间配对检验（如 McNemar 检验）。
-     - 在 `IndexedDataset` 随批返回样本 ID 后，将打乱输出按 `sample_id` 升序重排：三组种子均实现 **`restored_pred_exact_match: True`**、**`restored_label_exact_match: True`**，逐样本 27 维 logits 最大绝对误差仅 `4.77e-7` / `5.96e-7` / `7.15e-7`（CPU 批维度 BLAS 浮点舍入量级），证实只要保留样本 ID 即可无损还原预测顺序，而将 `val_loader` 改为 `shuffle=False` 则是更简洁的工程根治方案。
+     - 在`IndexedDataset`随批返回本次数据集内的序号`idx`后，将打乱输出按序号升序重排：三组种子均实现 **`restored_pred_exact_match: True`**、**`restored_label_exact_match: True`**，逐样本 27 维 logits 最大绝对误差仅 `4.77e-7` / `5.96e-7` / `7.15e-7`（CPU 批维度 BLAS 浮点舍入量级），可恢复本次数据集内的类别预测顺序，但未验证跨次运行的原始文件ID对齐。即使设`shuffle=False`，跨次对照也应保留原始ID。
   4. **独立复核新增两项实测证据（原六轮矩阵未显式测试）**：
-     - **Windows `spawn` 多进程实测开销**：因 `Multimodal_dataset` 已将 215 条张量全量常驻内存，在 `cosmo_py397`（Windows `spawn`）遍历一遍测试集，`num_workers=0` 仅需 `0.0022 s`，而仅设为 `num_workers=2` 就飙升至 `2.5323 s`（慢 **1,151 倍**）；默认 `num_workers=16` 在 Windows 及 Jetson TX2（6 核）等资源受限环境下极易造成严重进程启动开销或内存/句柄瓶颈（但仍遵守边界：本机未强跑 16 进程，不声称必然资源耗尽）。
-     - **全局 RNG 状态污染副作用**：固定 `torch.manual_seed(123)`，先遍历一遍 `val_loader(shuffle=False)` 后取 `torch.randperm(27)` 前 10 项为 `[21, 25, 7, 5, 1, 14, 11, 0, 19, 16]`；若改为遍历 `val_loader(shuffle=True)`，同一位置后续 `torch.randperm(27)` 前 10 项变为 `[1, 13, 11, 20, 16, 24, 7, 15, 25, 5]`（`val_shuffle_perturbs_subsequent_rng: True`）。即每轮验证打乱都会额外消耗全局 CPU RNG，从而隐性改变下一轮训练的 batch 划分与 Dropout 随机轨迹。
-- **独立判定**：`限定成立`（限定在于：`val_loader(shuffle=True)` 不扭曲 `eval()` 态下的总体 Top-1/Macro-F1/混淆矩阵，且本机未实测 16 进程资源耗尽；但对样本级可追溯性、Windows/边缘端多进程开销与跨轮 RNG 可复现性构成明确工程问题）。
+     - **本机单次计时**：固定`shuffle=False`，在Windows上各遍历215条测试记录一次，`num_workers=0`耗时0.0022秒，`num_workers=2`耗时2.5323秒。计时包含进程启动，未测默认16进程或Jetson，不外推为普遍性能倍率。
+     - **验证打乱与随机序列**：两组均设`num_workers=0`。固定 `torch.manual_seed(123)`，先遍历一遍 `val_loader(shuffle=False)` 后取 `torch.randperm(27)` 前 10 项为 `[21, 25, 7, 5, 1, 14, 11, 0, 19, 16]`；若改为遍历 `val_loader(shuffle=True)`，同一位置后续 `torch.randperm(27)` 前 10 项变为 `[1, 13, 11, 20, 16, 24, 7, 15, 25, 5]`（`val_shuffle_perturbs_subsequent_rng: True`）。这验证了打乱开关对后续CPU随机排列的影响；未直接测量下一轮训练批次、Dropout或模型成绩。
+- **独立判定**：`限定成立`（限定在于：`val_loader(shuffle=True)` 不扭曲 `eval()` 态下的总体 Top-1/Macro-F1/混淆矩阵，且本机未实测 16 进程资源耗尽；但对样本级可追溯性、本机多进程开销与跨轮 RNG 可复现性构成明确工程问题）。
 - **证据路径**：`workspace/audit/reviews/zhy_evidence/probe_pkg4.py`；`workspace/audit/reviews/zhy_evidence/pkg4_results_py397_pt181.json`；`workspace/audit/reviews/zhy_evidence/verify_pkg4_zhy.py`；`workspace/audit/reviews/zhy_evidence/pkg4_extended_zhy.json`。
-- **与现有结论的分歧**：与 `workspace/audit/六轮证据矩阵.csv`（判定 `限定成立`、建议处理 `运行修复`）**判定与建议处理完全一致**；且本独立复核把该条从原矩阵的“静态核对”升级补充为 `cosmo_py397` 真实 215 样本真实网络实测，补齐了样本 ID 还原预测顺序验证、Windows 多进程实测开销（`0.0022 s` vs `2.5323 s`）与 `val_loader` 污染后续训练 RNG 轨迹的新反例。
+- **与现有结论的分歧**：与 `workspace/audit/六轮证据矩阵.csv`（判定 `限定成立`、建议处理 `运行修复`）**判定与建议处理完全一致**；且本独立复核把该条从原矩阵的“静态核对”升级补充为 `cosmo_py397` 真实 215 样本真实网络实测，补齐了样本 ID 还原预测顺序验证、Windows 多进程实测开销（`0.0022 s` vs `2.5323 s`）与固定加载进程数时验证打乱改变后续CPU随机排列的反例。
 - **建议处理**：`运行修复`
 
 ---
@@ -316,7 +318,7 @@
 | `L03` | 公开快照仅含 UTD 样例，缺 USC/自采/TX2/本地 CPC/QoM | 限定成立 | **限定成立** | 无 | 无需修复 | **无需修复** | 无 | 20 源码 8 组关键词全扫零命中；补记本地 `Cosmo/` 无 `README.md`/`materials/`；尊重 README L28/L88 边界 |
 | `L06` | README 目录树误列 CMC 3 个文件名，与磁盘和 Quick Start 冲突 | 确认 | **确认** | 无 | 无需修复 | **无需修复** | 无 | 逐行核对 L38–44 vs 实际文件 vs L75–76；补记拼写与尾斜杠瑕疵 |
 | `L07` | `Cosmo/LICENSE`（MIT）与 README L98（仅非商业学术）冲突 | 确认 | **确认** | 无 | 无需修复 | **无需修复** | 无 | 逐字核对 `LICENSE` L1–21 与 README L98，仅记文字差异 |
-| `L08` | 默认 `num_workers=16`、`val_loader` `shuffle=True` 且无样本 ID | 限定成立 | **限定成立** | 无 | 运行修复 | **运行修复** | 无 | **升级为真实网络实测**：确认指标不变、原始预测错位 142–153/215、按 ID 100% 精确还原；新增 Windows `spawn` 1,151× 耗时实测与 RNG 污染反例 |
+| `L08` | 默认 `num_workers=16`、`val_loader` `shuffle=True` 且无样本 ID | 限定成立 | **限定成立** | 无 | 运行修复 | **运行修复** | 无 | **升级为真实网络实测**：确认指标不变、原始预测错位 142–153/215、按 ID 100% 精确还原；另测本机单次遍历开销、验证打乱对后续随机排列的影响 |
 | `L09` | 三监督基线默认 300 轮触不及 350/400/450 衰减点 | 确认 | **确认** | 无 | 无需修复 | **无需修复** | 无 | 逐轮实测 1..300 恒定 `0.001`、351 才降；补充 Stage 1 的 `300` 节点亦不可达，及与 `D07` 调高至 500 轮时的 `0.1` 骤降耦合警示 |
 | `L10` | `--num_class` 仅按前缀加载 `a1..ak`，不支持任意选类 | 确认 | **确认** | 无 | 无需修复 | **无需修复** | 无 | 实测 `flag=1/2/3` 均严格前缀 `a1..a3`（3 / 24 / 57 条），并联动复核 `num_class=3` 触发 `C03` Top-5 越界 |
 
@@ -332,4 +334,4 @@
 | | 训练语义修复 | 1 | `D07` |
 | | 方法重建 | 0 | — |
 | | 无需修复 | 6 | `L02, L03, L06, L07, L09, L10` |
-| **与六轮矩阵一致性** | 判定与建议处理均一致 | 8 / 8 | 全部 8 条（零分歧；其中 `L08` 补充真实网络与 Windows 多进程/RNG 实证，`L09` 补充与 `D07` 耦合警示） |
+| **与六轮矩阵一致性** | 判定与建议处理均一致 | 8 / 8 | 全部 8 条（零分歧；其中 `L08` 补充真实网络与 Windows单次计时及独立的打乱对照，`L09` 补充与 `D07` 耦合警示） |

@@ -11,6 +11,7 @@ from collections import Counter
 import csv
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[4]
 AUDIT_DIR = ROOT / "workspace" / "audit"
@@ -41,7 +42,26 @@ REQUIRED_FIELDS = [
 def load_matrix():
     with (AUDIT_DIR / "六轮证据矩阵.csv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    return {r["编号"]: r for r in rows}
+    matrix = {r["编号"]: r for r in rows}
+    assert len(matrix) == len(rows) == 60, "Expected 60 unique matrix IDs"
+    return matrix
+
+
+def expected_packages():
+    # Reuse the handoff table and the same ID range parser as the matrix check.
+    sys.path.insert(0, str(AUDIT_DIR))
+    try:
+        from check_matrix import SUMMARY, expand, table
+    finally:
+        sys.path.pop(0)
+    expected = {}
+    for name, count, spans, _ in table(SUMMARY.read_text(encoding="utf-8"), "建议分包"):
+        ids = set(expand(spans))
+        assert name not in expected and len(ids) == int(count), (name, spans)
+        expected[name] = ids
+    assert expected.keys() == PKG_FILES.keys(), expected.keys()
+    expected["入口与兼容"].update(("候选甲", "候选乙"))
+    return expected
 
 
 def extract_sections(md_path):
@@ -106,7 +126,10 @@ def normalize_action(raw):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("需要启用断言")
     matrix = load_matrix()
+    expected = expected_packages()
     all_items = {}
     missing_fields = {}
     evidence_paths = set()
@@ -117,9 +140,16 @@ def main():
         for ref in re.findall(r"workspace/audit/reviews/zhy_evidence/[A-Za-z0-9_.\-]+", txt):
             evidence_paths.add(ref)
         secs = extract_sections(path)
+        wanted = expected[pkg_name]
+        assert secs.keys() == wanted, (
+            f"{pkg_name} ({path.name}): missing={sorted(wanted - secs.keys())}, "
+            f"unexpected={sorted(secs.keys() - wanted)}"
+        )
         for key, body in secs.items():
             assert key not in all_items, f"Duplicate item across packages: {key}"
             fields = parse_fields(body)
+            declared = fields.get("编号", "").split("（", 1)[0].strip("` ")
+            assert declared == key, f"{path.name}: heading {key}, declared ID {declared!r}"
             miss = [f for f in REQUIRED_FIELDS if f not in fields or not fields[f]]
             if miss:
                 missing_fields[key] = miss

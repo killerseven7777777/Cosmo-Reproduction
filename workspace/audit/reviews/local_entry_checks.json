@@ -1,0 +1,132 @@
+{
+  "run": {
+    "probe": "probe_pkg3.py",
+    "utc": "2026-12-26T07:18:53.577971+00:00",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.10.0+cu126",
+    "torchvision": "0.25.0+cu126",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.9.0",
+    "opencv-python": "5.0.0.93"
+  },
+  "scope": "仅重放8条原始命令及隔离核对R10；未启动训练。入口只保留命令、退出码和错误末行，不收录个人路径。",
+  "first_errors": {
+    "cmd1_cosmo_con": {
+      "cmd": "main_con.py --batch_size 32 --label_rate 5 --learning_rate 0.01",
+      "returncode": 1,
+      "last_error_line": "ModuleNotFoundError: No module named 'tensorboard_logger'"
+    },
+    "cmd2_cosmo_lin": {
+      "cmd": "main_linear_iterative.py --batch_size 16 --label_rate 5 --learning_rate 0.001 --guide_flag 1 --method iterative",
+      "returncode": 1,
+      "last_error_line": "NameError: name 'guide_flag' is not defined"
+    },
+    "cmd3_cmc_con": {
+      "cmd": "main_con.py --batch_size 32 --label_rate 5 --learning_rate 0.01",
+      "returncode": 1,
+      "last_error_line": "ModuleNotFoundError: No module named 'tensorboard_logger'"
+    },
+    "cmd4_cmc_lin": {
+      "cmd": "main_linear.py --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "returncode": 1,
+      "last_error_line": "FileNotFoundError: [Errno 2] No such file or directory: './save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth'"
+    },
+    "cmd5_attnsense": {
+      "cmd": "attnsense_main_ce.py --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "returncode": 1,
+      "last_error_line": "ModuleNotFoundError: No module named 'tensorboard_logger'"
+    },
+    "cmd6_deepsense": {
+      "cmd": "deepsense_main_ce.py --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "returncode": 1,
+      "last_error_line": "ModuleNotFoundError: No module named 'tensorboard_logger'"
+    },
+    "cmd7_single_imu": {
+      "cmd": "single_main_ce.py --modality inertial --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "returncode": 1,
+      "last_error_line": "ModuleNotFoundError: No module named 'tensorboard_logger'"
+    },
+    "cmd8_single_skel": {
+      "cmd": "single_main_ce.py --modality skeleton --batch_size 16 --label_rate 5 --learning_rate 0.001",
+      "returncode": 1,
+      "last_error_line": "ModuleNotFoundError: No module named 'tensorboard_logger'"
+    }
+  },
+  "R10_ckpt_paths": {
+    "CMC": {
+      "readme_quick_start": {
+        "stage1_save": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "stage2_load": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": false
+      },
+      "script_defaults": {
+        "stage1_save": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+        "stage2_load": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": true
+      },
+      "avoid_R02_bsz27": {
+        "stage1_save": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+        "stage2_load": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": true
+      },
+      "paper_bsz64": {
+        "stage1_save": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_64_temp_0.07_trial_0_epoch_300/last.pth",
+        "stage2_load": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": false
+      },
+      "stage1_cosine": {
+        "stage1_save": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300_cosine/last.pth",
+        "stage2_load": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": false
+      },
+      "stage1_epochs100": {
+        "stage1_save": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_100/last.pth",
+        "stage2_load": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": false
+      },
+      "custom_full_ckpt_arg": {
+        "stage1_save": "save/CMC/UTD-MHAD_models/CMC_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "stage2_load": "custom/last.pth5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": false
+      }
+    },
+    "Cosmo": {
+      "readme_quick_start": {
+        "stage1_save": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "stage2_load": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": true
+      },
+      "script_defaults": {
+        "stage1_save": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "stage2_load": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": true
+      },
+      "avoid_R02_bsz27": {
+        "stage1_save": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_27_temp_0.07_trial_0_epoch_300/last.pth",
+        "stage2_load": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": false
+      },
+      "paper_bsz64": {
+        "stage1_save": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_64_temp_0.07_trial_0_epoch_300/last.pth",
+        "stage2_load": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": false
+      },
+      "stage1_cosine": {
+        "stage1_save": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300_cosine/last.pth",
+        "stage2_load": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": false
+      },
+      "stage1_epochs100": {
+        "stage1_save": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_100/last.pth",
+        "stage2_load": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": false
+      },
+      "custom_full_ckpt_arg": {
+        "stage1_save": "save/Cosmo/UTD-MHAD_models/Cosmo_UTD-MHAD_MyUTDmodel_label_5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "stage2_load": "custom/last.pth5_lr_0.01_decay_0.9_bsz_32_temp_0.07_trial_0_epoch_300/last.pth",
+        "exact_match": false
+      }
+    }
+  }
+}

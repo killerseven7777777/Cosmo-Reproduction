@@ -20,13 +20,14 @@ import numpy as np
 import torch
 from sklearn.metrics import f1_score
 
+from probe_runtime import start_run
+
 ROOT = Path(__file__).resolve().parents[4]
 SAMPLE_DIR = ROOT / "Cosmo" / "sample-code-UTD"
 UTD_DIR = SAMPLE_DIR / "UTD-data" / "split-6-2"
 ZIP_PATH = ROOT / "Cosmo" / "UTD-data.zip"
 README_PATH = Path(__file__).resolve().parent / "upstream_README_7f6d849.md"
 LICENSE_PATH = ROOT / "Cosmo" / "LICENSE"
-OUT_DIR = Path(__file__).resolve().parent
 
 
 @contextmanager
@@ -577,11 +578,14 @@ def verify_l08():
         },
         "shuffle_vs_ref_and_id_restoration": shuf_results,
         "rng_side_effect": {
+            "num_workers": 0,
             "next_train_perm_after_val_shuffle_False": next_train_perm_after_noshuf[:10],
             "next_train_perm_after_val_shuffle_True": next_train_perm_after_shuf[:10],
             "val_shuffle_perturbs_subsequent_rng": next_train_perm_after_noshuf != next_train_perm_after_shuf,
         },
-        "windows_dataloader_timing": {
+        "dataloader_timing": {
+            "shuffle": False,
+            "passes_per_setting": 1,
             "num_workers_0_sec": round(t_nw0, 4),
             "num_workers_2_sec": round(t_nw2, 4) if t_nw2 is not None else None,
             "num_workers_2_err": nw2_err,
@@ -696,10 +700,10 @@ def verify_l10():
 
 
 def main():
+    out_dir = start_run(__file__)
     result = {
         "meta": {
-            "reviewer": "zhy",
-            "date": "2026-12-26",
+            "original_probe_author": "zhy",
             "python": sys.version,
             "torch": torch.__version__,
             "numpy": np.__version__,
@@ -713,7 +717,7 @@ def main():
         "L09": verify_l09(),
         "L10": verify_l10(),
     }
-    out_file = OUT_DIR / "pkg4_extended_zhy.json"
+    out_file = out_dir / "pkg4_extended_zhy.json"
     out_file.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Wrote {out_file}")
     print("D07 5pct budgets:", json.dumps(result["D07"]["step_budgets_5pct"], indent=2))
