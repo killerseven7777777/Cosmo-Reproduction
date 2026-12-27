@@ -22,7 +22,20 @@ from .fusion import (
     weighted_concat_eq9,
 )
 
+from .methods import (
+    DeepSenseSupervisedModel,
+    GuidedAttentionSupervisedModel,
+    SingleModalitySupervisedModel,
+    build_stage1_model,
+    build_supervised_model,
+)
+
 __all__ = [
+    "DeepSenseSupervisedModel",
+    "GuidedAttentionSupervisedModel",
+    "SingleModalitySupervisedModel",
+    "build_stage1_model",
+    "build_supervised_model",
     "IndependentModalityAttention",
     "JointMLPAttentionV0",
     "QualityGuidedFusionClassifier",

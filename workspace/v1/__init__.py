@@ -80,6 +80,13 @@ from .qom import (
     estimate_modality_quality_from_matrices,
     extract_encoder_features_for_qom,
 )
+from .runner import (
+    StructuredRunLogger,
+    build_arg_parser,
+    execute_experiment,
+    run_stage1_pretrain,
+    run_supervised_experiment,
+)
 from .training import (
     SupervisedOptimizerBundle,
     apply_supervised_lr_schedule,
@@ -172,6 +179,11 @@ __all__ = [
     "estimate_dataset_qom",
     "estimate_modality_quality_from_matrices",
     "extract_encoder_features_for_qom",
+    "StructuredRunLogger",
+    "build_arg_parser",
+    "execute_experiment",
+    "run_stage1_pretrain",
+    "run_supervised_experiment",
     "SupervisedOptimizerBundle",
     "apply_supervised_lr_schedule",
     "build_supervised_optimizers",
