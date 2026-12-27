@@ -67,6 +67,16 @@ from .qom import (
     estimate_modality_quality_from_matrices,
     extract_encoder_features_for_qom,
 )
+from .training import (
+    SupervisedOptimizerBundle,
+    apply_supervised_lr_schedule,
+    build_supervised_optimizers,
+    module_state_sha256,
+    resolve_supervised_phase,
+    run_supervised_epoch,
+    safe_topk_accuracy,
+    set_module_trainable,
+)
 from .provenance import (
     BASELINE_SIGNOFF_COMMIT,
     REPO_ROOT,
@@ -138,6 +148,14 @@ __all__ = [
     "estimate_dataset_qom",
     "estimate_modality_quality_from_matrices",
     "extract_encoder_features_for_qom",
+    "SupervisedOptimizerBundle",
+    "apply_supervised_lr_schedule",
+    "build_supervised_optimizers",
+    "module_state_sha256",
+    "resolve_supervised_phase",
+    "run_supervised_epoch",
+    "safe_topk_accuracy",
+    "set_module_trainable",
     "BASELINE_SIGNOFF_COMMIT",
     "REPO_ROOT",
     "SPLITS_ROOT",
