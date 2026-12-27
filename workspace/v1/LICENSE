@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2022 Xiaomin OUYANG
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Controlled V1 Reproduction Notice (Course Academic Research Scope, L07):
+This directory (`workspace/v1/`) contains the controlled paper-aligned V1
+reproduction and audit implementation derived from `xmouyang/Cosmo`
+(upstream snapshot `7f6d849743b68d5b326834dea53c6b203b8a55f5`) for MobiCom 2022
+"Cosmo: Contrastive Fusion Learning with Small Data for Multimodal Human
+Activity Recognition". The upstream release in `../../Cosmo/` is preserved
+strictly read-only as `V0`. All modifications in `workspace/v1/` are logged
+against the 69-item baseline ledger in `../audit/论文口径实现基线.md` and used
+exclusively for non-commercial course teaching and academic reproducibility
+research.
