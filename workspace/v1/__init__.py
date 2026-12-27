@@ -23,6 +23,17 @@ from .data import (
     sha256_id_list,
     validate_split_manifest,
 )
+from .normalization import (
+    PUBLISHED_IMU_MEAN,
+    PUBLISHED_IMU_STD,
+    PUBLISHED_SKELETON_MEAN,
+    PUBLISHED_SKELETON_STD,
+    NormalizationStats,
+    build_normalized_datasets,
+    compute_channel_stats_ddof0,
+    fit_normalization_from_arrays,
+    fit_normalization_stats,
+)
 from .provenance import (
     BASELINE_SIGNOFF_COMMIT,
     REPO_ROOT,
@@ -58,6 +69,15 @@ __all__ = [
     "load_utd_catalog",
     "sha256_id_list",
     "validate_split_manifest",
+    "PUBLISHED_IMU_MEAN",
+    "PUBLISHED_IMU_STD",
+    "PUBLISHED_SKELETON_MEAN",
+    "PUBLISHED_SKELETON_STD",
+    "NormalizationStats",
+    "build_normalized_datasets",
+    "compute_channel_stats_ddof0",
+    "fit_normalization_from_arrays",
+    "fit_normalization_stats",
     "BASELINE_SIGNOFF_COMMIT",
     "REPO_ROOT",
     "SPLITS_ROOT",
