@@ -1,4 +1,14 @@
 """Cosmo V1 paper-aligned controlled implementation package."""
+from .config import (
+    CANONICAL_METHODS,
+    TWO_STAGE_METHODS,
+    ExperimentConfig,
+    RunLayout,
+    build_run_layout,
+    canonicalize_method,
+    derive_subseed,
+    prepare_run_directory,
+)
 from .provenance import (
     BASELINE_SIGNOFF_COMMIT,
     REPO_ROOT,
@@ -14,6 +24,14 @@ from .provenance import (
 )
 
 __all__ = [
+    "CANONICAL_METHODS",
+    "TWO_STAGE_METHODS",
+    "ExperimentConfig",
+    "RunLayout",
+    "build_run_layout",
+    "canonicalize_method",
+    "derive_subseed",
+    "prepare_run_directory",
     "BASELINE_SIGNOFF_COMMIT",
     "REPO_ROOT",
     "SPLITS_ROOT",
