@@ -23,6 +23,15 @@ from .config import (
     derive_subseed,
     prepare_run_directory,
 )
+from .contrastive import (
+    ContrastiveFusionLoss,
+    FusionWeightSampler,
+    TailSafeBatchSampler,
+    build_cmc_two_views,
+    build_paired_dataloader,
+    compute_scheduled_lr,
+    run_pretrain_epoch,
+)
 from .data import (
     ClassLabelMapper,
     DataIsolationError,
@@ -83,6 +92,13 @@ __all__ = [
     "canonicalize_method",
     "derive_subseed",
     "prepare_run_directory",
+    "ContrastiveFusionLoss",
+    "FusionWeightSampler",
+    "TailSafeBatchSampler",
+    "build_cmc_two_views",
+    "build_paired_dataloader",
+    "compute_scheduled_lr",
+    "run_pretrain_epoch",
     "ClassLabelMapper",
     "DataIsolationError",
     "RecordEntry",
