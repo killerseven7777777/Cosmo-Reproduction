@@ -1,0 +1,4 @@
+[2026-12-27T05:17:30Z] INFO Starting supervised experiment: method=imu_only run_id=imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_9fe2c9448fdd
+[2026-12-27T05:17:32Z] INFO Epoch 1/2 [joint]: train_loss=3.4452 val_acc=0.0370 best_val_ep=1
+[2026-12-27T05:17:33Z] INFO Epoch 2/2 [joint]: train_loss=3.1567 val_acc=0.0370 best_val_ep=1
+[2026-12-27T05:17:34Z] INFO Completed imu_only: selected_val_ep=1 test_top1(C)=0.0372 test_top1(B)=0.0372

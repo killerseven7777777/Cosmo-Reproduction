@@ -1,0 +1,272 @@
+{
+  "purpose": "Step 15 short CPU end-to-end smoke test (NOT formal multi-trial reproduction results)",
+  "code_version": {
+    "upstream_commit": "7f6d849743b68d5b326834dea53c6b203b8a55f5",
+    "baseline_signoff_commit": "16d128c6ff63b532cb4a0484d1c73021926f9f3e",
+    "git_commit": "f697df947201f0dc98340569667b22cbeed3449e",
+    "git_branch": "review/zhy",
+    "git_dirty": true
+  },
+  "total_elapsed_sec": 113.30855226516724,
+  "readonly_boundary_check": {
+    "upstream_repo": "https://github.com/xmouyang/Cosmo",
+    "upstream_commit": "7f6d849743b68d5b326834dea53c6b203b8a55f5",
+    "baseline_signoff_commit": "16d128c6ff63b532cb4a0484d1c73021926f9f3e",
+    "checked_v0_files": 22,
+    "paper_sha256": "004eac2685e8b8705f1d2a091c1163aba845a97c6fa3c38f352b389cb0290cb3",
+    "git_readonly_clean": true
+  },
+  "shared_split_manifest": {
+    "path": "runs/smoke_v1/shared_split_manifest_trial0.json",
+    "split_id": "s7_s8",
+    "counts": {
+      "sup_train": 27,
+      "unlabel_pretrain": 513,
+      "val": 27,
+      "idle_train": 79,
+      "train_only_norm_fit": 619,
+      "test": 215
+    },
+    "digests": {
+      "sup_ids_sha256": "dac07571002d109fc4e73cb135e4065c4077e30131d515b68b3d3f2729f93c90",
+      "unlabel_ids_sha256": "a00344294693e22db09e4e9c9e2af21b0421a377d714d2fc8ee112e9da8b52e7",
+      "val_ids_sha256": "e513531f3338f5b276337f96f8f4dde742340341d40d76fca6d10816e10e2fa4",
+      "train_only_fit_ids_sha256": "1177c8424b0e392780ce9869d68eb0bb29d955f6e86a5e8a5dab8b3eb5a17e81",
+      "test_ids_sha256": "9be1c0a9105dd07e95e568a428a4f2ba36aae37b52658a79adda145e0cc07fbc"
+    }
+  },
+  "normalization": {
+    "norm_mode": "train_only",
+    "num_fit_records": 619,
+    "contains_val_or_test_features": false,
+    "stats_sha256": "ebbf8d56fcc53ce051fa3fd9d6c8267783efb38bea21af1ea8e56a6c2ec54427"
+  },
+  "runs": [
+    {
+      "path_name": "cosmo_stage1_pretrain",
+      "method": "cosmo",
+      "stage": "pretrain",
+      "run_id": "cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_sum_tailC_e1_t0_s2026_cf41ddfaef14",
+      "run_dir": "runs/smoke_v1/cosmo_pretrain/cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_sum_tailC_e1_t0_s2026_cf41ddfaef14",
+      "epochs": 1,
+      "num_steps": 9,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        33,
+        32
+      ],
+      "loss": 3938.4036591587474,
+      "ckpt_path": "runs/smoke_v1/cosmo_pretrain/cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_sum_tailC_e1_t0_s2026_cf41ddfaef14/checkpoints/stage1_last.pth",
+      "ckpt_size_bytes": 91079871,
+      "ckpt_sha256": "f241f805ac96e19cb936be76c5a52ac9dbcf073645a7fabd932740c9499489d7",
+      "beta_qom": [
+        0.5952380952380952,
+        0.4047619047619048
+      ]
+    },
+    {
+      "path_name": "cmc_stage1_pretrain",
+      "method": "cmc",
+      "stage": "pretrain",
+      "run_id": "cmc_pre_s7_s8_r5_tr_st_G2_P2_2v_sum_tailC_e1_t0_s2026_6715a2ba81c8",
+      "run_dir": "runs/smoke_v1/cmc_pretrain/cmc_pre_s7_s8_r5_tr_st_G2_P2_2v_sum_tailC_e1_t0_s2026_6715a2ba81c8",
+      "epochs": 1,
+      "num_steps": 9,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        33,
+        32
+      ],
+      "loss": 3350.976604855781,
+      "ckpt_path": "runs/smoke_v1/cmc_pretrain/cmc_pre_s7_s8_r5_tr_st_G2_P2_2v_sum_tailC_e1_t0_s2026_6715a2ba81c8/checkpoints/stage1_last.pth",
+      "ckpt_size_bytes": 91079871,
+      "ckpt_sha256": "eba2aded704ed124744668dca352fa64a709d478d6f6a167e3f562e5326fd417",
+      "beta_qom": null
+    },
+    {
+      "path_name": "imu_only_supervised",
+      "method": "imu_only",
+      "stage": "supervised",
+      "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_9fe2c9448fdd",
+      "run_dir": "runs/smoke_v1/imu_only_supervised/imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_9fe2c9448fdd",
+      "epochs": 2,
+      "phases": [
+        "joint",
+        "joint"
+      ],
+      "selected_val_epoch_C": 1,
+      "selected_val_top1_acc_C": 0.037037037037037035,
+      "test_top1_acc_C": 0.037209302325581395,
+      "test_macro_f1_C": 0.002657365886065438,
+      "test_equal_recall_C": 0.037037037037037035,
+      "last_epoch_B_top1_acc": 0.037209302325581395,
+      "diag_test_peak_epoch_A": 1,
+      "diag_test_peak_top1_acc_A": 0.037209302325581395,
+      "best_val_ckpt_sha256": "b748bc09c301e7dcbe7083cc2a9a6761698387a0a6878585c046db0722fe63f1",
+      "last_ckpt_sha256": "61f95897d80ff802dfc43a9fcd17c10f8b88c0c6aee16f7ba5cee26ef3da6af5",
+      "best_val_ckpt_size_bytes": 73909391,
+      "beta_qom": null
+    },
+    {
+      "path_name": "skeleton_only_supervised",
+      "method": "skeleton_only",
+      "stage": "supervised",
+      "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_8ee013655ca5",
+      "run_dir": "runs/smoke_v1/skeleton_only_supervised/skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_8ee013655ca5",
+      "epochs": 2,
+      "phases": [
+        "joint",
+        "joint"
+      ],
+      "selected_val_epoch_C": 1,
+      "selected_val_top1_acc_C": 0.037037037037037035,
+      "test_top1_acc_C": 0.037209302325581395,
+      "test_macro_f1_C": 0.002657365886065438,
+      "test_equal_recall_C": 0.037037037037037035,
+      "last_epoch_B_top1_acc": 0.037209302325581395,
+      "diag_test_peak_epoch_A": 1,
+      "diag_test_peak_top1_acc_A": 0.037209302325581395,
+      "best_val_ckpt_sha256": "6d5d2a28f6f935f546f17ccf6dabed11f740e6bde4d8ee36e0794365b0afd40b",
+      "last_ckpt_sha256": "2908b446372faa61f427fce4e6eee6079f6059a131b79980631582baa61f96f8",
+      "best_val_ckpt_size_bytes": 17205391,
+      "beta_qom": null
+    },
+    {
+      "path_name": "deepsense_supervised",
+      "method": "deepsense",
+      "stage": "supervised",
+      "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_ac5f1ac83def",
+      "run_dir": "runs/smoke_v1/deepsense_supervised/deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_ac5f1ac83def",
+      "epochs": 2,
+      "phases": [
+        "joint",
+        "joint"
+      ],
+      "selected_val_epoch_C": 1,
+      "selected_val_top1_acc_C": 0.037037037037037035,
+      "test_top1_acc_C": 0.037209302325581395,
+      "test_macro_f1_C": 0.002657365886065438,
+      "test_equal_recall_C": 0.037037037037037035,
+      "last_epoch_B_top1_acc": 0.037209302325581395,
+      "diag_test_peak_epoch_A": 1,
+      "diag_test_peak_top1_acc_A": 0.037209302325581395,
+      "best_val_ckpt_sha256": "e41adcad808ced104de070d622bd62858751a4a0ad982ec8e451ec641ac9cc18",
+      "last_ckpt_sha256": "157293138a3d39e2879df0f8c519bcc5cdf9c469ed2b81e172fc3c55c2316ef9",
+      "best_val_ckpt_size_bytes": 90413551,
+      "beta_qom": null
+    },
+    {
+      "path_name": "attnsense_supervised",
+      "method": "attnsense",
+      "stage": "supervised",
+      "run_id": "attnsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_16362cbf8aae",
+      "run_dir": "runs/smoke_v1/attnsense_supervised/attnsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_16362cbf8aae",
+      "epochs": 2,
+      "phases": [
+        "joint",
+        "joint"
+      ],
+      "selected_val_epoch_C": 1,
+      "selected_val_top1_acc_C": 0.037037037037037035,
+      "test_top1_acc_C": 0.037209302325581395,
+      "test_macro_f1_C": 0.002657365886065438,
+      "test_equal_recall_C": 0.037037037037037035,
+      "last_epoch_B_top1_acc": 0.037209302325581395,
+      "diag_test_peak_epoch_A": 1,
+      "diag_test_peak_top1_acc_A": 0.037209302325581395,
+      "best_val_ckpt_sha256": "b224e3a094b3d73c9c7022d99cbf7334146fa65bdcf0b68c966ed56f02e3b14e",
+      "last_ckpt_sha256": "ab597be5726416646f46cefd4460e3c58e91429f17c5813ccef1ce469e024cb0",
+      "best_val_ckpt_size_bytes": 264984047,
+      "beta_qom": null
+    },
+    {
+      "path_name": "cmc_stage2_finetune",
+      "method": "cmc",
+      "stage": "supervised",
+      "run_id": "cmc_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_e08f46b6fe1e",
+      "run_dir": "runs/smoke_v1/cmc_supervised/cmc_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_e08f46b6fe1e",
+      "epochs": 2,
+      "phases": [
+        "joint",
+        "joint"
+      ],
+      "selected_val_epoch_C": 1,
+      "selected_val_top1_acc_C": 0.037037037037037035,
+      "test_top1_acc_C": 0.05116279069767442,
+      "test_macro_f1_C": 0.02031465457678048,
+      "test_equal_recall_C": 0.05092592592592592,
+      "last_epoch_B_top1_acc": 0.04186046511627907,
+      "diag_test_peak_epoch_A": 1,
+      "diag_test_peak_top1_acc_A": 0.05116279069767442,
+      "best_val_ckpt_sha256": "0455ba22f8af27626d6c80420ca452184ea5f5193f9fdd081f89d81533fbb640",
+      "last_ckpt_sha256": "e6b9ca67ee79557e0e21c60b6da874f8e1c2400ed58c109d1991877515132009",
+      "best_val_ckpt_size_bytes": 264984047,
+      "beta_qom": null
+    },
+    {
+      "path_name": "cosmo_stage2_alternating_freeze",
+      "method": "cosmo",
+      "stage": "supervised",
+      "run_id": "cosmo_sup_s7_s8_r5_tr_st_G2_it1_g1_in_l0.8_e2_t0_s2026_967ca81bcbfc",
+      "run_dir": "runs/smoke_v1/cosmo_supervised/cosmo_sup_s7_s8_r5_tr_st_G2_it1_g1_in_l0.8_e2_t0_s2026_967ca81bcbfc",
+      "epochs": 2,
+      "phases": [
+        "encoder",
+        "classifier"
+      ],
+      "selected_val_epoch_C": 2,
+      "selected_val_top1_acc_C": 0.07407407407407407,
+      "test_top1_acc_C": 0.06046511627906977,
+      "test_macro_f1_C": 0.01844435946217447,
+      "test_equal_recall_C": 0.06018518518518518,
+      "last_epoch_B_top1_acc": 0.06046511627906977,
+      "diag_test_peak_epoch_A": 2,
+      "diag_test_peak_top1_acc_A": 0.06046511627906977,
+      "best_val_ckpt_sha256": "3e70bedb7653c1637ab67117683794b07bdec8e4078709c5e780ea0b35c23398",
+      "last_ckpt_sha256": "b7a265ade60ff16668342a12dc2fbd3e07397b19780937b42574bf0b5b456c14",
+      "best_val_ckpt_size_bytes": 264984047,
+      "beta_qom": [
+        0.5952380952380952,
+        0.4047619047619048
+      ]
+    },
+    {
+      "path_name": "cosmo_stage2_joint_finetune_T0",
+      "method": "cosmo",
+      "stage": "supervised",
+      "run_id": "cosmo_sup_s7_s8_r5_tr_st_G2_ft0_g1_in_l0.8_e1_t0_s2026_90d9aa8ad601",
+      "run_dir": "runs/smoke_v1/cosmo_supervised/cosmo_sup_s7_s8_r5_tr_st_G2_ft0_g1_in_l0.8_e1_t0_s2026_90d9aa8ad601",
+      "epochs": 1,
+      "phases": [
+        "joint"
+      ],
+      "selected_val_epoch_C": 1,
+      "selected_val_top1_acc_C": 0.07407407407407407,
+      "test_top1_acc_C": 0.04186046511627907,
+      "test_macro_f1_C": 0.01036419431416826,
+      "test_equal_recall_C": 0.041666666666666664,
+      "last_epoch_B_top1_acc": 0.04186046511627907,
+      "diag_test_peak_epoch_A": 1,
+      "diag_test_peak_top1_acc_A": 0.04186046511627907,
+      "best_val_ckpt_sha256": "1332f4b1bba90ea35a35a5534a207db06aee5c6764cdc81eb5fa2b8c2497b107",
+      "last_ckpt_sha256": "5d7643acee6fcd44fcaaa3152f598682cb24a1fa3f86a63f6dea4d6b18b2ff97",
+      "best_val_ckpt_size_bytes": 264984047,
+      "beta_qom": [
+        0.5952380952380952,
+        0.4047619047619048
+      ]
+    }
+  ]
+}

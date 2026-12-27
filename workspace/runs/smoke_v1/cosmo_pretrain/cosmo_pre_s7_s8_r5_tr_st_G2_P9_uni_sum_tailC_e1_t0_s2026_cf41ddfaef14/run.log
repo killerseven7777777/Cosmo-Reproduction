@@ -1,0 +1,4 @@
+[2026-12-27T05:16:35Z] INFO Starting Stage 1 pretrain: run_id=cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_sum_tailC_e1_t0_s2026_cf41ddfaef14
+[2026-12-27T05:16:43Z] INFO Stage1 Epoch 1/1: steps=9 loss=3938.4037
+[2026-12-27T05:17:17Z] INFO Computed offline QoM (input): beta_qom=(0.5952380952380952, 0.4047619047619048)
+[2026-12-27T05:17:19Z] INFO Stage 1 completed cleanly: ckpt=D:\Desktop\Cosmo修复\workspace\runs\smoke_v1\cosmo_pretrain\cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_sum_tailC_e1_t0_s2026_cf41ddfaef14\checkpoints\stage1_last.pth

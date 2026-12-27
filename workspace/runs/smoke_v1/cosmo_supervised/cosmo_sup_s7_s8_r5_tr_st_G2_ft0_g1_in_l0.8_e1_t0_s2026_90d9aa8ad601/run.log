@@ -1,0 +1,5 @@
+[2026-12-27T05:18:19Z] INFO Starting supervised experiment: method=cosmo run_id=cosmo_sup_s7_s8_r5_tr_st_G2_ft0_g1_in_l0.8_e1_t0_s2026_90d9aa8ad601
+[2026-12-27T05:18:19Z] INFO Verified Stage 1 checkpoint: sha256=f241f805ac96e19cb936be76c5a52ac9dbcf073645a7fabd932740c9499489d7
+[2026-12-27T05:18:19Z] INFO Using Stage 1 precomputed QoM (input): beta_qom=(0.5952380952380952, 0.4047619047619048)
+[2026-12-27T05:18:22Z] INFO Epoch 1/1 [joint]: train_loss=3.4303 val_acc=0.0741 best_val_ep=1
+[2026-12-27T05:18:25Z] INFO Completed cosmo: selected_val_ep=1 test_top1(C)=0.0419 test_top1(B)=0.0419

@@ -1,0 +1,63 @@
+{
+  "run_id": "cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_sum_tailC_e1_t0_s2026_cf41ddfaef14",
+  "method": "cosmo",
+  "stage": "pretrain",
+  "status": "completed",
+  "elapsed_sec": 43.43317151069641,
+  "code_version": {
+    "upstream_commit": "7f6d849743b68d5b326834dea53c6b203b8a55f5",
+    "baseline_signoff_commit": "16d128c6ff63b532cb4a0484d1c73021926f9f3e",
+    "git_commit": "f697df947201f0dc98340569667b22cbeed3449e",
+    "git_branch": "review/zhy",
+    "git_dirty": true
+  },
+  "seeds": {
+    "seed": 2026,
+    "split_seed": 1166740473,
+    "init_seed": 111683256,
+    "shuffle_seed": 515503265,
+    "weight_seed": 984849843
+  },
+  "stage1_ckpt_path": "D:\\Desktop\\Cosmo修复\\workspace\\runs\\smoke_v1\\cosmo_pretrain\\cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_sum_tailC_e1_t0_s2026_cf41ddfaef14\\checkpoints\\stage1_last.pth",
+  "stage1_manifest_path": "D:\\Desktop\\Cosmo修复\\workspace\\runs\\smoke_v1\\cosmo_pretrain\\cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_sum_tailC_e1_t0_s2026_cf41ddfaef14\\checkpoints\\stage1_manifest.json",
+  "ckpt_sha256": "f241f805ac96e19cb936be76c5a52ac9dbcf073645a7fabd932740c9499489d7",
+  "beta_qom": [
+    0.5952380952380952,
+    0.4047619047619048
+  ],
+  "qom_space": "input",
+  "final_epoch": {
+    "epoch": 1,
+    "lr": 0.01,
+    "num_steps": 9,
+    "batch_sizes": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      33,
+      32
+    ],
+    "num_samples_seen": 513,
+    "num_unique_records": 513,
+    "mean_batch_loss": 3745.0590549045137,
+    "sample_weighted_loss": 3938.4036591587474,
+    "mean_grad_norm": 805.5680476854592,
+    "max_grad_norm": 6939.298619901875,
+    "non_finite_steps": 0,
+    "first_batch_weights": [
+      0.6966956257820129,
+      0.4453738331794739,
+      0.10087642818689346,
+      0.2504440248012543,
+      0.7783774733543396,
+      0.75034499168396,
+      0.4659937024116516,
+      0.5376138091087341,
+      0.2530364990234375
+    ]
+  }
+}

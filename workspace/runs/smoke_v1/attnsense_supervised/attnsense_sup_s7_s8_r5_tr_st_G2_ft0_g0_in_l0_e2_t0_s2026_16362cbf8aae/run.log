@@ -1,0 +1,4 @@
+[2026-12-27T05:17:45Z] INFO Starting supervised experiment: method=attnsense run_id=attnsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_16362cbf8aae
+[2026-12-27T05:17:50Z] INFO Epoch 1/2 [joint]: train_loss=3.4151 val_acc=0.0370 best_val_ep=1
+[2026-12-27T05:17:52Z] INFO Epoch 2/2 [joint]: train_loss=3.0778 val_acc=0.0370 best_val_ep=1
+[2026-12-27T05:17:56Z] INFO Completed attnsense: selected_val_ep=1 test_top1(C)=0.0372 test_top1(B)=0.0372

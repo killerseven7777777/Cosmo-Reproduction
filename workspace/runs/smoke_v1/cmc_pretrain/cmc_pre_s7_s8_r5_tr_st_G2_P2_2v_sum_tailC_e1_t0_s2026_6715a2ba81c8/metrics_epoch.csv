@@ -1,0 +1,2 @@
+epoch,lr,num_steps,num_samples_seen,num_unique_records,mean_batch_loss,sample_weighted_loss,mean_grad_norm,max_grad_norm,non_finite_steps,first_batch_weights
+1,0.01,9,513,513,3198.3766276041665,3350.976604855781,885.6748674090321,7868.667262224634,0,

@@ -1,0 +1,4 @@
+[2026-12-27T05:17:38Z] INFO Starting supervised experiment: method=deepsense run_id=deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_ac5f1ac83def
+[2026-12-27T05:17:40Z] INFO Epoch 1/2 [joint]: train_loss=3.4154 val_acc=0.0370 best_val_ep=1
+[2026-12-27T05:17:42Z] INFO Epoch 2/2 [joint]: train_loss=3.2545 val_acc=0.0370 best_val_ep=1
+[2026-12-27T05:17:45Z] INFO Completed deepsense: selected_val_ep=1 test_top1(C)=0.0372 test_top1(B)=0.0372

@@ -424,40 +424,61 @@ class ExperimentConfig:
         return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
     def run_id(self) -> str:
-        """Human-readable, collision-free run identifier encoding key factors + SHA-256 digest."""
+        """Compact, Windows MAX_PATH-safe, collision-free run ID encoding key factors + SHA-256."""
         short_hash = self.config_hash()[:12]
+        st_tag = "pre" if self.stage == "pretrain" else "sup"
+        norm_tag = "tr" if self.norm_mode == "train_only" else "pub"
+        proto_map = {"strict": "st", "loose": "ls", "v0_reuse": "v0r"}
+        proto_tag = proto_map.get(self.protocol, self.protocol[:3])
+        arch_tag = (
+            "G2"
+            if (self.rnn_pos == "encoder" and self.rnn_axis == "time")
+            else ("G1" if self.rnn_pos == "encoder" else "G0")
+        )
         parts = [
             self.method,
-            self.stage,
+            st_tag,
             self.split_id,
-            f"lr{self.label_rate}",
-            self.norm_mode,
-            self.protocol,
-            f"{self.rnn_pos}-{self.rnn_axis}",
+            f"r{self.label_rate}",
+            norm_tag,
+            proto_tag,
+            arch_tag,
         ]
         if self.stage == "pretrain":
+            ws_map = {
+                "uniform": "uni",
+                "fixed": "fix",
+                "jitter": "jit",
+                "uniform_per_sample": "ups",
+                "cmc_two_view": "2v",
+            }
+            ws_tag = ws_map.get(str(self.weight_scheme), str(self.weight_scheme)[:4])
+            tail_tag = " tailC".strip() if self.tail_strategy == "redistribute" else "dropA"
             parts.extend(
                 [
                     f"P{self.num_positive}",
-                    str(self.weight_scheme),
-                    f"loss-{self.loss_reduction}",
-                    f"tail-{self.tail_strategy}",
-                    f"ep{self.pretrain_epochs}",
+                    ws_tag,
+                    str(self.loss_reduction),
+                    tail_tag,
+                    f"e{self.pretrain_epochs}",
                 ]
             )
         else:
+            m_map = {"iterative": "it", "finetune": "ft", "v0_mode_switch": "v0m"}
+            m_tag = m_map.get(str(self.sup_train_mode), "sup")
+            q_map = {"input": "in", "feature": "ft", "fixed_v0": "fv0"}
+            q_tag = q_map.get(self.qom_space, self.qom_space[:3])
             parts.extend(
                 [
-                    str(self.sup_train_mode),
-                    f"T{self.iterative_epochs}",
+                    f"{m_tag}{self.iterative_epochs}",
                     f"g{self.guide_flag}",
-                    f"qom-{self.qom_space}",
-                    f"lam{self.lamda:g}",
-                    f"ep{self.sup_epochs}",
+                    q_tag,
+                    f"l{self.lamda:g}",
+                    f"e{self.sup_epochs}",
                 ]
             )
-        parts.extend([f"trial{self.trial_id}", f"seed{self.seed}", short_hash])
-        return "__".join(parts)
+        parts.extend([f"t{self.trial_id}", f"s{self.seed}", short_hash])
+        return "_".join(parts)
 
     def to_dict(self, include_code_version: bool = True) -> Dict[str, Any]:
         payload = asdict(self)
@@ -521,14 +542,7 @@ def build_run_layout(
     else:
         base_root = base_root.resolve()
 
-    run_dir = (
-        base_root
-        / config.method
-        / config.stage
-        / config.split_id
-        / f"label_{config.label_rate}"
-        / config.run_id()
-    )
+    run_dir = base_root / f"{config.method}_{config.stage}" / config.run_id()
     checkpoints_dir = run_dir / "checkpoints"
     artifacts_dir = run_dir / "artifacts"
     return RunLayout(

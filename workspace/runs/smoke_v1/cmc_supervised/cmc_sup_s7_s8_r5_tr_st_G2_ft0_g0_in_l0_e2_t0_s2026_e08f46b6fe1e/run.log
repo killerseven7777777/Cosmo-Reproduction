@@ -1,0 +1,5 @@
+[2026-12-27T05:17:57Z] INFO Starting supervised experiment: method=cmc run_id=cmc_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e2_t0_s2026_e08f46b6fe1e
+[2026-12-27T05:17:58Z] INFO Verified Stage 1 checkpoint: sha256=eba2aded704ed124744668dca352fa64a709d478d6f6a167e3f562e5326fd417
+[2026-12-27T05:18:01Z] INFO Epoch 1/2 [joint]: train_loss=3.3608 val_acc=0.0370 best_val_ep=1
+[2026-12-27T05:18:04Z] INFO Epoch 2/2 [joint]: train_loss=3.1905 val_acc=0.0000 best_val_ep=1
+[2026-12-27T05:18:08Z] INFO Completed cmc: selected_val_ep=1 test_top1(C)=0.0512 test_top1(B)=0.0419

@@ -1,0 +1,2 @@
+epoch,phase,frozen_side,frozen_side_unchanged,encoder_lr,classifier_lr,train_loss,train_top1_acc,val_loss,val_top1_acc,val_macro_f1,val_equal_class_recall,diag_test_loss,diag_test_top1_acc,diag_test_macro_f1,diag_test_equal_class_recall,is_new_val_best
+1,joint,,True,0.001,0.001,3.4303164747026234,0.037037037037037035,3.292188282366152,0.07407407407407407,0.027777777777777776,0.07407407407407407,3.2919327214706775,0.04186046511627907,0.01036419431416826,0.041666666666666664,True

@@ -1,0 +1,1 @@
+{"epoch": 1, "lr": 0.01, "num_steps": 9, "batch_sizes": [64, 64, 64, 64, 64, 64, 64, 33, 32], "num_samples_seen": 513, "num_unique_records": 513, "mean_batch_loss": 3198.3766276041665, "sample_weighted_loss": 3350.976604855781, "mean_grad_norm": 885.6748674090321, "max_grad_norm": 7868.667262224634, "non_finite_steps": 0, "first_batch_weights": null}
