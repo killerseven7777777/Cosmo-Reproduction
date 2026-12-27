@@ -1,4 +1,18 @@
 """Cosmo V1 paper-aligned controlled implementation package."""
+from .checkpoint import (
+    CheckpointIdentityError,
+    Stage1Manifest,
+    extract_clean_state_dict,
+    load_clean_state_dict,
+    load_pure_checkpoint,
+    normalize_state_dict_keys,
+    resolve_explicit_checkpoint_path,
+    save_config_json,
+    save_pure_checkpoint,
+    save_stage1_checkpoint_bundle,
+    unwrap_model,
+    verify_and_load_stage1_checkpoint,
+)
 from .config import (
     CANONICAL_METHODS,
     TWO_STAGE_METHODS,
@@ -49,6 +63,18 @@ from .provenance import (
 )
 
 __all__ = [
+    "CheckpointIdentityError",
+    "Stage1Manifest",
+    "extract_clean_state_dict",
+    "load_clean_state_dict",
+    "load_pure_checkpoint",
+    "normalize_state_dict_keys",
+    "resolve_explicit_checkpoint_path",
+    "save_config_json",
+    "save_pure_checkpoint",
+    "save_stage1_checkpoint_bundle",
+    "unwrap_model",
+    "verify_and_load_stage1_checkpoint",
     "CANONICAL_METHODS",
     "TWO_STAGE_METHODS",
     "ExperimentConfig",
