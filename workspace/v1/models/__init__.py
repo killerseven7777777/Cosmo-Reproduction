@@ -14,7 +14,20 @@ from .backbones import (
     assert_unit_l2_norm,
 )
 
+from .fusion import (
+    IndependentModalityAttention,
+    JointMLPAttentionV0,
+    QualityGuidedFusionClassifier,
+    apply_quality_guidance_eq7,
+    weighted_concat_eq9,
+)
+
 __all__ = [
+    "IndependentModalityAttention",
+    "JointMLPAttentionV0",
+    "QualityGuidedFusionClassifier",
+    "apply_quality_guidance_eq7",
+    "weighted_concat_eq9",
     "DualModalEncoder",
     "DualProjectionHead",
     "FusionAugmentationModule",

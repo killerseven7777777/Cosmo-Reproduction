@@ -57,6 +57,16 @@ from .normalization import (
     fit_normalization_from_arrays,
     fit_normalization_stats,
 )
+from .qom import (
+    ModalityQualityDetail,
+    QoMReport,
+    V0_FIXED_PRIOR,
+    compute_hopkins_statistic,
+    compute_optimal_kmeans_clusters,
+    estimate_dataset_qom,
+    estimate_modality_quality_from_matrices,
+    extract_encoder_features_for_qom,
+)
 from .provenance import (
     BASELINE_SIGNOFF_COMMIT,
     REPO_ROOT,
@@ -120,6 +130,14 @@ __all__ = [
     "compute_channel_stats_ddof0",
     "fit_normalization_from_arrays",
     "fit_normalization_stats",
+    "ModalityQualityDetail",
+    "QoMReport",
+    "V0_FIXED_PRIOR",
+    "compute_hopkins_statistic",
+    "compute_optimal_kmeans_clusters",
+    "estimate_dataset_qom",
+    "estimate_modality_quality_from_matrices",
+    "extract_encoder_features_for_qom",
     "BASELINE_SIGNOFF_COMMIT",
     "REPO_ROOT",
     "SPLITS_ROOT",
