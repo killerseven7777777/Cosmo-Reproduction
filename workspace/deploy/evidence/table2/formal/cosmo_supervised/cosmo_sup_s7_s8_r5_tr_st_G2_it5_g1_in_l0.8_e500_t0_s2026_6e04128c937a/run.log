@@ -1,0 +1,25 @@
+[2026-12-27T08:24:52Z] INFO Starting supervised experiment: method=cosmo run_id=cosmo_sup_s7_s8_r5_tr_st_G2_it5_g1_in_l0.8_e500_t0_s2026_6e04128c937a
+[2026-12-27T08:24:53Z] INFO Verified Stage 1 checkpoint: sha256=09d3c7184bed5eeabd6782656b5d4112245acea4cc3918ffd81c87a55ee9111b
+[2026-12-27T08:24:53Z] INFO Using Stage 1 precomputed QoM (input): beta_qom=(0.49019607843137253, 0.5098039215686274)
+[2026-12-27T08:24:56Z] INFO Epoch 1/500 [encoder]: train_loss=3.2970 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:25:16Z] INFO Epoch 25/500 [encoder]: train_loss=3.2969 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:25:32Z] INFO Epoch 50/500 [classifier]: train_loss=3.2965 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:25:54Z] INFO Epoch 75/500 [encoder]: train_loss=3.2980 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:26:09Z] INFO Epoch 100/500 [classifier]: train_loss=3.2965 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:26:31Z] INFO Epoch 125/500 [encoder]: train_loss=5.5820 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:26:46Z] INFO Epoch 150/500 [classifier]: train_loss=3.2964 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:27:08Z] INFO Epoch 175/500 [encoder]: train_loss=6.3893 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:27:23Z] INFO Epoch 200/500 [classifier]: train_loss=3.2963 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:27:44Z] INFO Epoch 225/500 [encoder]: train_loss=10.2713 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:28:00Z] INFO Epoch 250/500 [classifier]: train_loss=3.2962 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:28:21Z] INFO Epoch 275/500 [encoder]: train_loss=7.9073 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:28:38Z] INFO Epoch 300/500 [classifier]: train_loss=3.2962 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:29:00Z] INFO Epoch 325/500 [encoder]: train_loss=7.6894 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:29:15Z] INFO Epoch 350/500 [classifier]: train_loss=3.2962 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:29:37Z] INFO Epoch 375/500 [encoder]: train_loss=7.3462 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:29:52Z] INFO Epoch 400/500 [classifier]: train_loss=3.2960 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:30:13Z] INFO Epoch 425/500 [encoder]: train_loss=10.3796 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:30:28Z] INFO Epoch 450/500 [classifier]: train_loss=3.2961 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:30:50Z] INFO Epoch 475/500 [encoder]: train_loss=10.7584 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:31:05Z] INFO Epoch 500/500 [classifier]: train_loss=3.2960 val_acc=0.0370 best_val_ep=1
+[2026-12-27T08:31:07Z] INFO Completed cosmo: selected_val_ep=1 test_top1(C)=0.0372 test_top1(B)=0.0372

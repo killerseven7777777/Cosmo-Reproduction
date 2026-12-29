@@ -1,0 +1,6 @@
+{
+    "source_commit": "42935fb085485a2dfc7965e7096a67943f3ee9c2",
+    "seed_lock_sha256": "a59161f3ae3ad0bfa793d30c1927bd9d3add75405c9d0d7b69b7b4ba324e8907",
+    "epoch_archive_sha256": "d329a325c033de0861b115a62ca9dc2c2cbb3331575eedf029e38878011ee2fb",
+    "diagnostic_checkpoint_sha256": "392e7d349bbc14d0642ad7d5be0abace67915983faf7101a650e986901789487"
+}
