@@ -1,0 +1,12 @@
+{
+    "trial": 0,
+    "strategy": "augmented_gated",
+    "best_epoch": 250,
+    "last_epoch": 500,
+    "best_ckpt_sha256": "aa1206abbcf58c038782dbdf01ac846acdb4c5aad7c10e11b2f918c0f71f4c60",
+    "last_ckpt_sha256": "2f852069d810204fe254bd976c00fba3feace88c92a678b95e9770be37cc0866",
+    "best_val_hits": 19,
+    "validation_sha256": "9b3f710f9e785b326aa6b5ee46236562cf31f71c4c0e8e96ba3536b125f55a96",
+    "stage1_sha256": "03c45da48e48c8e753cf3588847f269358a3598067dcf14f783b03b034ca112d",
+    "config_sha256": "1aeaa4d71c515339f40dd484246619bae84d0571039ca4ddeddfcfcb6ff22490"
+}

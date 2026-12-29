@@ -1,0 +1,67 @@
+{
+    "base_seed": 2026,
+    "trials": [
+        {
+            "trial_id": 0,
+            "seed": 2026,
+            "split_seed": 1166740473,
+            "init_seed": 111683256,
+            "shuffle_seed": 515503265,
+            "weight_seed": 984849843
+        },
+        {
+            "trial_id": 1,
+            "seed": 2026,
+            "split_seed": 1444772042,
+            "init_seed": 536428687,
+            "shuffle_seed": 1894416552,
+            "weight_seed": 1805657039
+        },
+        {
+            "trial_id": 2,
+            "seed": 2026,
+            "split_seed": 1884544640,
+            "init_seed": 96431159,
+            "shuffle_seed": 76298309,
+            "weight_seed": 443059256
+        },
+        {
+            "trial_id": 3,
+            "seed": 2026,
+            "split_seed": 2004117021,
+            "init_seed": 1590280912,
+            "shuffle_seed": 1928853620,
+            "weight_seed": 1720580931
+        },
+        {
+            "trial_id": 4,
+            "seed": 2026,
+            "split_seed": 1681306644,
+            "init_seed": 137612818,
+            "shuffle_seed": 1599109132,
+            "weight_seed": 1024275562
+        }
+    ],
+    "manifests": [
+        {
+            "path": "trial_0/split_manifest.json",
+            "sha256": "14383d52de01dac6c64ab64e1fa2ad5799da060592919743ef5566a4ca65856a"
+        },
+        {
+            "path": "trial_1/split_manifest.json",
+            "sha256": "db95b6497be6b7ebd1404614764464ff1e0349727fa4bf9d31992d93696b8236"
+        },
+        {
+            "path": "trial_2/split_manifest.json",
+            "sha256": "e3ebb9e9055f215ae116bd08cd95cd9eb1a7f2d784c022f57d5d7cdc32b31abb"
+        },
+        {
+            "path": "trial_3/split_manifest.json",
+            "sha256": "9d59080b12310da0beb1ec2b23fc0888d3a053d4a68bbaa9cc5721e2ab700558"
+        },
+        {
+            "path": "trial_4/split_manifest.json",
+            "sha256": "c78acdf55b124149063c9f6e7f598dc76fe1e0faec98ffb502ab8aad732867e0"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "archive": "cosmo_missing_smoke_42935fb_20261228.tar",
+    "bytes": 3106990080,
+    "sha256": "0411df01c9983d55efc15c6037de4fb4113ef3f931dc7677bedc89d1883e6413",
+    "format": "six independent gzip byte ranges, numbered in original order",
+    "parts": [
+        {
+            "name": "cosmo_missing_42935fb_part01.bin",
+            "bytes": 476676926,
+            "sha256": "a01429a0d827a9d1a1ef375059026e8e4fbcbed875648c737b55f9cb48c3d21c",
+            "decoded_bytes": 517831680
+        },
+        {
+            "name": "cosmo_missing_42935fb_part02.bin",
+            "bytes": 475799450,
+            "sha256": "7d31a11aed610f99eb5f7d7abf7adf60d91b2a8744abf4a6d309605d186e83d9",
+            "decoded_bytes": 517831680
+        },
+        {
+            "name": "cosmo_missing_42935fb_part03.bin",
+            "bytes": 475807378,
+            "sha256": "edf27c662347e1297e5f6609b633c149f6826a0db2bd24c637ea30088732c10f",
+            "decoded_bytes": 517831680
+        },
+        {
+            "name": "cosmo_missing_42935fb_part04.bin",
+            "bytes": 475797669,
+            "sha256": "36b684a197f6768a2e844dbe5da916537eb80a3aac98a3259a8f1682f218b775",
+            "decoded_bytes": 517831680
+        },
+        {
+            "name": "cosmo_missing_42935fb_part05.bin",
+            "bytes": 475798299,
+            "sha256": "c40efa8c5f9a3690c3168fa8a936056dd63a466090350ce6a9e196b014317da2",
+            "decoded_bytes": 517831680
+        },
+        {
+            "name": "cosmo_missing_42935fb_part06.bin",
+            "bytes": 475806610,
+            "sha256": "d5fa54cb9f6746c19451f529a60fb76d72e6de759b8642c76575a4c41f36f83f",
+            "decoded_bytes": 517831680
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "trial": 1,
+    "method": "skeleton_only",
+    "best_epoch": 36,
+    "best_val_hits": 7,
+    "last_epoch": 500,
+    "best_ckpt_sha256": "70e65aa25325b86169adb8f2e8b26406f0b14d3bacbf61e60e178e6681191c11",
+    "last_ckpt_sha256": "d00ffacc5d9db29ef2d2a5dcc8e724e31c04e421a15371e491f46cc56e3889c1",
+    "validation_sha256": "a696985f2fc354554b4892e9d503b3f8a2d2b7a787e14a3d89701e7c309b162f",
+    "config_sha256": "f2d7a4a6dd43b9287e21b8836d07592eee0485522dff51825458a198702f64d3"
+}

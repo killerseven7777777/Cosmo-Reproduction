@@ -1,0 +1,57 @@
+{
+  "run_id": "cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_mean_tailC_e300_t3_s2026_0cb431b67da3",
+  "method": "cosmo",
+  "stage": "pretrain",
+  "status": "completed",
+  "elapsed_sec": 30.685959339141846,
+  "code_version": {
+    "upstream_commit": "7f6d849743b68d5b326834dea53c6b203b8a55f5",
+    "baseline_signoff_commit": "16d128c6ff63b532cb4a0484d1c73021926f9f3e",
+    "git_commit": "unknown",
+    "git_branch": "unknown",
+    "git_dirty": false
+  },
+  "seeds": {
+    "seed": 2026,
+    "split_seed": 2004117021,
+    "init_seed": 1590280912,
+    "shuffle_seed": 1928853620,
+    "weight_seed": 1720580931
+  },
+  "stage1_ckpt_path": "/root/sj-tmp/cosmo-missing-smoke-42935fb-20261228/workspace/runs/course_subset_20261229/trial_3/pretrain/cosmo_pretrain/cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_mean_tailC_e300_t3_s2026_0cb431b67da3/checkpoints/stage1_last.pth",
+  "stage1_manifest_path": "/root/sj-tmp/cosmo-missing-smoke-42935fb-20261228/workspace/runs/course_subset_20261229/trial_3/pretrain/cosmo_pretrain/cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_mean_tailC_e300_t3_s2026_0cb431b67da3/checkpoints/stage1_manifest.json",
+  "ckpt_sha256": "c8431ea311b8d95f70d062d306d222b1aa8f901876168a76f112bb127922dd48",
+  "beta_qom": [
+    0.5,
+    0.5
+  ],
+  "qom_space": "input",
+  "final_epoch": {
+    "epoch": 300,
+    "lr": 0.01,
+    "num_steps": 3,
+    "batch_sizes": [
+      64,
+      64,
+      39
+    ],
+    "num_samples_seen": 167,
+    "num_unique_records": 167,
+    "mean_batch_loss": 2.0962886015574136,
+    "sample_weighted_loss": 2.09622684353126,
+    "mean_grad_norm": 0.2634138830605721,
+    "max_grad_norm": 0.3339497553296897,
+    "non_finite_steps": 0,
+    "first_batch_weights": [
+      0.5331304669380188,
+      0.13188715279102325,
+      0.4568820595741272,
+      0.5462577939033508,
+      0.5206975340843201,
+      0.6683655977249146,
+      0.5661188960075378,
+      0.26294198632240295,
+      0.7243350148200989
+    ]
+  }
+}

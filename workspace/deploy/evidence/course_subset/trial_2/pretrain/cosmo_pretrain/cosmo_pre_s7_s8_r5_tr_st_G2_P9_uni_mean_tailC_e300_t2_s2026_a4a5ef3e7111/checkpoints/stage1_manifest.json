@@ -1,0 +1,37 @@
+{
+  "schema": "cosmo_v1_stage1_manifest",
+  "method": "cosmo",
+  "dataset": "UTD-MHAD",
+  "split_id": "s7_s8",
+  "protocol": "strict",
+  "norm_mode": "train_only",
+  "label_rate": 5,
+  "trial_id": 2,
+  "seed": 2026,
+  "split_seed": 1884544640,
+  "selected_actions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "unlabel_ids_sha256": "304630db0d10d05aaaef856c06e55fa7f867b1ecbe60d25620600fb7fccaaa77",
+  "norm_stats_sha256": "7d5e1cce4d83a2dbe184ea5c041326bf84aefb5983a10d2ff121271358887fcf",
+  "encoder_arch": "G2_encoder_time_gru120x2",
+  "ckpt_filename": "stage1_last.pth",
+  "ckpt_sha256": "d833bbbf5d4f44a42d3a71cbd63505de68b86d0deff6f2181e3386406555d300",
+  "epochs_completed": 300,
+  "qom_space": "input",
+  "beta_qom": [
+    0.5,
+    0.5
+  ]
+}

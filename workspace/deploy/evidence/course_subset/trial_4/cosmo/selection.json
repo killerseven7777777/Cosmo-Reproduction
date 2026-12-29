@@ -1,0 +1,11 @@
+{
+    "trial": 4,
+    "method": "cosmo",
+    "best_epoch": 78,
+    "best_val_hits": 7,
+    "last_epoch": 500,
+    "best_ckpt_sha256": "dce429c70fef1ebdd99b1cd37760e6d77976f82873ef62a084c248c7634c5bc1",
+    "last_ckpt_sha256": "46624097dc77de362ea949f26c871598ac56ea03d7d7a91713411123f44e75bc",
+    "validation_sha256": "9d0b47d3c4c7eb32d539462c03e018c8e5e3d13e3f527445637edd4862fecc38",
+    "config_sha256": "f63d3d72e67fb030691fcec42efa24db62f21f6520b0690db1f8e83a4bf5c915"
+}

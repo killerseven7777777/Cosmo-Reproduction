@@ -1,0 +1,9 @@
+{
+    "smoke": false,
+    "trials": 5,
+    "pretrainings": 5,
+    "trainings": 20,
+    "evaluations": 40,
+    "selection_lock_sha256": "6f4bb845994952547fe131b05b202df3605a5efdcc48b79044c14d44748cdd92",
+    "seconds": 2088.2828971799463
+}

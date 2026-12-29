@@ -1,0 +1,11 @@
+{
+    "trial": 4,
+    "method": "deepsense",
+    "best_epoch": 34,
+    "best_val_hits": 4,
+    "last_epoch": 500,
+    "best_ckpt_sha256": "02cd8d29415d75808f669a63972bcbc29c601a8908daa99870e3971adb6f5037",
+    "last_ckpt_sha256": "4e41a3179bafd52a4d36f2af9d29f4a4c2ab6c729f92d7e04a746af45141ed45",
+    "validation_sha256": "b2d1c134ffc0517a2462a04845f7de5440bcae1d44e87747a1b8a9d68683b393",
+    "config_sha256": "52910c53163ccbeb0ed6259eb165e00262bc558dd97379d3092d4180e4815460"
+}
