@@ -1,0 +1,34 @@
+[2026-12-28T06:18:02Z] INFO Starting supervised experiment: method=skeleton_only run_id=skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_28efa81963c9
+[2026-12-28T06:18:02Z] INFO Epoch 1/500 [joint]: train_loss=3.3758 val_acc=0.0370 best_val_ep=1
+[2026-12-28T06:18:03Z] INFO Epoch 10/500 [joint]: train_loss=2.7950 val_acc=0.0741 best_val_ep=10
+[2026-12-28T06:18:03Z] INFO Epoch 11/500 [joint]: train_loss=2.6664 val_acc=0.1481 best_val_ep=11
+[2026-12-28T06:18:04Z] INFO Epoch 12/500 [joint]: train_loss=2.7137 val_acc=0.1852 best_val_ep=12
+[2026-12-28T06:18:04Z] INFO Epoch 13/500 [joint]: train_loss=2.5558 val_acc=0.3333 best_val_ep=13
+[2026-12-28T06:18:05Z] INFO Epoch 21/500 [joint]: train_loss=1.9660 val_acc=0.3704 best_val_ep=21
+[2026-12-28T06:18:05Z] INFO Epoch 22/500 [joint]: train_loss=1.8890 val_acc=0.4444 best_val_ep=22
+[2026-12-28T06:18:05Z] INFO Epoch 25/500 [joint]: train_loss=1.7261 val_acc=0.3333 best_val_ep=22
+[2026-12-28T06:18:05Z] INFO Epoch 28/500 [joint]: train_loss=1.5991 val_acc=0.4815 best_val_ep=28
+[2026-12-28T06:18:05Z] INFO Epoch 30/500 [joint]: train_loss=1.5089 val_acc=0.5185 best_val_ep=30
+[2026-12-28T06:18:07Z] INFO Epoch 50/500 [joint]: train_loss=0.8809 val_acc=0.4815 best_val_ep=30
+[2026-12-28T06:18:09Z] INFO Epoch 75/500 [joint]: train_loss=0.5073 val_acc=0.4074 best_val_ep=30
+[2026-12-28T06:18:11Z] INFO Epoch 100/500 [joint]: train_loss=0.3889 val_acc=0.4815 best_val_ep=30
+[2026-12-28T06:18:13Z] INFO Epoch 125/500 [joint]: train_loss=0.2571 val_acc=0.5185 best_val_ep=30
+[2026-12-28T06:18:14Z] INFO Epoch 140/500 [joint]: train_loss=0.2111 val_acc=0.5556 best_val_ep=140
+[2026-12-28T06:18:15Z] INFO Epoch 150/500 [joint]: train_loss=0.1780 val_acc=0.5185 best_val_ep=140
+[2026-12-28T06:18:17Z] INFO Epoch 175/500 [joint]: train_loss=0.1695 val_acc=0.5556 best_val_ep=140
+[2026-12-28T06:18:17Z] INFO Epoch 178/500 [joint]: train_loss=0.1568 val_acc=0.5926 best_val_ep=178
+[2026-12-28T06:18:19Z] INFO Epoch 200/500 [joint]: train_loss=0.1294 val_acc=0.5556 best_val_ep=178
+[2026-12-28T06:18:21Z] INFO Epoch 225/500 [joint]: train_loss=0.1029 val_acc=0.5926 best_val_ep=178
+[2026-12-28T06:18:22Z] INFO Epoch 239/500 [joint]: train_loss=0.1096 val_acc=0.6296 best_val_ep=239
+[2026-12-28T06:18:23Z] INFO Epoch 250/500 [joint]: train_loss=0.1003 val_acc=0.5926 best_val_ep=239
+[2026-12-28T06:18:25Z] INFO Epoch 275/500 [joint]: train_loss=0.0822 val_acc=0.6296 best_val_ep=239
+[2026-12-28T06:18:27Z] INFO Epoch 300/500 [joint]: train_loss=0.0815 val_acc=0.6296 best_val_ep=239
+[2026-12-28T06:18:29Z] INFO Epoch 325/500 [joint]: train_loss=0.0646 val_acc=0.6296 best_val_ep=239
+[2026-12-28T06:18:31Z] INFO Epoch 350/500 [joint]: train_loss=0.0543 val_acc=0.6296 best_val_ep=239
+[2026-12-28T06:18:33Z] INFO Epoch 375/500 [joint]: train_loss=0.0481 val_acc=0.6296 best_val_ep=239
+[2026-12-28T06:18:35Z] INFO Epoch 400/500 [joint]: train_loss=0.0566 val_acc=0.5926 best_val_ep=239
+[2026-12-28T06:18:37Z] INFO Epoch 425/500 [joint]: train_loss=0.0564 val_acc=0.6296 best_val_ep=239
+[2026-12-28T06:18:39Z] INFO Epoch 450/500 [joint]: train_loss=0.0435 val_acc=0.6296 best_val_ep=239
+[2026-12-28T06:18:40Z] INFO Epoch 475/500 [joint]: train_loss=0.0420 val_acc=0.6296 best_val_ep=239
+[2026-12-28T06:18:42Z] INFO Epoch 500/500 [joint]: train_loss=0.0409 val_acc=0.6296 best_val_ep=239
+[2026-12-28T06:18:42Z] INFO Completed skeleton_only: selected_val_ep=239 test_top1(C)=0.4140 test_top1(B)=0.4419

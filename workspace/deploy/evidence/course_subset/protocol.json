@@ -1,0 +1,69 @@
+{
+    "experiment": "course_subset_a1_a12_s1_s4_to_s7_s8_v2_loss_mean",
+    "smoke": false,
+    "trials": 5,
+    "methods": [
+        "imu_only",
+        "skeleton_only",
+        "deepsense",
+        "cosmo"
+    ],
+    "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+    ],
+    "train_subjects": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+    ],
+    "test_subjects": [
+        "s7",
+        "s8"
+    ],
+    "counts": {
+        "supervised": 12,
+        "validation": 12,
+        "unlabeled": 167,
+        "test": 96
+    },
+    "selections": {
+        "B": "last epoch",
+        "C": "highest validation Top-1, earliest tie"
+    },
+    "torch": "2.5.1",
+    "cuda": "12.4",
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_sha256": {
+        "course_subset.py": "3de528438ba52cf5cd03203ec3abf23f5dbadcdb08f2b70c27479d2861489b03",
+        "__init__.py": "9f1bf25f648daaaa72d8c45960b3817a0e7d8c8451cc92299a97ea2dedef7505",
+        "checkpoint.py": "b7d880609dd19547b74033133606582e30632e15aee617f07217d530bde85bae",
+        "config.py": "32e62fceb1680c856c6fb13622f023f7d02a75e485ea5cf607673c1df12237bb",
+        "contrastive.py": "0b5c3b84d9af79c08d5593698e0a4968a1d9ba8596619828a41c35578c6a01ed",
+        "data.py": "5565c0d63ecd776d071c4d243d2a3ded5b039c86e8120b04e093d5f17c96ef28",
+        "evaluation.py": "51e2efe3069889d19ca9c22deab38bdff76520643164cf1777cafa68fc9657c5",
+        "missing_batch.py": "9fa869a141e0d60e96089896909b056a3ec596f3edede4114e12315bff04b859",
+        "missing_modalities.py": "d5afcdc74d3b63bbbf5ee9c7974203ea5cf1142b57fdd8b7a6c04a491bfbca26",
+        "models/__init__.py": "c1914cfd4d9424b9e03703f916a2f3c4912ff6bbbc8521b8b1740baf37603e44",
+        "models/backbones.py": "278259af9033e77f738b34135b68591d2374e719074d602dd151cc799613aeca",
+        "models/fusion.py": "67e82090e5f6e237989f18ea072c287ace5e012a9da80906128b764c03b4f5fc",
+        "models/methods.py": "337c2d11c7d86f574eae0bc28388511888b5cf8cba2b91e05fdc36d50d8287fe",
+        "normalization.py": "acc98b2d5748323ebe2d6301c2ff878086742f6b30766c88b429c687d8fcf73c",
+        "provenance.py": "79957128a1ae0fb8535b1ec7a60fd2414a59f3a8d534a8ec3784984e16ff9e95",
+        "qom.py": "5ab7ab7092849f57fb2a33b790fd03d07eef8a748acdce879a01fefa8ed920a4",
+        "runner.py": "4cd3226e3ad410f6d46b126a24cc5c08428baa8766a9a80331d34f8e3b175e7c",
+        "smoke_test.py": "93ae8bec6430f58fe4286fa2dc2a0f70ec1c715785600eb392c01d54fdabcda0",
+        "training.py": "859752bc56b17d201fa5f19e1903369b4447b37e088a783e1101b22b1d23c175"
+    }
+}

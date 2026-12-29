@@ -242,7 +242,7 @@ class QualityGuidedFusionClassifier(nn.Module):
         self._beta_qom = (q0 / s, q1 / s)
 
     def forward(
-        self, z_imu: torch.Tensor, z_skel: torch.Tensor
+        self, z_imu: torch.Tensor, z_skel: torch.Tensor, *, available_only: Optional[int] = None
     ) -> Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
         bsz = z_imu.size(0)
         if self.training and bsz < 2:
@@ -257,6 +257,12 @@ class QualityGuidedFusionClassifier(nn.Module):
             lamda=self.lamda,
             beta_qom=self._beta_qom,
         )
+        if available_only is not None:
+            if available_only not in (0, 1):
+                raise ValueError("可用模态必须为IMU（0）或骨架（1）。")
+            # 可用侧归一后恒为1；保留原权重的零梯度路径。
+            mask = beta_final.new_tensor((1, 0) if available_only == 0 else (0, 1))
+            beta_final = beta_final * 0 + mask
 
         if self.post_gru is not None:
             # G0 channel-wise weighted concat (B, 16, 472) || (B, 16, 168) -> (B, 16, 640)

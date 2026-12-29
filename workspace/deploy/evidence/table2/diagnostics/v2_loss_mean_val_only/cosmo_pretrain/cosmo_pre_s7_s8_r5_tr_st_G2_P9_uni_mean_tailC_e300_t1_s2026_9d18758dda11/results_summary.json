@@ -1,0 +1,63 @@
+{
+  "run_id": "cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_mean_tailC_e300_t1_s2026_9d18758dda11",
+  "method": "cosmo",
+  "stage": "pretrain",
+  "status": "completed",
+  "elapsed_sec": 100.58195757865906,
+  "code_version": {
+    "upstream_commit": "7f6d849743b68d5b326834dea53c6b203b8a55f5",
+    "baseline_signoff_commit": "16d128c6ff63b532cb4a0484d1c73021926f9f3e",
+    "git_commit": "unknown",
+    "git_branch": "unknown",
+    "git_dirty": false
+  },
+  "seeds": {
+    "seed": 2026,
+    "split_seed": 1444772042,
+    "init_seed": 536428687,
+    "shuffle_seed": 1894416552,
+    "weight_seed": 1805657039
+  },
+  "stage1_ckpt_path": "/root/sj-tmp/utd-table2-42935fb/cosmo-42935fb/workspace/runs/table2_v1/diagnostics/v2_loss_mean_val_only/cosmo_pretrain/cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_mean_tailC_e300_t1_s2026_9d18758dda11/checkpoints/stage1_last.pth",
+  "stage1_manifest_path": "/root/sj-tmp/utd-table2-42935fb/cosmo-42935fb/workspace/runs/table2_v1/diagnostics/v2_loss_mean_val_only/cosmo_pretrain/cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_mean_tailC_e300_t1_s2026_9d18758dda11/checkpoints/stage1_manifest.json",
+  "ckpt_sha256": "fc8b725678b5d6d22972c555f830e1f8c03b31b2454425804c1cb79c21c4315a",
+  "beta_qom": [
+    0.5,
+    0.5
+  ],
+  "qom_space": "input",
+  "final_epoch": {
+    "epoch": 300,
+    "lr": 0.01,
+    "num_steps": 9,
+    "batch_sizes": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      33,
+      32
+    ],
+    "num_samples_seen": 513,
+    "num_unique_records": 513,
+    "mean_batch_loss": 2.107744057973226,
+    "sample_weighted_loss": 2.1075390193894594,
+    "mean_grad_norm": 0.4790941245740711,
+    "max_grad_norm": 0.8106951102010642,
+    "non_finite_steps": 0,
+    "first_batch_weights": [
+      0.3484591543674469,
+      0.2917923927307129,
+      0.6580190658569336,
+      0.6212436556816101,
+      0.5024899244308472,
+      0.481807142496109,
+      0.5679822564125061,
+      0.25715890526771545,
+      0.19389304518699646
+    ]
+  }
+}

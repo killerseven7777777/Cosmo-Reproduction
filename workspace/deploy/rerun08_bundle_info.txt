@@ -1,0 +1,9 @@
+bundle: cosmo-rerun08-42935fb.tar.gz
+local_path: [原本机临时路径省略]
+bytes: 10480659
+sha256: 5c13d552846b37ce968fa0d7a08c45035e7c0ad300b65eab43c098f970439a75
+members: 1783
+top_level: cosmo-42935fb/
+contents: workspace/v1 + workspace/splits (24 tracked files at 42935fb), Cosmo UTD data split-6-2 (1722 files), locked_inputs (6 files), rerun08_inputs (15 runs x config.json + normalization_stats.json), workspace/rerun08.py (source: workspace/deploy/table2-rerun08.py)
+script_bytes: 14898
+script_sha256: 61a3782431db1f01a13563a578a4dc50be58bc8e085c2b4c8d22a4d66477a6b8

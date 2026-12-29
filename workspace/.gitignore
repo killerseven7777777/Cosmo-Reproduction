@@ -3,3 +3,6 @@ __pycache__/
 *$py.class
 .pytest_cache/
 runs/**/*.pth
+runs/missing_inputs_*/
+runs/missing_smoke_*/
+runs/missing_full_*/

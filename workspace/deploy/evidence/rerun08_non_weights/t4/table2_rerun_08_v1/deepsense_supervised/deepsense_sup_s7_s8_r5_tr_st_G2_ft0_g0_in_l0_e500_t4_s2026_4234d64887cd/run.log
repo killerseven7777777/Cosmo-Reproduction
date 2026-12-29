@@ -1,0 +1,31 @@
+[2026-12-28T06:24:27Z] INFO Starting supervised experiment: method=deepsense run_id=deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_4234d64887cd
+[2026-12-28T06:24:28Z] INFO Epoch 1/500 [joint]: train_loss=3.4463 val_acc=0.0370 best_val_ep=1
+[2026-12-28T06:24:30Z] INFO Epoch 7/500 [joint]: train_loss=1.9871 val_acc=0.0741 best_val_ep=7
+[2026-12-28T06:24:31Z] INFO Epoch 9/500 [joint]: train_loss=1.7338 val_acc=0.1111 best_val_ep=9
+[2026-12-28T06:24:32Z] INFO Epoch 10/500 [joint]: train_loss=1.5472 val_acc=0.1852 best_val_ep=10
+[2026-12-28T06:24:34Z] INFO Epoch 14/500 [joint]: train_loss=1.2117 val_acc=0.2222 best_val_ep=14
+[2026-12-28T06:24:35Z] INFO Epoch 16/500 [joint]: train_loss=1.1089 val_acc=0.2593 best_val_ep=16
+[2026-12-28T06:24:39Z] INFO Epoch 25/500 [joint]: train_loss=0.8130 val_acc=0.2222 best_val_ep=16
+[2026-12-28T06:24:45Z] INFO Epoch 50/500 [joint]: train_loss=0.4441 val_acc=0.2593 best_val_ep=16
+[2026-12-28T06:24:48Z] INFO Epoch 75/500 [joint]: train_loss=0.2874 val_acc=0.2593 best_val_ep=16
+[2026-12-28T06:24:49Z] INFO Epoch 81/500 [joint]: train_loss=0.2559 val_acc=0.2963 best_val_ep=81
+[2026-12-28T06:24:52Z] INFO Epoch 100/500 [joint]: train_loss=0.2176 val_acc=0.2963 best_val_ep=81
+[2026-12-28T06:24:55Z] INFO Epoch 125/500 [joint]: train_loss=0.1659 val_acc=0.2593 best_val_ep=81
+[2026-12-28T06:24:58Z] INFO Epoch 150/500 [joint]: train_loss=0.1487 val_acc=0.2593 best_val_ep=81
+[2026-12-28T06:25:02Z] INFO Epoch 175/500 [joint]: train_loss=0.1180 val_acc=0.2963 best_val_ep=81
+[2026-12-28T06:25:05Z] INFO Epoch 200/500 [joint]: train_loss=0.0998 val_acc=0.2593 best_val_ep=81
+[2026-12-28T06:25:08Z] INFO Epoch 223/500 [joint]: train_loss=0.0999 val_acc=0.3333 best_val_ep=223
+[2026-12-28T06:25:08Z] INFO Epoch 225/500 [joint]: train_loss=0.0998 val_acc=0.2593 best_val_ep=223
+[2026-12-28T06:25:12Z] INFO Epoch 250/500 [joint]: train_loss=0.0744 val_acc=0.2963 best_val_ep=223
+[2026-12-28T06:25:15Z] INFO Epoch 268/500 [joint]: train_loss=0.0756 val_acc=0.3704 best_val_ep=268
+[2026-12-28T06:25:15Z] INFO Epoch 275/500 [joint]: train_loss=0.0766 val_acc=0.2963 best_val_ep=268
+[2026-12-28T06:25:18Z] INFO Epoch 300/500 [joint]: train_loss=0.0601 val_acc=0.2963 best_val_ep=268
+[2026-12-28T06:25:21Z] INFO Epoch 325/500 [joint]: train_loss=0.0612 val_acc=0.2963 best_val_ep=268
+[2026-12-28T06:25:25Z] INFO Epoch 350/500 [joint]: train_loss=0.0569 val_acc=0.3333 best_val_ep=268
+[2026-12-28T06:25:28Z] INFO Epoch 375/500 [joint]: train_loss=0.0540 val_acc=0.2963 best_val_ep=268
+[2026-12-28T06:25:31Z] INFO Epoch 400/500 [joint]: train_loss=0.0474 val_acc=0.3704 best_val_ep=268
+[2026-12-28T06:25:34Z] INFO Epoch 425/500 [joint]: train_loss=0.0427 val_acc=0.3333 best_val_ep=268
+[2026-12-28T06:25:37Z] INFO Epoch 450/500 [joint]: train_loss=0.0405 val_acc=0.3704 best_val_ep=268
+[2026-12-28T06:25:40Z] INFO Epoch 475/500 [joint]: train_loss=0.0368 val_acc=0.3333 best_val_ep=268
+[2026-12-28T06:25:43Z] INFO Epoch 500/500 [joint]: train_loss=0.0356 val_acc=0.3333 best_val_ep=268
+[2026-12-28T06:25:44Z] INFO Completed deepsense: selected_val_ep=268 test_top1(C)=0.3953 test_top1(B)=0.4093

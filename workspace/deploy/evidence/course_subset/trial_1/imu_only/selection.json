@@ -1,0 +1,11 @@
+{
+    "trial": 1,
+    "method": "imu_only",
+    "best_epoch": 31,
+    "best_val_hits": 4,
+    "last_epoch": 500,
+    "best_ckpt_sha256": "03a4ff641fb34fbac69c44e61cf133b284ab58c150a104f22dcfdd5d6b48f1c0",
+    "last_ckpt_sha256": "8279fdf1be456e6d94cb318c16832858b1389c9dcd31823993546b4b8f968147",
+    "validation_sha256": "03f0c58d8d1949b29351ae05239150a63a909af4bed379263eeaaaa846a3ad9b",
+    "config_sha256": "bbee10cd51ad6f9f5b0a45d6074d03dce7637da713931b1799dc4090a181e06a"
+}

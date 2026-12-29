@@ -1,0 +1,12 @@
+{
+    "trial": 0,
+    "strategy": "early",
+    "best_epoch": 86,
+    "last_epoch": 500,
+    "best_ckpt_sha256": "42287603ba1a102aaa2aff7ed7da69f6dec70678886e725108cbf70b5b25d10a",
+    "last_ckpt_sha256": "0a1fa7918f07f1e8c1ec58b794d9ebd9844abe761df2e91d53a043b5125dd2bc",
+    "best_val_hits": 18,
+    "validation_sha256": "8dd11927eb5e7aca4f0ae9e4b6c66f9f861158bea75b500ce0dc43c00888fb06",
+    "stage1_sha256": "03c45da48e48c8e753cf3588847f269358a3598067dcf14f783b03b034ca112d",
+    "config_sha256": "782dac24bf34f1f6f4897aab12e54dfa121f1462c0d585b0b458f2ca0e7bba5e"
+}

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import hashlib
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import torch
 import torch.nn as nn
@@ -192,6 +192,8 @@ def run_supervised_epoch(
     epoch: int,
     device: torch.device,
     verify_freeze_hash: bool = True,
+    *,
+    objective: Optional[Callable[..., Tuple[torch.Tensor, torch.Tensor]]] = None,
 ) -> Dict[str, Any]:
     """
     Execute one supervised epoch under 'iterative' (true freeze, T01), 'finetune' (joint, T03/T04),
@@ -256,9 +258,13 @@ def run_supervised_epoch(
         bsz = int(labels.size(0))
         batch_sizes.append(bsz)
 
-        outputs = model(x_imu, x_skel)
-        logits = outputs[0] if isinstance(outputs, tuple) else outputs
-        loss = criterion(logits, labels)
+        if objective is None:
+            outputs = model(x_imu, x_skel)
+            logits = outputs[0] if isinstance(outputs, tuple) else outputs
+            loss = criterion(logits, labels)
+        else:
+            # 扩展仍复用原有优化器、冻结检查和更新次数，准确率记录完整输入。
+            logits, loss = objective(model, x_imu, x_skel, labels, criterion)
         if not torch.isfinite(loss):
             raise ValueError(f"Non-finite supervised training loss at epoch {epoch}.")
 

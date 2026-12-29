@@ -1,0 +1,9 @@
+{
+    "checkpoint": "trial_1/pretrain/cosmo_pretrain/cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_mean_tailC_e300_t1_s2026_b6f191a76ee3/checkpoints/stage1_last.pth",
+    "sha256": "bbb06201af49785a78f185bf0f8adabdc4458668c43a8f20a079c821c82ce16b",
+    "epoch": 300,
+    "beta_qom": [
+        0.5,
+        0.5
+    ]
+}

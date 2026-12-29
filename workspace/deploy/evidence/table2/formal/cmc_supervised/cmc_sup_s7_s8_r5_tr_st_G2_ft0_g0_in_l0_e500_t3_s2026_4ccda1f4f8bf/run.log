@@ -1,0 +1,25 @@
+[2026-12-27T10:33:12Z] INFO Starting supervised experiment: method=cmc run_id=cmc_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_4ccda1f4f8bf
+[2026-12-27T10:33:13Z] INFO Verified Stage 1 checkpoint: sha256=280759bdaf828f3577f245535605fad31f29e549ee7202c318afeee791bea930
+[2026-12-27T10:33:14Z] INFO Epoch 1/500 [joint]: train_loss=3.3015 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:18Z] INFO Epoch 25/500 [joint]: train_loss=3.2879 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:21Z] INFO Epoch 50/500 [joint]: train_loss=3.2957 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:24Z] INFO Epoch 75/500 [joint]: train_loss=3.2936 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:27Z] INFO Epoch 100/500 [joint]: train_loss=3.3025 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:31Z] INFO Epoch 125/500 [joint]: train_loss=3.2899 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:34Z] INFO Epoch 150/500 [joint]: train_loss=3.3188 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:37Z] INFO Epoch 175/500 [joint]: train_loss=3.2781 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:41Z] INFO Epoch 200/500 [joint]: train_loss=3.2760 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:44Z] INFO Epoch 225/500 [joint]: train_loss=3.3372 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:47Z] INFO Epoch 250/500 [joint]: train_loss=3.2009 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:50Z] INFO Epoch 275/500 [joint]: train_loss=3.2663 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:54Z] INFO Epoch 300/500 [joint]: train_loss=3.2830 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:33:58Z] INFO Epoch 325/500 [joint]: train_loss=3.3419 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:34:01Z] INFO Epoch 350/500 [joint]: train_loss=3.2039 val_acc=0.0370 best_val_ep=1
+[2026-12-27T10:34:04Z] INFO Epoch 357/500 [joint]: train_loss=3.3904 val_acc=0.0741 best_val_ep=357
+[2026-12-27T10:34:07Z] INFO Epoch 375/500 [joint]: train_loss=3.2796 val_acc=0.0370 best_val_ep=357
+[2026-12-27T10:34:10Z] INFO Epoch 400/500 [joint]: train_loss=3.2707 val_acc=0.0370 best_val_ep=357
+[2026-12-27T10:34:13Z] INFO Epoch 425/500 [joint]: train_loss=3.4322 val_acc=0.0370 best_val_ep=357
+[2026-12-27T10:34:17Z] INFO Epoch 450/500 [joint]: train_loss=3.2561 val_acc=0.0370 best_val_ep=357
+[2026-12-27T10:34:21Z] INFO Epoch 475/500 [joint]: train_loss=3.3173 val_acc=0.0370 best_val_ep=357
+[2026-12-27T10:34:24Z] INFO Epoch 500/500 [joint]: train_loss=3.2721 val_acc=0.0370 best_val_ep=357
+[2026-12-27T10:34:26Z] INFO Completed cmc: selected_val_ep=357 test_top1(C)=0.0698 test_top1(B)=0.0372
