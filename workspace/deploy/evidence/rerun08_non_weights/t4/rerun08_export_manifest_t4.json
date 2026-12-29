@@ -1,0 +1,27 @@
+{
+    "source_commit": "42935fb085485a2dfc7965e7096a67943f3ee9c2",
+    "seed_lock_sha256": "a59161f3ae3ad0bfa793d30c1927bd9d3add75405c9d0d7b69b7b4ba324e8907",
+    "trial": 4,
+    "runs": 3,
+    "weights": 12,
+    "archives": [
+        {
+            "name": "rerun08-imu_only-t4.tar.gz",
+            "bytes": 276863586,
+            "sha256": "deb755c6d07cde2e2e94bf900fbc220d00ee874fdcdbd0171e72535467c8980d",
+            "files": 26
+        },
+        {
+            "name": "rerun08-skeleton_only-t4.tar.gz",
+            "bytes": 67695503,
+            "sha256": "ff6c4126955aba95e27a92832e57dd79d2f45c91f14c1757fbb294340be341f0",
+            "files": 26
+        },
+        {
+            "name": "rerun08-deepsense-t4.tar.gz",
+            "bytes": 336223299,
+            "sha256": "c241c189e1d227e8e6107bfe41c8f231dd78aea3d62fde68d4a2504d0dbcb31d",
+            "files": 26
+        }
+    ]
+}

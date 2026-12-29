@@ -1,0 +1,487 @@
+{
+    "source_commit": "42935fb085485a2dfc7965e7096a67943f3ee9c2",
+    "seed_lock_sha256": "a59161f3ae3ad0bfa793d30c1927bd9d3add75405c9d0d7b69b7b4ba324e8907",
+    "runs": 15,
+    "weights": [
+        {
+            "method": "imu_only",
+            "trial_id": 0,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_c2f3b8e92258",
+            "name": "best_val.pth",
+            "bytes": 73908722,
+            "sha256": "0d151f1457b4ad3c8a9e11a5dc923b096e3ad3bc8bed03514685dcd5405326f5"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 0,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_c2f3b8e92258",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 73909106,
+            "sha256": "7cb64813bb821125132df010c87e24dede5e60d841c9f43b9c37761850b49253"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 0,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_c2f3b8e92258",
+            "name": "epoch_300.pth",
+            "bytes": 73908714,
+            "sha256": "d553bc59917c5a660ac9c57519a906ed8afbf8a63d3532be3b23366943c33226"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 0,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_c2f3b8e92258",
+            "name": "last.pth",
+            "bytes": 73905874,
+            "sha256": "0501282169354ce28c83f4b040a49b745f8c00598a1bbd33fc752b00ca7d7fd2"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 0,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_f63702805522",
+            "name": "best_val.pth",
+            "bytes": 17204722,
+            "sha256": "479325282b4eb07f63f8978b6ea88e175aa32d19c8ce64952ce62be4eaf28e8a"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 0,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_f63702805522",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 17205170,
+            "sha256": "8bc6b453632e34d7bf4a2add6d1551d6818dab6e212a4ec59715add4d2a17066"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 0,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_f63702805522",
+            "name": "epoch_300.pth",
+            "bytes": 17204778,
+            "sha256": "7efb945f1b70c785072b1af1489679d58e73b5900bf0c875618c9af4d44b6f48"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 0,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_f63702805522",
+            "name": "last.pth",
+            "bytes": 17201874,
+            "sha256": "4128df59d66d7213946542cf8936d2ce643bc160a525642c7e600159146f61cf"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 0,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_f1052e0414ee",
+            "name": "best_val.pth",
+            "bytes": 90412138,
+            "sha256": "67b8352e5a3e953c32c77b92b422544ae535ad2f671755421e62ffc0cdea3bf8"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 0,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_f1052e0414ee",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 90412874,
+            "sha256": "2a6ae9e6381e559e57688709af85f303a0c1f73e5c3103fea4768358a6da46ef"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 0,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_f1052e0414ee",
+            "name": "epoch_300.pth",
+            "bytes": 90412230,
+            "sha256": "c181180144d3a6cdd290a5a2742e153c193de9f99a387c7ca456c1c747082274"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 0,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_f1052e0414ee",
+            "name": "last.pth",
+            "bytes": 90407354,
+            "sha256": "20ce7f09789e7a128330543ecd7e81dfdebc7c536a302024b463646c5356abb4"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 1,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_e8ae5e5f6050",
+            "name": "best_val.pth",
+            "bytes": 73908722,
+            "sha256": "b700410976b6b67078f5dd299de10ae91054c9b25608429dfb2f65382a42c116"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 1,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_e8ae5e5f6050",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 73909106,
+            "sha256": "7bb6ea400e1f926fea1be619c97882a138dc043925d52daada970c740af50e3e"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 1,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_e8ae5e5f6050",
+            "name": "epoch_300.pth",
+            "bytes": 73908714,
+            "sha256": "e98d4e6d5498b326a9424fae0ec0ac57ed96e4cfd63bebbdac25356a48adf3a4"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 1,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_e8ae5e5f6050",
+            "name": "last.pth",
+            "bytes": 73905874,
+            "sha256": "23b550d2145892658e50f577a8c18df49a48bcf890109af1000e06cf7fc25abe"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 1,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_c81d00c5e9b6",
+            "name": "best_val.pth",
+            "bytes": 17204722,
+            "sha256": "389fa462f30f6c05aec8cad0c659d637ae3a8c43994f49d44f21f4a8e461f6bd"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 1,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_c81d00c5e9b6",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 17205170,
+            "sha256": "6bb13b2e3439f42018ff0adf1731ad71983d49df4348df3ff95150c3c047b80a"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 1,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_c81d00c5e9b6",
+            "name": "epoch_300.pth",
+            "bytes": 17204778,
+            "sha256": "57d7fe7c0ae4189981c5d36f7f82812575d395e441ed77f7f800e48fb9283d9b"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 1,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_c81d00c5e9b6",
+            "name": "last.pth",
+            "bytes": 17201874,
+            "sha256": "3a11dc2be6b95ea8e6173c82a2e6d45600de5df803cb898935d1ac4d649e8a22"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 1,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_2a96e49ad473",
+            "name": "best_val.pth",
+            "bytes": 90412138,
+            "sha256": "d6afb5dc5b8a8c957ba36ae5f0ed20c9928da34dddd27573e073f4a1d0413aa8"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 1,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_2a96e49ad473",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 90412874,
+            "sha256": "969a288121dec7347a86fb5d30b7e7b3d845f756ee1074c42c6c48a777e735ba"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 1,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_2a96e49ad473",
+            "name": "epoch_300.pth",
+            "bytes": 90412230,
+            "sha256": "4c73ac8f5597c2c4bfc9c34e306b8b3c9030e35cf65926a22fe44b8614f2e112"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 1,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_2a96e49ad473",
+            "name": "last.pth",
+            "bytes": 90407354,
+            "sha256": "e4232c0cdaeb76cf95d2938c6eeb341da245416b71dab9387aca4a14dfbc3631"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 2,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_e64db24fcb1c",
+            "name": "best_val.pth",
+            "bytes": 73908722,
+            "sha256": "282da0485fbe6c69b241475b8bc10c331efa3cc8ee3120d56d869f9398d13def"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 2,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_e64db24fcb1c",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 73909106,
+            "sha256": "92a7b0219936496df65e1498c08fcefcfda2dc0c99d28c046d07424344c8a855"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 2,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_e64db24fcb1c",
+            "name": "epoch_300.pth",
+            "bytes": 73908714,
+            "sha256": "b0585e4a66a46d24a8bc354e3fd31e6617364ac569693629c746427313dfd83c"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 2,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_e64db24fcb1c",
+            "name": "last.pth",
+            "bytes": 73905874,
+            "sha256": "1d3420fcd58854e78eef907a5cab77eaff1f4e8e067b5bbc093c97d1b01cdca6"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 2,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_28efa81963c9",
+            "name": "best_val.pth",
+            "bytes": 17204722,
+            "sha256": "7094b398c7181a645f8bc5b41f9889c95bb289eace1a7216cc79ca5bc4ded223"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 2,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_28efa81963c9",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 17205170,
+            "sha256": "f2bcf64c2693cb75065b89bd226507f6294dc1229ec8ccbcc60610d3a3cbf66b"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 2,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_28efa81963c9",
+            "name": "epoch_300.pth",
+            "bytes": 17204778,
+            "sha256": "fd8c4f3e1a46bb17f4826249071bce144fe25d766d4d212f35ac255c48fd555a"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 2,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_28efa81963c9",
+            "name": "last.pth",
+            "bytes": 17201874,
+            "sha256": "a1fcc206e860da9f5e3a2aa252d772f3054ecea7e000ec8ac4713b90d9368910"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 2,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_42f0d640b663",
+            "name": "best_val.pth",
+            "bytes": 90412138,
+            "sha256": "209a0866695966871e08eb0bd6cbe8c30870294405c0461d6942d6997fc03465"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 2,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_42f0d640b663",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 90412874,
+            "sha256": "7ae225a9544cf95906ab936e0fa9e21ab8824d005d502a9a67ad098f87d343c4"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 2,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_42f0d640b663",
+            "name": "epoch_300.pth",
+            "bytes": 90412230,
+            "sha256": "e3334bb985ca992cb651392525299577b641c2b236a38dd50d5d11da5bc5e21c"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 2,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_42f0d640b663",
+            "name": "last.pth",
+            "bytes": 90407354,
+            "sha256": "17ecfb13dc57068a2836e3512b47b72a8517030e5aa112995faa65578655e8a3"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 3,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_af8490ee214c",
+            "name": "best_val.pth",
+            "bytes": 73908722,
+            "sha256": "acfdf25b4bfe5dae7769337b9ce9bffc8f119372c8831f55871f62417052f6e6"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 3,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_af8490ee214c",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 73909106,
+            "sha256": "ceb989b6cd99af8912d2cd3ae2f5dd897522f187d579c73e8f37ddd853c8f345"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 3,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_af8490ee214c",
+            "name": "epoch_300.pth",
+            "bytes": 73908714,
+            "sha256": "2dd7cab5cb8d618a108ac26371f4e09e72809d141e176fc0916d3622664656eb"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 3,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_af8490ee214c",
+            "name": "last.pth",
+            "bytes": 73905874,
+            "sha256": "3e760e9312b6844bbbe6625c2159341af0e1e516d2375f7dd876afe0e1bf5359"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 3,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_92ced5dd019d",
+            "name": "best_val.pth",
+            "bytes": 17204722,
+            "sha256": "0e30cdb6cc151b5ee9f901db578ed935d5562d7a6f9b1398226d76531e06942f"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 3,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_92ced5dd019d",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 17205170,
+            "sha256": "05a7e24ae25d019f530f8f424db63d9670650bf19b524d76fa0dcceadec58f6a"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 3,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_92ced5dd019d",
+            "name": "epoch_300.pth",
+            "bytes": 17204778,
+            "sha256": "b25a0db6dbfe6f1f198352890cd60ccd890e0a8c7a408521573a4652fd36ca34"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 3,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_92ced5dd019d",
+            "name": "last.pth",
+            "bytes": 17201874,
+            "sha256": "83a77fc7aed3a0a12d5fec8d2544e949ea35a2c293652a2a9b71c25e2eb20fa0"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 3,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_12ccf70efe8f",
+            "name": "best_val.pth",
+            "bytes": 90412138,
+            "sha256": "9f34eb0860fe14c32c8d5449028ebe818e3955cae721e3d2be97fe20a5d07e57"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 3,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_12ccf70efe8f",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 90412874,
+            "sha256": "710c551153deed6671877b4a6e7f745720e248358ee0b473237c015c688714db"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 3,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_12ccf70efe8f",
+            "name": "epoch_300.pth",
+            "bytes": 90412230,
+            "sha256": "9191dfacb08347dfb593398c282adde911bb60de80503a33aadaf574dd639e0d"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 3,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_12ccf70efe8f",
+            "name": "last.pth",
+            "bytes": 90407354,
+            "sha256": "283ca20b96f085bfa77dc0167ba83b574bcd51c40a80f2780d0d8e9e729850df"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 4,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_f9850f44a6d4",
+            "name": "best_val.pth",
+            "bytes": 73908722,
+            "sha256": "fdd00566c16b4aa11f70c82a6fbd8fef85303f0555c57cf561ba4df38fed6efc"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 4,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_f9850f44a6d4",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 73909106,
+            "sha256": "d8d3136902136947f3b8ce0e6a43736c03ff34fc87f79dc68c6504139c9e34ea"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 4,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_f9850f44a6d4",
+            "name": "epoch_300.pth",
+            "bytes": 73908714,
+            "sha256": "27608d27de50173e7644d1335276e3ff829ff20d663c2d8f519d6b6f036b0b98"
+        },
+        {
+            "method": "imu_only",
+            "trial_id": 4,
+            "run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_f9850f44a6d4",
+            "name": "last.pth",
+            "bytes": 73905874,
+            "sha256": "3b2935b7242998596151c97f13c0b7b37db8aba47b944be5712098ca7f838f8d"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 4,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_8d0906d17714",
+            "name": "best_val.pth",
+            "bytes": 17204722,
+            "sha256": "02fb1d0053cffb3c312ed13e0c7ff66e054d515368e6c345549bd16275faee22"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 4,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_8d0906d17714",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 17205170,
+            "sha256": "0cb3001b1702d4f6846ce7a83abdf4f15446d1e006f870a21ba0ed2b14d8f8ec"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 4,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_8d0906d17714",
+            "name": "epoch_300.pth",
+            "bytes": 17204778,
+            "sha256": "837e38b4e8b5ca1284f06f2d97fe93ec20c5b44d0fa0584002f02a0cb4258b4a"
+        },
+        {
+            "method": "skeleton_only",
+            "trial_id": 4,
+            "run_id": "skeleton_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_8d0906d17714",
+            "name": "last.pth",
+            "bytes": 17201874,
+            "sha256": "f9bdf6517bcbadda8b4887eaba889fe281569453c693eecc8edc4a72b90f15e4"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 4,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_4234d64887cd",
+            "name": "best_val.pth",
+            "bytes": 90412138,
+            "sha256": "2ac2e23e7158899b49731e0d708c4f6133514aadc51bf6abc67cb6a0d6563d8e"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 4,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_4234d64887cd",
+            "name": "diag_test_peak_A.pth",
+            "bytes": 90412874,
+            "sha256": "bfa3135567f27be74f65810d4a262e2a4d1c4bf1f18df01c4aef763fee4fb9e9"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 4,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_4234d64887cd",
+            "name": "epoch_300.pth",
+            "bytes": 90412230,
+            "sha256": "77293bcf5e05a0a715dcc2ec36df1ba2883de2332c9516dad19fef0efc611c87"
+        },
+        {
+            "method": "deepsense",
+            "trial_id": 4,
+            "run_id": "deepsense_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_4234d64887cd",
+            "name": "last.pth",
+            "bytes": 90407354,
+            "sha256": "d2615f99970e84f6ed5feadb62287bf5851e47ffcfab1367a134fe3b54ecc1cf"
+        }
+    ]
+}

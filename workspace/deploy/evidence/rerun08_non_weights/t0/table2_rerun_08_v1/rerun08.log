@@ -1,0 +1,17 @@
+RERUN08_START {"free_bytes":53650907136,"gpu":"NVIDIA GeForce RTX 4090","pytorch":"2.5.1","runs":15,"seed_lock_sha256":"a59161f3ae3ad0bfa793d30c1927bd9d3add75405c9d0d7b69b7b4ba324e8907","source_commit":"42935fb085485a2dfc7965e7096a67943f3ee9c2"}
+RERUN08_RUN_OK {"a_epoch":394,"a_top1":0.27906976744186046,"b_top1":0.26046511627906976,"c_epoch":24,"c_top1":0.2372093023255814,"method":"imu_only","reused":false,"trial":0}
+RERUN08_RUN_OK {"a_epoch":462,"a_top1":0.5023255813953489,"b_top1":0.4790697674418605,"c_epoch":259,"c_top1":0.4697674418604651,"method":"skeleton_only","reused":false,"trial":0}
+RERUN08_RUN_OK {"a_epoch":394,"a_top1":0.30697674418604654,"b_top1":0.29767441860465116,"c_epoch":473,"c_top1":0.30697674418604654,"method":"deepsense","reused":false,"trial":0}
+RERUN08_RUN_OK {"a_epoch":370,"a_top1":0.29767441860465116,"b_top1":0.28837209302325584,"c_epoch":36,"c_top1":0.2186046511627907,"method":"imu_only","reused":false,"trial":1}
+RERUN08_RUN_OK {"a_epoch":386,"a_top1":0.5116279069767442,"b_top1":0.5023255813953489,"c_epoch":74,"c_top1":0.4697674418604651,"method":"skeleton_only","reused":false,"trial":1}
+RERUN08_RUN_OK {"a_epoch":457,"a_top1":0.27906976744186046,"b_top1":0.2558139534883721,"c_epoch":89,"c_top1":0.25116279069767444,"method":"deepsense","reused":false,"trial":1}
+RERUN08_RUN_OK {"a_epoch":417,"a_top1":0.33488372093023255,"b_top1":0.3116279069767442,"c_epoch":143,"c_top1":0.2930232558139535,"method":"imu_only","reused":false,"trial":2}
+RERUN08_RUN_OK {"a_epoch":396,"a_top1":0.4418604651162791,"b_top1":0.4418604651162791,"c_epoch":239,"c_top1":0.413953488372093,"method":"skeleton_only","reused":false,"trial":2}
+RERUN08_RUN_OK {"a_epoch":384,"a_top1":0.39069767441860465,"b_top1":0.3813953488372093,"c_epoch":108,"c_top1":0.35348837209302325,"method":"deepsense","reused":false,"trial":2}
+RERUN08_RUN_OK {"a_epoch":486,"a_top1":0.3581395348837209,"b_top1":0.3488372093023256,"c_epoch":29,"c_top1":0.3023255813953488,"method":"imu_only","reused":false,"trial":3}
+RERUN08_RUN_OK {"a_epoch":422,"a_top1":0.5069767441860465,"b_top1":0.4883720930232558,"c_epoch":40,"c_top1":0.4558139534883721,"method":"skeleton_only","reused":false,"trial":3}
+RERUN08_RUN_OK {"a_epoch":352,"a_top1":0.3953488372093023,"b_top1":0.3767441860465116,"c_epoch":38,"c_top1":0.35348837209302325,"method":"deepsense","reused":false,"trial":3}
+RERUN08_RUN_OK {"a_epoch":392,"a_top1":0.3302325581395349,"b_top1":0.31627906976744186,"c_epoch":44,"c_top1":0.2837209302325581,"method":"imu_only","reused":false,"trial":4}
+RERUN08_RUN_OK {"a_epoch":26,"a_top1":0.42790697674418604,"b_top1":0.4046511627906977,"c_epoch":30,"c_top1":0.3813953488372093,"method":"skeleton_only","reused":false,"trial":4}
+RERUN08_RUN_OK {"a_epoch":443,"a_top1":0.42790697674418604,"b_top1":0.40930232558139534,"c_epoch":268,"c_top1":0.3953488372093023,"method":"deepsense","reused":false,"trial":4}
+RERUN08_ALL_OK {"elapsed_seconds":852.5,"runs":15,"weights":60}

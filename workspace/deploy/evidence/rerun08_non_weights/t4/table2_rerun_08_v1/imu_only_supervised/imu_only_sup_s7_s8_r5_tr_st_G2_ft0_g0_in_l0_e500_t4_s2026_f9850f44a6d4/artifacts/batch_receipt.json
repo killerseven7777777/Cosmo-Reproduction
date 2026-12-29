@@ -1,0 +1,9 @@
+{
+    "source_commit": "42935fb085485a2dfc7965e7096a67943f3ee9c2",
+    "seed_lock_sha256": "a59161f3ae3ad0bfa793d30c1927bd9d3add75405c9d0d7b69b7b4ba324e8907",
+    "origin_run_id": "imu_only_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_f9850f44a6d4",
+    "origin_config_sha256": "afd9d10f9427de5b3eaacc9f3dfb8552d71f27346182ff7a5f7d8afdee3b01b9",
+    "origin_stats_sha256": "d92d025f115c5e790a4505f9f684852958eaf0fc1abc17af1d22b59088b25e4d",
+    "epoch_archive_sha256": "794b6b179158bf210b5b680386eb21d353176204dc7582b79bf20a700447879f",
+    "diagnostic_checkpoint_sha256": "d8d3136902136947f3b8ce0e6a43736c03ff34fc87f79dc68c6504139c9e34ea"
+}
