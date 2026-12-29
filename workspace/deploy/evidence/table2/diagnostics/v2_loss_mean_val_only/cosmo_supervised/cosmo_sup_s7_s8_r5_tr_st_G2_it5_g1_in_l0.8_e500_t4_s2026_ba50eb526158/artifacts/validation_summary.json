@@ -1,0 +1,19 @@
+{
+    "method": "cosmo",
+    "trial_id": 4,
+    "stage": "supervised",
+    "protocol": "V2-Loss_validation_only",
+    "test_evaluated": false,
+    "val_samples": 27,
+    "epochs_completed": 500,
+    "best_epoch": 78,
+    "best_val_hits": 12,
+    "last_val_hits": 11,
+    "nonconstant_val_epochs": 500,
+    "train_top1_mean_last_50": 1.0,
+    "replay_best_val_verified": true,
+    "run_dir": "/root/sj-tmp/utd-table2-42935fb/cosmo-42935fb/workspace/runs/table2_v1/diagnostics/v2_loss_mean_val_only/cosmo_supervised/cosmo_sup_s7_s8_r5_tr_st_G2_it5_g1_in_l0.8_e500_t4_s2026_ba50eb526158",
+    "best_ckpt_sha256": "b49aec61bfa1773a4d072ce1641c86ca544cfa8120ca89abe78b582505c0a90b",
+    "last_ckpt_sha256": "55d8ae92dca9a94a837be98af1e29b5752c4cfe4ae704624fcb327d61075ed77",
+    "validation_archive_sha256": "6bf4d566b92da30fc08145da4b26a0539229d0d2ff8a81966b01b44a207d0887"
+}

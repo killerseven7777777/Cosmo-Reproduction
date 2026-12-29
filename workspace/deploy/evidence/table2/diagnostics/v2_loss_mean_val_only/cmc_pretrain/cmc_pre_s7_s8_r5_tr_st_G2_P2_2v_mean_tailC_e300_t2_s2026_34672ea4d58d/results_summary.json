@@ -1,0 +1,50 @@
+{
+  "run_id": "cmc_pre_s7_s8_r5_tr_st_G2_P2_2v_mean_tailC_e300_t2_s2026_34672ea4d58d",
+  "method": "cmc",
+  "stage": "pretrain",
+  "status": "completed",
+  "elapsed_sec": 78.63001298904419,
+  "code_version": {
+    "upstream_commit": "7f6d849743b68d5b326834dea53c6b203b8a55f5",
+    "baseline_signoff_commit": "16d128c6ff63b532cb4a0484d1c73021926f9f3e",
+    "git_commit": "unknown",
+    "git_branch": "unknown",
+    "git_dirty": false
+  },
+  "seeds": {
+    "seed": 2026,
+    "split_seed": 1884544640,
+    "init_seed": 96431159,
+    "shuffle_seed": 76298309,
+    "weight_seed": 443059256
+  },
+  "stage1_ckpt_path": "/root/sj-tmp/utd-table2-42935fb/cosmo-42935fb/workspace/runs/table2_v1/diagnostics/v2_loss_mean_val_only/cmc_pretrain/cmc_pre_s7_s8_r5_tr_st_G2_P2_2v_mean_tailC_e300_t2_s2026_34672ea4d58d/checkpoints/stage1_last.pth",
+  "stage1_manifest_path": "/root/sj-tmp/utd-table2-42935fb/cosmo-42935fb/workspace/runs/table2_v1/diagnostics/v2_loss_mean_val_only/cmc_pretrain/cmc_pre_s7_s8_r5_tr_st_G2_P2_2v_mean_tailC_e300_t2_s2026_34672ea4d58d/checkpoints/stage1_manifest.json",
+  "ckpt_sha256": "2ed586f5b11df25bbe983aec73c4163d69da231b88172d5bc1fcf4fbd00c5884",
+  "beta_qom": null,
+  "qom_space": null,
+  "final_epoch": {
+    "epoch": 300,
+    "lr": 0.01,
+    "num_steps": 9,
+    "batch_sizes": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      33,
+      32
+    ],
+    "num_samples_seen": 513,
+    "num_unique_records": 513,
+    "mean_batch_loss": 0.031112586458524067,
+    "sample_weighted_loss": 0.03420929605101342,
+    "mean_grad_norm": 0.639328381325933,
+    "max_grad_norm": 1.811944805749809,
+    "non_finite_steps": 0,
+    "first_batch_weights": null
+  }
+}

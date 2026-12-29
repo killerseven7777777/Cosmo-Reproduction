@@ -1,0 +1,63 @@
+{
+  "run_id": "cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_mean_tailC_e300_t3_s2026_9739429cc960",
+  "method": "cosmo",
+  "stage": "pretrain",
+  "status": "completed",
+  "elapsed_sec": 94.59143662452698,
+  "code_version": {
+    "upstream_commit": "7f6d849743b68d5b326834dea53c6b203b8a55f5",
+    "baseline_signoff_commit": "16d128c6ff63b532cb4a0484d1c73021926f9f3e",
+    "git_commit": "unknown",
+    "git_branch": "unknown",
+    "git_dirty": false
+  },
+  "seeds": {
+    "seed": 2026,
+    "split_seed": 2004117021,
+    "init_seed": 1590280912,
+    "shuffle_seed": 1928853620,
+    "weight_seed": 1720580931
+  },
+  "stage1_ckpt_path": "/root/sj-tmp/utd-table2-42935fb/cosmo-42935fb/workspace/runs/table2_v1/diagnostics/v2_loss_mean_val_only/cosmo_pretrain/cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_mean_tailC_e300_t3_s2026_9739429cc960/checkpoints/stage1_last.pth",
+  "stage1_manifest_path": "/root/sj-tmp/utd-table2-42935fb/cosmo-42935fb/workspace/runs/table2_v1/diagnostics/v2_loss_mean_val_only/cosmo_pretrain/cosmo_pre_s7_s8_r5_tr_st_G2_P9_uni_mean_tailC_e300_t3_s2026_9739429cc960/checkpoints/stage1_manifest.json",
+  "ckpt_sha256": "8492ea50a712b5d4efb2a951eac0052688fea6efa97fc54579d898c1a2886fc7",
+  "beta_qom": [
+    0.49019607843137253,
+    0.5098039215686274
+  ],
+  "qom_space": "input",
+  "final_epoch": {
+    "epoch": 300,
+    "lr": 0.01,
+    "num_steps": 9,
+    "batch_sizes": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      33,
+      32
+    ],
+    "num_samples_seen": 513,
+    "num_unique_records": 513,
+    "mean_batch_loss": 2.105329566531711,
+    "sample_weighted_loss": 2.1036478260107208,
+    "mean_grad_norm": 0.48416049180639853,
+    "max_grad_norm": 1.0242774324648625,
+    "non_finite_steps": 0,
+    "first_batch_weights": [
+      0.4695274233818054,
+      0.2871236801147461,
+      0.7618519067764282,
+      0.7012287378311157,
+      0.545970618724823,
+      0.7205119729042053,
+      0.43507808446884155,
+      0.17727652192115784,
+      0.7791791558265686
+    ]
+  }
+}
