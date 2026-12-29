@@ -1,0 +1,86 @@
+{
+    "source_commit": "42935fb085485a2dfc7965e7096a67943f3ee9c2",
+    "seed_lock_sha256": "a59161f3ae3ad0bfa793d30c1927bd9d3add75405c9d0d7b69b7b4ba324e8907",
+    "mean_selected": [
+        {
+            "run_id": "cosmo_sup_s7_s8_r5_tr_st_G2_it5_g1_in_l0.8_e500_t0_s2026_76ddde3a7451",
+            "trial_id": 0,
+            "method": "cosmo",
+            "best_epoch": 42,
+            "best_ckpt_sha256": "4a831195b6c7de7673105ca6d2b2e0469e8d2452382d3a2ee1dcc9b8cd23c3c4",
+            "last_ckpt_sha256": "d3cd6d5abbb1a3547321d39e44b0e956aa68d94f2a4897e0adb45329faee7eb3"
+        },
+        {
+            "run_id": "cmc_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t0_s2026_e7fa9a026348",
+            "trial_id": 0,
+            "method": "cmc",
+            "best_epoch": 72,
+            "best_ckpt_sha256": "02091ac0054e11ce9ccf4446582fac0ad398b8bb67c8d6355737f23a1b9e8bde",
+            "last_ckpt_sha256": "f8bcd7f351aad7283309e2880366bdefa45cfce39a4b55f2a9e29a30f588a707"
+        },
+        {
+            "run_id": "cosmo_sup_s7_s8_r5_tr_st_G2_it5_g1_in_l0.8_e500_t1_s2026_f48f56cf7b2b",
+            "trial_id": 1,
+            "method": "cosmo",
+            "best_epoch": 49,
+            "best_ckpt_sha256": "fea0aa3f59f2d6b621c45c04fe479b90bacc3e50b0306edfba673044626d6159",
+            "last_ckpt_sha256": "6733e5a72d5e59f4d543ba772e26255a3f83980d59dfa408ee82ac9a3ace3ad4"
+        },
+        {
+            "run_id": "cmc_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t1_s2026_f3bc27e3feb1",
+            "trial_id": 1,
+            "method": "cmc",
+            "best_epoch": 19,
+            "best_ckpt_sha256": "d3b6127f452067155e1af842a01fd89a754c97bfd53ee659ac0c01446399aec6",
+            "last_ckpt_sha256": "e932216ade7396be08829b95b28fedde28766152dc76bc5cffa1dd7983472cb2"
+        },
+        {
+            "run_id": "cosmo_sup_s7_s8_r5_tr_st_G2_it5_g1_in_l0.8_e500_t2_s2026_410a89a71563",
+            "trial_id": 2,
+            "method": "cosmo",
+            "best_epoch": 47,
+            "best_ckpt_sha256": "26a68fb6bdd415791cc1f2f9b15c25867890351e623a5c7a266f612cf479723b",
+            "last_ckpt_sha256": "2dbbab9bf30afa8c7b94c183aa896fba505535f85b4eafb41bb2f2988d063cf3"
+        },
+        {
+            "run_id": "cmc_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t2_s2026_6f893cf75fc7",
+            "trial_id": 2,
+            "method": "cmc",
+            "best_epoch": 307,
+            "best_ckpt_sha256": "50873d42e593b34c5e4b7f898aaf4411a349d3b175267e671fd6df7104553f45",
+            "last_ckpt_sha256": "aa9533c5365c3dd6c081ba07c90bf3eb3578b4c2c802d3217e706d1fede65895"
+        },
+        {
+            "run_id": "cosmo_sup_s7_s8_r5_tr_st_G2_it5_g1_in_l0.8_e500_t3_s2026_3b3d00fcff2d",
+            "trial_id": 3,
+            "method": "cosmo",
+            "best_epoch": 38,
+            "best_ckpt_sha256": "68673abe59f2427a30c73a3572d65789a0804372bfcc36925aff680e590280af",
+            "last_ckpt_sha256": "04e8ab2b6055169c26a89254e44b351e48c0311abe760b11a26d2137cef8ed07"
+        },
+        {
+            "run_id": "cmc_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t3_s2026_993e12193c41",
+            "trial_id": 3,
+            "method": "cmc",
+            "best_epoch": 57,
+            "best_ckpt_sha256": "039ade304f77f0038e5163dcfee3a917d51a1530fd0426939e10860874468dd8",
+            "last_ckpt_sha256": "909df27145da99dbd73c9a83188ac4cd08268f3f076821bfe20ee9bd00f266ea"
+        },
+        {
+            "run_id": "cosmo_sup_s7_s8_r5_tr_st_G2_it5_g1_in_l0.8_e500_t4_s2026_ba50eb526158",
+            "trial_id": 4,
+            "method": "cosmo",
+            "best_epoch": 78,
+            "best_ckpt_sha256": "b49aec61bfa1773a4d072ce1641c86ca544cfa8120ca89abe78b582505c0a90b",
+            "last_ckpt_sha256": "55d8ae92dca9a94a837be98af1e29b5752c4cfe4ae704624fcb327d61075ed77"
+        },
+        {
+            "run_id": "cmc_sup_s7_s8_r5_tr_st_G2_ft0_g0_in_l0_e500_t4_s2026_3598f429e7ec",
+            "trial_id": 4,
+            "method": "cmc",
+            "best_epoch": 20,
+            "best_ckpt_sha256": "81337723bb4689e78db16637425dd415c316b04b901e5557eae5b01efaf28043",
+            "last_ckpt_sha256": "ac5d3e2738b200995fa9a3891529fd2e0ec93f43c19bd30a4d0ad6dc52d2befd"
+        }
+    ]
+}
